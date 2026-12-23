@@ -1,0 +1,11 @@
+name: ruby
+project_type: drupal11
+docroot: web
+php_version: "8.3"
+database:
+  type: mariadb
+  version: "10.11"
+router_http_port: "8080"
+router_https_port: "8443"
+xdebug_enabled: false
+additional_hostnames: []

@@ -1,1 +1,307 @@
-# rubyhealthcarecenter
+# Ruby Health Care Center — Website and Portal
+
+Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care Center**, an OPD clinic at 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032.
+
+- **Production:** https://rubyhealthcarecenter.com
+- **Staging:** https://staging.rubyhealthcarecenter.com
+- **Plan and phases:** see [PLAN.md](PLAN.md)
+
+---
+
+## Tech stack
+
+| Layer | Choice |
+|-------|--------|
+| CMS / framework | Drupal 11 (Composer-based `drupal/recommended-project`) |
+| Language | PHP 8.3 |
+| Database | MariaDB / MySQL (Hostinger) |
+| Theme | Custom `ruby` theme (Twig + CSS), design from `prototype/index.html` |
+| Local dev | DDEV (Docker) |
+| CI/CD | GitHub Actions → rsync over SSH → `drush deploy` |
+| Hosting | Hostinger Premium web hosting (SSH, Git, PHP, MySQL; no Node.js) |
+| Email | Zoho Mail (`accounts@`, `info@`, `appointments@`) |
+
+---
+
+## Repository structure
+
+```
+rubyhealthcarecenter/
+├── .ddev/                     # DDEV local environment config
+├── .github/
+│   └── workflows/
+│       ├── ci.yml             # Lint + checks on every PR
+│       └── deploy.yml         # Build and deploy: develop → staging, tags on main → production
+├── config/
+│   └── sync/                  # Exported Drupal configuration (drush cex)
+├── docs/                      # Extra docs: runbooks, decisions, content guides
+├── prototype/
+│   └── index.html             # Clickable prototype (reference design, sample data)
+├── scripts/
+│   ├── deploy-remote.sh       # Runs on the server after files are synced
+│   └── backup-db.sh           # Nightly DB dump (cron)
+├── web/                       # Drupal docroot (served as public_html)
+│   ├── modules/custom/        # ruby_* custom modules (Phase 2)
+│   ├── themes/custom/ruby/    # Custom theme
+│   └── sites/default/
+│       ├── settings.php       # Committed; includes settings.local.php
+│       └── settings.local.php # NOT committed; per-environment secrets
+├── private/                   # NOT committed; private files (outside docroot)
+├── composer.json
+├── composer.lock
+├── README.md
+└── PLAN.md
+```
+
+---
+
+## Local development
+
+### Prerequisites
+- Git, Docker Desktop (or OrbStack), and [DDEV](https://ddev.readthedocs.io/)
+- A GitHub account with access to this repo
+
+### First-time setup
+
+```bash
+git clone git@github.com:mshanawaztech/rubyhealthcarecenter.git
+cd rubyhealthcarecenter
+git checkout develop
+
+ddev config --project-type=drupal11 --docroot=web --project-name=ruby --php-version=8.3
+ddev start
+ddev composer install
+
+# Fresh install from the exported config:
+ddev drush site:install --existing-config -y --account-name=admin
+ddev drush uli            # one-time admin login link
+```
+
+The site runs at **https://ruby.ddev.site**.
+
+To work with real-looking content, import a **sanitised** staging dump instead of a fresh install:
+
+```bash
+ddev import-db --file=staging-sanitised.sql.gz
+ddev drush deploy
+```
+
+### Daily workflow
+
+```bash
+git checkout develop && git pull
+git checkout -b feature/doctor-profiles
+
+# ...make changes in the Drupal UI and/or code...
+
+ddev drush cex -y          # export config changes to config/sync
+git add -A
+git commit -m "feat: doctor profile content type and page"
+git push -u origin feature/doctor-profiles
+# open a PR into develop
+```
+
+### Useful commands
+
+| Task | Command |
+|------|---------|
+| Clear caches | `ddev drush cr` |
+| Export config | `ddev drush cex -y` |
+| Import config | `ddev drush cim -y` |
+| Run updates + import + cache clear | `ddev drush deploy` |
+| Add a module | `ddev composer require drupal/<module>` then `ddev drush en <module> -y` |
+| Admin login link | `ddev drush uli` |
+| Database shell | `ddev mysql` |
+| Coding standards | `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom web/themes/custom` |
+
+---
+
+## Branching model
+
+| Branch | Purpose | Deploys to |
+|--------|---------|-----------|
+| `main` | Production; protected; tagged releases only | Production (on tag `v*`) |
+| `develop` | Integration; protected | Staging (on push) |
+| `feature/<name>` | New work, branched from `develop` | — |
+| `release/<x.y.z>` | Release stabilisation, from `develop` | Staging |
+| `hotfix/<x.y.z>` | Urgent fixes, from `main` | Production (on tag) |
+
+- **Versions:** `1.x` website · `2.x` portal · `3.x` app (semantic versioning)
+- **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `config:`)
+- **PRs:** describe the change, add screenshots for UI, include `config/sync` changes, and CI must pass
+- **Never commit:** `settings.local.php`, `.env`, database dumps, SSH keys, `private/`, `web/sites/*/files/`
+
+Release steps:
+
+```bash
+git checkout develop && git pull
+git checkout -b release/1.0.0
+# final fixes, bump version notes, test on staging
+git checkout main && git merge --no-ff release/1.0.0
+git tag -a v1.0.0 -m "Website launch"
+git push origin main --tags          # triggers production deploy
+git checkout develop && git merge --no-ff release/1.0.0 && git push
+```
+
+---
+
+## Hosting setup (one time, Hostinger hPanel)
+
+Do this once for **production** and once for **staging** (as a subdomain `staging.rubyhealthcarecenter.com`).
+
+1. **PHP version:** hPanel → Websites → Advanced → PHP Configuration → set **PHP 8.3**. Enable `gd`, `intl`, `mbstring`, `pdo_mysql`, `opcache`, `zip`. Set `memory_limit` to at least 256M.
+2. **Database:** hPanel → Databases → Management → create a database and user, and note the name, user, password and host.
+3. **SSH:** hPanel → Advanced → SSH Access → enable SSH and note the host, port (Hostinger usually uses a non-standard port) and username.
+4. **Deploy key:** generate a key pair for GitHub Actions only:
+   ```bash
+   ssh-keygen -t ed25519 -C "github-actions-ruby" -f ruby_deploy_key -N ""
+   ```
+   Add `ruby_deploy_key.pub` in hPanel → SSH Access → SSH keys. The private key goes into GitHub secrets (below) and nowhere else.
+5. **Folder layout on the server:**
+   ```
+   ~/domains/rubyhealthcarecenter.com/
+   ├── app/                 # the synced repo build (composer.json, vendor/, web/, config/)
+   ├── private/             # private files (outside web root)
+   ├── backups/             # DB dumps
+   └── public_html -> app/web   # symlink: the domain serves Drupal's docroot
+   ```
+   Create the symlink once over SSH (move any default `public_html` content aside first):
+   ```bash
+   cd ~/domains/rubyhealthcarecenter.com
+   mv public_html public_html.bak
+   mkdir -p app/web private backups
+   ln -s app/web public_html
+   ```
+6. **settings.local.php:** create `app/web/sites/default/settings.local.php` on the server (never in Git) with the database credentials, hash salt, trusted host patterns, and the private file path:
+   ```php
+   <?php
+   $databases['default']['default'] = [
+     'driver' => 'mysql', 'host' => 'localhost', 'port' => '3306',
+     'database' => 'DB_NAME', 'username' => 'DB_USER', 'password' => 'DB_PASS',
+     'prefix' => '', 'collation' => 'utf8mb4_general_ci',
+   ];
+   $settings['hash_salt'] = 'LONG_RANDOM_STRING';
+   $settings['trusted_host_patterns'] = ['^rubyhealthcarecenter\.com$', '^www\.rubyhealthcarecenter\.com$'];
+   $settings['file_private_path'] = '/home/USER/domains/rubyhealthcarecenter.com/private';
+   $settings['config_sync_directory'] = '../config/sync';
+   ```
+7. **Files directory:** `app/web/sites/default/files` must be writable, and it's never overwritten by deploys (it's excluded from rsync).
+8. **SSL:** hPanel → Security → SSL → install the free SSL certificate and force HTTPS.
+9. **Cron:** hPanel → Advanced → Cron Jobs → every hour:
+   ```
+   cd ~/domains/rubyhealthcarecenter.com/app && vendor/bin/drush cron
+   ```
+
+---
+
+## Deployment (CI/CD)
+
+### How it works
+
+1. A push to `develop` deploys to **staging**. Pushing a tag `v*` on `main` deploys to **production**.
+2. GitHub Actions checks out the code, runs `composer install --no-dev --optimize-autoloader`, and builds the theme assets if any.
+3. The build is rsynced over SSH to `~/domains/<domain>/app/`, excluding `web/sites/default/files`, `settings.local.php` and `private/`.
+4. `scripts/deploy-remote.sh` runs on the server: maintenance mode on, `drush deploy` (database updates, config import, cache rebuild), maintenance mode off.
+
+Composer runs on GitHub's machines, not on the shared host, which avoids memory limits on Hostinger.
+
+### GitHub secrets (Settings → Secrets and variables → Actions)
+
+| Secret | Example / where to get it |
+|--------|---------------------------|
+| `SSH_HOST` | hPanel → SSH Access |
+| `SSH_PORT` | hPanel → SSH Access |
+| `SSH_USER` | hPanel → SSH Access |
+| `SSH_PRIVATE_KEY` | contents of `ruby_deploy_key` |
+| `PROD_PATH` | `/home/USER/domains/rubyhealthcarecenter.com/app` |
+| `STAGING_PATH` | `/home/USER/domains/staging.rubyhealthcarecenter.com/app` |
+
+Use GitHub **Environments** (`staging`, `production`) and require manual approval for production.
+
+### Sketch of `.github/workflows/deploy.yml`
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [develop]
+    tags: ['v*']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ startsWith(github.ref, 'refs/tags/') && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', tools: composer }
+      - run: composer install --no-dev --optimize-autoloader --no-interaction
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+      - name: Sync files
+        env:
+          TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}
+        run: |
+          rsync -az --delete \
+            --exclude '.git' --exclude '.ddev' --exclude 'private/' \
+            --exclude 'web/sites/default/files/' --exclude 'web/sites/default/settings.local.php' \
+            -e "ssh -p ${{ secrets.SSH_PORT }}" ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$TARGET/
+      - name: Run Drupal deploy
+        env:
+          TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}
+        run: ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd $TARGET && bash scripts/deploy-remote.sh"
+```
+
+### `scripts/deploy-remote.sh`
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+vendor/bin/drush state:set system.maintenance_mode 1 --input-format=integer
+vendor/bin/drush deploy -y
+vendor/bin/drush state:set system.maintenance_mode 0 --input-format=integer
+vendor/bin/drush cr
+```
+
+### Rollback
+
+1. Redeploy the previous tag: re-run the **Deploy** workflow for the earlier `v*` tag from the Actions tab.
+2. If a database change caused the problem, restore the latest backup from `~/domains/<domain>/backups/` (or from hPanel backups), then run `drush cr`.
+
+---
+
+## Backups
+
+- **Hostinger:** automatic backups included in the plan (hPanel → Files → Backups).
+- **Our own:** nightly cron runs `scripts/backup-db.sh` (`drush sql-dump --gzip`, keeps 14 days in `backups/`). Download a copy off the server weekly.
+- **Before every production release:** take a manual DB dump.
+- **Test a restore** on staging once a month.
+
+---
+
+## Security checklist
+
+- [ ] Admin accounts use strong passwords and two-factor authentication (TFA module)
+- [ ] `trusted_host_patterns` set; `settings.local.php` permissions `444`
+- [ ] Drupal core and contrib security updates applied within a week of release
+- [ ] Private file system for prescriptions and lab reports (Phase 2)
+- [ ] Staging is password-protected and uses no real patient data
+- [ ] Only the GitHub deploy key and named admins have SSH access
+- [ ] Forms protected from spam (Honeypot / CAPTCHA)
+
+---
+
+## Contacts and access
+
+| What | Where |
+|------|-------|
+| Hosting, domain, DNS | Hostinger hPanel (hpanel.hostinger.com) |
+| Email admin | Zoho Mail admin console (mailadmin.zoho.com) |
+| Code | GitHub `mshanawaztech/rubyhealthcarecenter` |
+| General email | info@rubyhealthcarecenter.com |
+
+Note: don't change the MX, SPF (`v=spf1 include:zohomail.com ~all`), DKIM (`zmail._domainkey`) or `_dmarc` DNS records in Hostinger without checking email still works afterwards.

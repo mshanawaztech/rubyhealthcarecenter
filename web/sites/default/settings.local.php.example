@@ -1,0 +1,19 @@
+<?php
+
+$databases['default']['default'] = [
+  'database' => 'db',
+  'username' => 'db',
+  'password' => 'db',
+  'host' => 'db',
+  'port' => '3306',
+  'driver' => 'mysql',
+  'prefix' => '',
+  'collation' => 'utf8mb4_general_ci',
+];
+
+$settings['hash_salt'] = 'replace-with-a-long-random-string';
+$settings['trusted_host_patterns'] = [
+  '^ruby\.ddev\.site$',
+  '^localhost$',
+];
+$settings['config_sync_directory'] = '../config/sync';
