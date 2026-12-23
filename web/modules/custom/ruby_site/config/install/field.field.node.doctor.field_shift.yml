@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_shift
+    - node.type.doctor
+id: node.doctor.field_shift
+field_name: field_shift
+entity_type: node
+bundle: doctor
+label: Shift
+description: 'Day and evening shift details, for example 9:00 AM to 1:00 PM.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

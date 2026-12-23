@@ -1,0 +1,5 @@
+name: Ruby Site
+type: module
+description: 'Blocks and launch-site helpers for Ruby Health Care Center.'
+package: Ruby
+core_version_requirement: ^11

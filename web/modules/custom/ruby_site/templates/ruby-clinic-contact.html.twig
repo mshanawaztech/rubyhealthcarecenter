@@ -1,0 +1,10 @@
+<div class="ruby-clinic-contact">
+  {% if heading %}<h2>{{ heading }}</h2>{% endif %}
+  {% if address %}<address>{{ address }}</address>{% endif %}
+  {% if opening_hours %}<p><strong>Opening hours:</strong><br>{{ opening_hours|nl2br }}</p>{% endif %}
+  <div class="ruby-clinic-actions">
+    {% if phone %}<a class="button" href="tel:{{ phone|replace({' ': '', '-': ''}) }}">Call clinic</a>{% endif %}
+    {% if whatsapp %}<a class="button button--secondary" href="https://wa.me/{{ whatsapp|replace({'+': '', ' ': '', '-': ''}) }}" rel="noopener">WhatsApp</a>{% endif %}
+  </div>
+  {% if email %}<p><a href="mailto:{{ email }}">{{ email }}</a></p>{% endif %}
+</div>

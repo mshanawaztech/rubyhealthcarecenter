@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_camp_inclusions
+    - node.type.event
+  module:
+    - text
+id: node.event.field_camp_inclusions
+field_name: field_camp_inclusions
+entity_type: node
+bundle: event
+label: Camp inclusions
+description: 'What is included in the health camp.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

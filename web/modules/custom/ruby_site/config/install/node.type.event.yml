@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Notice / Event
+type: event
+description: 'A clinic notice, opening-day event or health camp.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

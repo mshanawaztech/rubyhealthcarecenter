@@ -1,0 +1,98 @@
+<?php
+
+namespace Drupal\ruby_site\Plugin\Block;
+
+use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Provides an editable Ruby clinic contact block.
+ *
+ * @Block(
+ *   id = "ruby_clinic_contact",
+ *   admin_label = @Translation("Ruby clinic contact"),
+ *   category = @Translation("Ruby Health Care")
+ * )
+ */
+class ClinicContactBlock extends BlockBase {
+
+  /**
+   * {@inheritdoc}
+   */
+  public function defaultConfiguration() {
+    return [
+      'heading' => 'Visit Ruby Health Care Center',
+      'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
+      'phone' => '',
+      'whatsapp' => '',
+      'email' => 'info@rubyhealthcarecenter.com',
+      'opening_hours' => '',
+    ] + parent::defaultConfiguration();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockForm($form, FormStateInterface $form_state) {
+    $form['heading'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Heading'),
+      '#default_value' => $this->configuration['heading'],
+    ];
+    $form['address'] = [
+      '#type' => 'textarea',
+      '#title' => $this->t('Address'),
+      '#default_value' => $this->configuration['address'],
+    ];
+    $form['phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Phone number'),
+      '#default_value' => $this->configuration['phone'],
+    ];
+    $form['whatsapp'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('WhatsApp number'),
+      '#description' => $this->t('International format without spaces or symbols, for example 919876543210.'),
+      '#default_value' => $this->configuration['whatsapp'],
+    ];
+    $form['email'] = [
+      '#type' => 'email',
+      '#title' => $this->t('Email address'),
+      '#default_value' => $this->configuration['email'],
+    ];
+    $form['opening_hours'] = [
+      '#type' => 'textarea',
+      '#title' => $this->t('Opening hours'),
+      '#default_value' => $this->configuration['opening_hours'],
+    ];
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockSubmit($form, FormStateInterface $form_state) {
+    foreach (array_keys($this->defaultConfiguration()) as $key) {
+      if ($key !== 'cache') {
+        $this->configuration[$key] = $form_state->getValue($key);
+      }
+    }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function build() {
+    $build = [
+      '#theme' => 'ruby_clinic_contact',
+      '#heading' => $this->configuration['heading'],
+      '#address' => $this->configuration['address'],
+      '#phone' => $this->configuration['phone'],
+      '#whatsapp' => $this->configuration['whatsapp'],
+      '#email' => $this->configuration['email'],
+      '#opening_hours' => $this->configuration['opening_hours'],
+      '#attached' => ['library' => ['ruby_site/clinic-actions']],
+    ];
+    return $build;
+  }
+}
