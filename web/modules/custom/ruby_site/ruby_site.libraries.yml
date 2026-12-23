@@ -1,0 +1,4 @@
+clinic-actions:
+  css:
+    theme:
+      css/clinic-actions.css: {}

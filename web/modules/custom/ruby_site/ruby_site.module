@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Ruby Site.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function ruby_site_help($route_name, RouteMatchInterface $route_match) {
+  if ($route_name === 'help.page.ruby_site') {
+    return '<p>' . t('Provides editable clinic contact blocks for the Ruby Health Care Center website.') . '</p>';
+  }
+  return '';
+}
+
+/**
+ * Implements hook_theme().
+ */
+function ruby_site_theme() {
+  return [
+    'ruby_clinic_contact' => [
+      'variables' => [
+        'heading' => '',
+        'address' => '',
+        'phone' => '',
+        'whatsapp' => '',
+        'email' => '',
+        'opening_hours' => '',
+      ],
+      'template' => 'ruby-clinic-contact',
+    ],
+  ];
+}
