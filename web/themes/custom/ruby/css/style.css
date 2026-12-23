@@ -1,0 +1,20 @@
+:root {
+  --ruby: #b11226;
+  --teal: #0e7774;
+  --ink: #183135;
+  --cream: #f7faf9;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: Inter, Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

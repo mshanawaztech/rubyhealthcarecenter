@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist
+      - name: Drupal coding standards
+        run: |
+          if [ -d web/modules/custom ] || [ -d web/themes/custom ]; then
+            vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom web/themes/custom
+          fi

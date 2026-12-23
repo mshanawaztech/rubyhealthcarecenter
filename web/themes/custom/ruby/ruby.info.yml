@@ -1,0 +1,16 @@
+name: Ruby
+type: theme
+base theme: stable9
+core_version_requirement: ^11
+description: 'Custom responsive theme for Ruby Health Care Center.'
+package: Ruby
+libraries:
+  - ruby/global
+regions:
+  header: Header
+  primary_menu: Primary menu
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  footer: Footer

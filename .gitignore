@@ -1,1 +1,17 @@
 .DS_Store
+/.ddev/*.local.yaml
+/.env
+/.env.*
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/libraries/
+/web/sites/*/files/
+web/sites/default/settings.local.php
+/private/
+*.sql
+*.sql.gz
+*.log
+ruby_deploy_key
+ruby_deploy_key.pub
