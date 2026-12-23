@@ -326,3 +326,5 @@ Dates move with the opening date and how much time is available each week; revie
 - [ ] Spelling of the name: "Ruby Health Care Center" (letterhead) vs `rubyhealthcarecenter.com` (domain); pick one for all materials
 - [ ] Start payment gateway KYC and SMS DLT registration
 - [ ] Legal review: offer letter / stamp-paper agreement, privacy policy, discount wording
+
+For a complete clickable review of the public website and Phase 2 operational roles, open `prototype/index.html` or follow [prototype/README.md](prototype/README.md). The prototype uses sample data and does not perform real identity verification or store patient information.

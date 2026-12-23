@@ -38,6 +38,16 @@ The patient portal is planned as a clinic operations system rather than a public
 
 See [docs/QUEUE_AND_CHECKIN.md](docs/QUEUE_AND_CHECKIN.md) for the initial queue, monitor and identity-verification design.
 
+### Interactive prototype
+
+Open `prototype/index.html` directly, or serve the repository root locally:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then visit `http://localhost:8080/prototype/`. The prototype includes public website, patient booking, reception check-in, walk-in squeeze-in, ID-assisted matching, doctor desk, telecaller and admin views, plus a full-screen waiting-room monitor.
+
 ---
 
 ## Repository structure
