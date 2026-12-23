@@ -17,7 +17,4 @@ jobs:
       - run: composer validate --strict
       - run: composer install --no-interaction --prefer-dist
       - name: Drupal coding standards
-        run: |
-          if [ -d web/modules/custom ] || [ -d web/themes/custom ]; then
-            vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom web/themes/custom
-          fi
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom web/themes/custom

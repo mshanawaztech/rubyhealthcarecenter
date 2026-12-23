@@ -14,6 +14,12 @@ ddev drush uli
 
 Open the site URL reported by DDEV, normally `https://ruby.ddev.site`.
 
+Alternatively, after Docker Desktop is running, execute:
+
+```bash
+bash scripts/setup-mac.sh
+```
+
 Before generating the first site configuration, copy the local settings example:
 
 ```bash

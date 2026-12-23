@@ -21,13 +21,18 @@
     "drupal/webform": "^6.2",
     "drush/drush": "^13"
   },
+  "require-dev": {
+    "drupal/coder": "^8.3.25",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.1"
+  },
   "minimum-stability": "stable",
   "prefer-stable": true,
   "config": {
     "allow-plugins": {
       "composer/installers": true,
       "drupal/core-composer-scaffold": true,
-      "drupal/core-project-message": true
+      "drupal/core-project-message": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
     },
     "sort-packages": true
   },
