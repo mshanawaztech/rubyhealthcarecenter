@@ -1,0 +1,29 @@
+ruby_site.home:
+  title: Home
+  route_name: ruby_site.home
+  menu_name: main
+  weight: -10
+
+ruby_site.services:
+  title: Services
+  route_name: ruby_site.services
+  menu_name: main
+  weight: -9
+
+ruby_site.doctors:
+  title: Doctors
+  route_name: ruby_site.doctors
+  menu_name: main
+  weight: -8
+
+ruby_site.health_camp:
+  title: Health Camp
+  route_name: ruby_site.health_camp
+  menu_name: main
+  weight: -7
+
+ruby_site.contact:
+  title: Contact
+  route_name: ruby_site.contact
+  menu_name: main
+  weight: -6

@@ -2,3 +2,8 @@ clinic-actions:
   css:
     theme:
       css/clinic-actions.css: {}
+
+launch-pages:
+  css:
+    theme:
+      css/launch-pages.css: {}

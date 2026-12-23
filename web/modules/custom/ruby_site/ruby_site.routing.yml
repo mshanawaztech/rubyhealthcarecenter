@@ -1,0 +1,63 @@
+ruby_site.home:
+  path: '/home'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::home'
+    _title: 'Ruby Health Care Center'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.services:
+  path: '/services'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::services'
+    _title: 'Our Services'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.doctors:
+  path: '/doctors'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::doctors'
+    _title: 'Our Doctors'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.health_camp:
+  path: '/opening-day-health-camp'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::healthCamp'
+    _title: 'Opening-day Health Camp'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.contact:
+  path: '/contact'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::contact'
+    _title: 'Contact Us'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.privacy:
+  path: '/privacy-policy'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::privacy'
+    _title: 'Privacy Policy'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.terms:
+  path: '/terms-of-use'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::terms'
+    _title: 'Terms of Use'
+  requirements:
+    _access: 'TRUE'
+
+ruby_site.disclaimer:
+  path: '/medical-disclaimer'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::disclaimer'
+    _title: 'Medical Disclaimer'
+  requirements:
+    _access: 'TRUE'

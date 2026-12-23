@@ -1,0 +1,53 @@
+.ruby-hero,
+.ruby-camp-banner,
+.ruby-camp-details,
+.ruby-card-grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.ruby-hero {
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  align-items: center;
+  min-height: 520px;
+  padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 6vw, 4rem);
+  background: linear-gradient(135deg, #f7faf9 0%, #eaf6f4 100%);
+}
+
+.ruby-hero-card,
+.ruby-card-grid article,
+.ruby-camp-details article,
+.ruby-empty-state {
+  border: 1px solid #dfe7e5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(24, 49, 53, 0.10);
+}
+
+.ruby-hero-card { padding: 2rem; }
+.ruby-eyebrow { color: #0e7774; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.ruby-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ruby-section,
+.ruby-page-heading,
+.ruby-legal { padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 4rem); }
+.ruby-page-heading { background: #f7faf9; }
+.ruby-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ruby-card-grid--wide { padding: clamp(2rem, 6vw, 4rem); }
+.ruby-card-grid article { padding: clamp(1rem, 3vw, 2rem); }
+.ruby-camp-banner { grid-template-columns: 1fr auto; align-items: center; padding: 2.5rem clamp(1rem, 6vw, 4rem); background: #b11226; color: #fff; }
+.ruby-camp-banner h2 { color: #fff; }
+.ruby-camp-banner .ruby-eyebrow { color: #ffd8dc; }
+.ruby-camp-details { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 2.5rem clamp(1rem, 6vw, 4rem); }
+.ruby-camp-details article { padding: 1.5rem; }
+.ruby-empty-state { margin: 2rem clamp(1rem, 6vw, 4rem) 4rem; padding: 3rem; text-align: center; }
+.ruby-legal { max-width: 860px; margin-inline: auto; }
+.ruby-legal h2 { margin-top: 2rem; }
+
+@media (max-width: 800px) {
+  .ruby-hero,
+  .ruby-card-grid,
+  .ruby-camp-details,
+  .ruby-camp-banner { grid-template-columns: 1fr; }
+  .ruby-hero { min-height: auto; }
+  .ruby-camp-banner .button { justify-self: start; }
+}
