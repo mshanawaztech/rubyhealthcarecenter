@@ -23,6 +23,23 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 
 ---
 
+## Phase 2 — Live OPD booking and check-in
+
+The patient portal is planned as a clinic operations system rather than a public queue board only:
+
+- Online and walk-in patients share a server-managed live queue.
+- The initial configurable booking limit is 10 patients per doctor-hour; reception/admin can adjust limits by doctor and time period.
+- Reception can register walk-ins and squeeze them into the queue after existing waiting patients, with every override audited.
+- Check-in supports manual name/phone entry and camera-backed identity matching for Aadhaar, DL, Voter ID, PAN or another valid photo ID. OCR-assisted fields require receptionist confirmation.
+- Staff can mark `Booked`, `Arrived`, `Waiting`, `Called`, `With Doctor`, `Completed`, `Held`, `Cancelled`, `No-show` or `Squeeze-in` states.
+- The clinic monitor is read-only and displays only a token and first name plus surname/initial; it does not expose phone, diagnosis, vitals or full identity numbers.
+- Queue changes update immediately using live server events or the MVP's short-poll fallback.
+- Role permissions, consent, audit history, masked identity references and private patient records are mandatory before real patient data is used.
+
+See [docs/QUEUE_AND_CHECKIN.md](docs/QUEUE_AND_CHECKIN.md) for the initial queue, monitor and identity-verification design.
+
+---
+
 ## Repository structure
 
 ```
@@ -292,7 +309,10 @@ vendor/bin/drush cr
 - [ ] Staging is password-protected and uses no real patient data
 - [ ] Only the GitHub deploy key and named admins have SSH access
 - [ ] Forms protected from spam (Honeypot / CAPTCHA)
-
+- [ ] Queue monitor exposes only token and display name, never phone or identity numbers
+- [ ] Identity images are not retained unless explicitly approved and consented; stored ID references are masked
+- [ ] Squeeze-in and manual queue overrides require a named staff account and audit entry
+- [ ] Reception and doctor sessions expire automatically and real patient data never enters staging
 ---
 
 ## Contacts and access

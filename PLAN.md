@@ -117,32 +117,59 @@ Phases overlap a little: marketing (Phase 4) starts with the opening-day camp, a
 
 | Release | Features |
 |---------|----------|
-| **v2.0 Booking** | Doctor and slot availability (day/evening shifts), online booking, mobile + OTP login, booking confirmation by SMS/WhatsApp/email, reschedule/cancel, token numbers |
-| **v2.1 Reception** | Day queue, check-in with vitals (BP, pulse, temperature °C, weight, SpO₂), walk-in registration, payment collection, no-shows, daily collection report (replaces the paper version) |
-| **v2.2 Payments** | Online payment (UPI, card) via an Indian payment gateway, receipts, refunds |
-| **v2.3 Doctor desk** | Doctor queue with "call next", patient history, digital prescription on the clinic letterhead, follow-up dates |
-| **v2.4 Patient records** | Patient profile, prescriptions, lab report uploads, receipts, family members |
-| **v2.5 Promotions** | Promo codes and first-visit discounts (see section 7), referral tracking |
-| **v2.6 Telecaller** | Phone booking console, UPI payment links, call log, follow-up reminders |
+| **v2.0 Booking and live queue** | Doctor and configurable shift availability, 10-patient-per-hour starter capacity per configured doctor pool, online booking, mobile + OTP login, confirmation by SMS/WhatsApp/email, reschedule/cancel, token numbers (`RHC001`) and live queue updates |
+| **v2.1 Reception and check-in** | Day queue, check-in with vitals (BP, pulse, temperature °C, weight, SpO₂), walk-in registration, ID-assisted patient matching, squeeze-in support, no-shows, payment collection and daily collection report |
+| **v2.2 Waiting-room monitor** | Full-screen live monitor for clinic TV/tablet: first name + surname/initial + token number, now serving, next and waiting sections, reconnection state and privacy-safe display |
+| **v2.3 Payments** | Online payment (UPI, card) via an Indian payment gateway, receipts, refunds |
+| **v2.4 Doctor desk** | Doctor queue with "call next", patient history, digital prescription on the clinic letterhead, follow-up dates |
+| **v2.5 Patient records** | Patient profile, prescriptions, lab report uploads, receipts, family members |
+| **v2.6 Promotions** | Promo codes and first-visit discounts (see section 7), referral tracking |
+| **v2.7 Telecaller** | Phone booking console, UPI payment links, call log, follow-up reminders |
+
+#### Booking and queue rules
+
+- The initial hourly limit is **10 patients per doctor-hour**, configurable by doctor, date and time period; the limit may be increased later from the admin screen.
+- Online and walk-in patients enter the same server-side queue and capacity model.
+- Receptionists may add walk-ins to the queue as squeeze-ins when the configured hourly pool is full. Squeeze-ins go at the end of the queue unless a clinical/manual priority rule is documented and approved.
+- A patient moves through `Booked → Arrived → Waiting → Called → With Doctor → Completed`, with `Cancelled`, `No-show`, `Held` and `Squeeze-in` exceptions.
+- Queue changes are recorded by staff and appear immediately on the waiting-room monitor.
+- Public queue display shows token number plus first name and surname or surname initial only. It does not show phone number, diagnosis, vitals or identity number.
+- Token numbers reset each clinic day and use `RHC001`, `RHC002`, and so on.
+
+#### Identity-assisted check-in
+
+- Reception supports manual name/phone entry and a camera-backed identity scanner for Aadhaar, DL, Voter ID, PAN or another accepted photo ID.
+- OCR may extract fields, but the receptionist must confirm the result before matching or creating a patient.
+- If OCR or a document format is unavailable, staff can enter patient details manually; an identity verification state and staff audit record are still required.
+- Store the minimum identity field needed for patient matching. Do not retain an image of the ID or full Aadhaar/PAN number unless a documented, approved legal or operational need exists; restrict masked references and verification audit fields.
+- Identity must never affect queue priority. Matching is used only to identify the right patient record.
 
 ### 5.2 Technical approach
-- Built as **custom Drupal modules** (`ruby_booking`, `ruby_queue`, `ruby_payments`, `ruby_prescription`, `ruby_promo`), with roles for Patient, Receptionist, Telecaller, Doctor and Admin
-- **API-first:** every booking action is also exposed via JSON:API / REST, so the mobile app (Phase 3) uses the same backend
+- Built as **custom Drupal modules** (`ruby_booking`, `ruby_queue`, `ruby_identity`, `ruby_payments`, `ruby_prescription`, `ruby_promo`), with roles for Patient, Receptionist, Telecaller, Doctor and Admin
+- **API-first:** every booking and queue action is exposed through server-validated Drupal controllers/JSON:API or REST, so the monitor and future mobile app use the same backend
+- Queue entities and events are the source of truth. Reception and doctor actions append auditable state changes instead of overwriting history silently.
+- The waiting-room monitor uses live queue snapshots through a WebSocket/SSE bridge or low-latency server polling for the MVP; the monitor is read-only and never exposes medical details.
+- Identity scanning is HTTPS-only, OCR-assisted and receptionist-confirmed. It is not used for Aadhaar authentication or stored as a substitute for consent/legal identity processes.
 - Payment gateway: compare Razorpay, PhonePe PG and Cashfree on fees, UPI support and settlement time
 - SMS: India requires **DLT registration** of the sender ID and message templates before transactional SMS can be sent; WhatsApp Business API is an alternative for confirmations
 - Optional later: ABHA / ABDM integration for digital health records
 
 ### 5.3 Compliance and safety (must-haves before patient data goes live)
 - **DPDP Act 2023:** explicit consent at sign-up, a privacy notice, purpose limitation, a way for patients to access and delete data, and breach response
-- Role-based access: staff see only what their role needs; audit log of who viewed or changed patient records
+- Identity-document processing follows data minimisation: collect only what is required, mask stored references, avoid retaining scanned images unless legally required and approved, and show a clear verification purpose before use
+- Public monitor content is limited to token and patient display name. No phone, diagnosis, vitals or ID number is visible.
+- Role-based access: staff see only what their role needs; audit log of who viewed or changed patient records, queue state or identity verification
 - Encryption in transit (HTTPS) and for sensitive fields at rest; private file system for lab reports and prescriptions (never in the public `files` folder)
 - Prescriptions follow NMC requirements (doctor registration number on every prescription); video consults follow the Telemedicine Practice Guidelines
 - Daily automatic database backups kept off the server, with a tested restore
+- The receptionist workstation requires session timeout, staff authentication and an approval/audit trail for squeeze-in overrides or manual priority changes.
 
 ### 5.4 Hosting check
 Shared Premium hosting is fine for the website and an early, low-traffic portal. **Before storing patient records at scale**, review a move to Hostinger Cloud or a VPS (more resources, isolation, cron and queue control). Decide this at the end of v2.0 based on load and data volume.
 
-**Definition of done (Phase 2):** a patient can find a slot, book, pay and get a confirmation; reception runs a full day from the portal; the daily collection report matches cash and UPI totals.
+**Definition of done (Phase 2):** a patient can find a slot, book, pay and get a confirmation; reception registers or verifies booked and walk-in patients, assigns them a daily token and updates a live waiting-room monitor; squeeze-in and no-show actions are auditable; reception runs a full day from the portal; and the daily collection report matches cash and UPI totals.
+
+For the detailed queue and identity design, see [docs/QUEUE_AND_CHECKIN.md](docs/QUEUE_AND_CHECKIN.md).
 
 ---
 
