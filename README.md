@@ -28,6 +28,8 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 The patient portal is planned as a clinic operations system rather than a public queue board only:
 
 - Online and walk-in patients share a server-managed live queue.
+- Public pages and booking flows include Pediatric OPD and General Medicine services under the clinic's verified pediatric/general-medicine physician.
+- Campaign copy may highlight 15+ years of clinical experience, but only after qualifications, active registration and board certification are verified.
 - The initial configurable booking limit is 10 patients per doctor-hour; reception/admin can adjust limits by doctor and time period.
 - Reception can register walk-ins and squeeze them into the queue after existing waiting patients, with every override audited.
 - Check-in supports manual name/phone entry and camera-backed identity matching for Aadhaar, DL, Voter ID, PAN or another valid photo ID. OCR-assisted fields require receptionist confirmation.

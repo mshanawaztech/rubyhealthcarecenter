@@ -63,11 +63,13 @@ Phases overlap a little: marketing (Phase 4) starts with the opening-day camp, a
 
 **Pages**
 - **Home:** hero, clinic timings, "Book by phone / WhatsApp" buttons, opening-day free check-up banner
-- **Services:** general OPD consultation, diabetes and BP care, health check-ups, minor procedures (final list from the doctors)
-- **Doctors:** profile per doctor (photo, qualifications, registration number, shift)
+- **Services:** general OPD consultation, pediatric OPD, diabetes and BP care, health check-ups, minor procedures (final list from the doctors)
+- **Doctors:** profile per doctor (photo, qualifications, registration number, board certification, pediatric/general medicine scope and shift)
 - **Opening day / Health camp:** the free sugar, BP and health check-up event (date, time, what's included)
 - **Contact:** address, Google Map, phone, email, timings, WhatsApp click-to-chat
 - **Legal:** Privacy Policy (DPDP Act 2023), Terms of Use, Medical Disclaimer
+
+The hired physician provides General Medicine and Pediatric OPD services. Marketing may state **15+ years of clinical experience** only after the doctor and clinic have verified the exact qualification, active medical council registration and board certifications; no outcome or superiority claims are permitted.
 
 **Features**
 - Contact / call-back request form, emailed to `info@` and stored in Drupal
@@ -321,7 +323,8 @@ Dates move with the opening date and how much time is available each week; revie
 
 - [ ] Clinic phone number and WhatsApp number
 - [ ] Opening date and clinic hours (day and evening shifts)
-- [ ] Doctors: names, qualifications, registration numbers, photos
+- [ ] Doctors: names, qualifications, registration numbers, active licenses, board certification documents, pediatric scope and photos
+- [ ] Verify and approve the exact 15+ years clinical-experience claim before publishing it
 - [ ] Final list of services
 - [ ] Spelling of the name: "Ruby Health Care Center" (letterhead) vs `rubyhealthcarecenter.com` (domain); pick one for all materials
 - [ ] Start payment gateway KYC and SMS DLT registration

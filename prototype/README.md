@@ -11,8 +11,8 @@ Then visit `http://localhost:8080/prototype/`.
 
 ## Included views
 
-- Public website
-- Patient booking
+- Public website with General Medicine and Pediatric OPD services
+- Patient booking for general medicine, pediatric and chronic-care follow-up
 - Reception check-in and live queue
 - Walk-in / squeeze-in registration
 - Aadhaar, DL, Voter ID, PAN or other photo-ID scanner flow
