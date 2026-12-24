@@ -26,3 +26,8 @@ Then visit `http://localhost:8080/prototype/`.
 This is a front-end-only demonstration with sample data. It can demonstrate navigation, slot capacity, check-in, squeeze-in queue updates and waiting-room display updates, but it does not perform real identity verification or store patient data.
 
 The monitor intentionally displays only a token and the patient's first name plus surname initial. Production implementations must enforce privacy, consent, access control and audit requirements defined in `docs/QUEUE_AND_CHECKIN.md`.
+- Doctor desk: prescriptions, lab test orders and X-ray requests, preview on the letterhead with a verification QR, sign and issue, results inbox
+- Patient app: prescriptions and orders with status, send to a pharmacy, lab or X-ray centre of the patient's choice with consent, or keep it personally
+- Partner view: what a pharmacy, lab or X-ray centre sees through its secure link; mark received and ready, upload results
+- Admin: partner directory and the consent and sharing log
+- "Ask Ruby" clinic assistant (scripted in the prototype): timings, fees, booking, test preparation, reading a prescription, emergency guidance; no diagnosis or doses

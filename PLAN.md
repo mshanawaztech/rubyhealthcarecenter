@@ -2,7 +2,7 @@
 
 > End-to-end plan for taking Ruby Health Care Center (OPD clinic, Gachibowli, Hyderabad) from a launch website to a patient portal, a mobile app and a marketing engine for online bookings.
 >
-> **Owner:** Shahnawaz · **Last updated:** 16 Dec 2026 · **Status:** Phase 0 nearly complete, Phase 1 starting
+> **Owner:** Shahnawaz · **Last updated:** 24 Dec 2026 · **Status:** Phase 0 nearly complete, Phase 1 starting
 
 ---
 
@@ -125,8 +125,29 @@ The hired physician provides General Medicine and Pediatric OPD services. Market
 | **v2.3 Payments** | Online payment (UPI, card) via an Indian payment gateway, receipts, refunds |
 | **v2.4 Doctor desk** | Doctor queue with "call next", patient history, digital prescription on the clinic letterhead, follow-up dates |
 | **v2.5 Patient records** | Patient profile, prescriptions, lab report uploads, receipts, family members |
-| **v2.6 Promotions** | Promo codes and first-visit discounts (see section 7), referral tracking |
-| **v2.7 Telecaller** | Phone booking console, UPI payment links, call log, follow-up reminders |
+| **v2.6 Digital orders** | Doctor issues structured prescriptions, lab test orders and X-ray requests; digitally signed document on the letterhead with registration number and verification QR; patient chooses a pharmacy, lab or X-ray centre and consents per share; partners work orders through a secure expiring link; labs and imaging centres upload results back; doctor results inbox; consent and sharing log |
+| **v2.7 Clinic assistant ("Ask Ruby")** | Chat on the website and patient app for timings, fees, booking, test preparation and reading a prescription; no diagnosis or doses; emergency words answered with 108/112 |
+| **v2.8 Promotions** | Promo codes and first-visit discounts (see section 7), referral tracking |
+| **v2.9 Telecaller** | Phone booking console, UPI payment links, call log, follow-up reminders |
+| **v2.10 ABDM** | Register as a Health Information Provider so prescriptions and reports also reach the patient's ABHA app; exchange reports with ABDM-connected labs |
+
+#### Digital orders rules (v2.6)
+
+- The patient always receives every prescription and order on their phone and in the app, whether or not it is shared.
+- Nothing goes to a pharmacy, lab or X-ray centre without the patient's explicit consent for that order and that partner. Each consent and share is logged (who, what, when, which partner) and can be withdrawn before the partner opens it.
+- The partner directory is neutral: sorted by distance only, no paid ranking, no default partner, and no referral fees or commissions of any kind.
+- Partners see only what they need: patient name and age, the order, and the doctor's name and registration number. No phone number and no clinical notes.
+- Every prescription carries the doctor's medical council registration number and a QR code that anyone can scan to confirm it is genuine. Generic names are the default in the prescription form.
+- Uploaded results are stored as private files, appear in the patient's record, and wait in the doctor's results inbox until marked reviewed.
+- Before launch, confirm the current NMC conduct rules and the Telemedicine Practice Guidelines (for video-consult prescriptions) with a lawyer.
+
+#### Clinic assistant rules (v2.7)
+
+- Answers only from clinic-approved content: timings, fees, services, booking, test preparation, how to read a prescription, how sharing works.
+- Never diagnoses, never gives or changes doses, never advises on interactions; it directs those to the doctor or pharmacist and offers a call-back.
+- Emergency words (chest pain, breathlessness, fainting, seizures, self-harm and so on) get an immediate 108/112 message.
+- Shows a clear "automated assistant, not medical advice" notice; doesn't store chat content linked to the patient's record; reviewed monthly by the clinic.
+- Built as a Drupal module calling an AI model through its API from PHP (Hostinger has no Node.js), with the approved FAQ content as its only knowledge source.
 
 #### Booking and queue rules
 
@@ -147,7 +168,7 @@ The hired physician provides General Medicine and Pediatric OPD services. Market
 - Identity must never affect queue priority. Matching is used only to identify the right patient record.
 
 ### 5.2 Technical approach
-- Built as **custom Drupal modules** (`ruby_booking`, `ruby_queue`, `ruby_identity`, `ruby_payments`, `ruby_prescription`, `ruby_promo`), with roles for Patient, Receptionist, Telecaller, Doctor and Admin
+- Built as **custom Drupal modules** (`ruby_booking`, `ruby_queue`, `ruby_identity`, `ruby_payments`, `ruby_prescription`, `ruby_orders`, `ruby_assistant`, `ruby_promo`), with roles for Patient, Receptionist, Telecaller, Doctor and Admin
 - **API-first:** every booking and queue action is exposed through server-validated Drupal controllers/JSON:API or REST, so the monitor and future mobile app use the same backend
 - Queue entities and events are the source of truth. Reception and doctor actions append auditable state changes instead of overwriting history silently.
 - The waiting-room monitor uses live queue snapshots through a WebSocket/SSE bridge or low-latency server polling for the MVP; the monitor is read-only and never exposes medical details.
@@ -269,10 +290,11 @@ feature       ●──●     ●──●
 |--------|-------|
 | Weeks 1–4 | Phase 1 website → `v1.0.0` before opening day |
 | Weeks 5–8 | v2.0 booking + v2.1 reception |
-| Weeks 9–12 | v2.2 payments + v2.3 doctor desk |
-| Weeks 13–16 | v2.4–v2.6 records, promotions, telecaller; hosting review |
-| Weeks 17–20 | v3.0 PWA |
-| Weeks 21–28 | v3.1 Android, then iOS |
+| Weeks 9–12 | v2.2 waiting-room monitor, v2.3 payments, v2.4 doctor desk |
+| Weeks 13–16 | v2.5 patient records, v2.6 digital orders (pharmacy, lab, X-ray); hosting review |
+| Weeks 17–20 | v2.7 clinic assistant, v2.8 promotions, v2.9 telecaller |
+| Weeks 21–24 | v2.10 ABDM certification and integration; v3.0 PWA |
+| Weeks 25–32 | v3.1 Android, then iOS |
 | Ongoing | Phase 4 campaigns from opening day |
 
 Dates move with the opening date and how much time is available each week; review the plan monthly.

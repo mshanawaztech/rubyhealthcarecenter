@@ -1,110 +1,528 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ruby Health Care Center — Interactive Prototype</title>
-  <style>
-    :root{--ruby:#b11226;--ruby2:#d83a4d;--teal:#0e7774;--teal2:#1b9893;--ink:#183135;--muted:#647477;--cream:#f5f8f7;--line:#dfe7e5;--white:#fff;--amber:#a66a00;--green:#16835b;--blue:#3157a4}
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,Manrope,system-ui,sans-serif;color:var(--ink);background:#edf2f1} button,input,select,textarea{font:inherit} button{cursor:pointer}
-    .shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:20px 14px;background:var(--ink);color:#fff}.brand{display:flex;gap:10px;align-items:center;padding:8px 8px 20px}.gem{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f6b7bf,var(--ruby));font-weight:900}.brand strong,.brand small{display:block}.brand small{opacity:.72}.nav{display:grid;gap:5px}.nav button{border:0;border-radius:10px;padding:11px 12px;background:transparent;color:#dce7e6;text-align:left;font-weight:750}.nav button.active,.nav button:hover{background:#fff;color:var(--ink)}.nav b{display:inline-grid;place-items:center;width:24px;margin-right:7px}.sidebar-foot{position:absolute;bottom:18px;left:20px;right:20px;font-size:.78rem;opacity:.65}
-    .main{min-width:0}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}.topbar h1{font-size:1.15rem;margin:0}.status{display:flex;gap:8px;align-items:center;font-size:.82rem}.dot{width:8px;height:8px;border-radius:50%;background:#20a273;box-shadow:0 0 0 4px #dff3ea}.view{display:none;padding:24px}.view.active{display:block}.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .card{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(24,49,53,.055)}.card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}.card-head h2,.card-head h3{margin:0}.card-body{padding:18px}.stat{padding:18px}.stat small{color:var(--muted);font-weight:700}.stat strong{display:block;margin-top:4px;font-size:1.8rem}.stat.accent{border-top:4px solid var(--teal)}.stat.ruby{border-top:4px solid var(--ruby)}
-    .btn{border:0;border-radius:9px;padding:10px 14px;background:var(--teal);color:#fff;font-weight:800}.btn:hover{filter:brightness(.94)}.btn.ruby{background:var(--ruby)}.btn.outline{border:1px solid var(--line);background:#fff;color:var(--ink)}.btn.small{padding:7px 9px;font-size:.78rem}.btn.danger{background:#8b1730}.btn.warn{background:#b97814}.btn:disabled{opacity:.45;cursor:not-allowed}
-    .tag{display:inline-flex;padding:4px 8px;border-radius:99px;background:#edf3f2;font-size:.72rem;font-weight:850}.tag.wait{background:#fff1d5;color:#835200}.tag.called{background:#e7eeff;color:#3157a4}.tag.done{background:#ddf4e9;color:#15714c}.tag.now{background:#fee5e8;color:#99182d}.tag.walk{background:#eee6ff;color:#60408d}
-    .queue{display:grid;gap:8px}.queue-row{display:grid;grid-template-columns:68px 1fr auto auto;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px}.queue-row.now-serving{border:2px solid var(--ruby);background:#fff8f8}.patient strong{display:block}.patient small{color:var(--muted)}.token{font-weight:950;color:var(--ruby)}
-    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:.88rem}th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
-    .field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:.78rem;font-weight:800}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd9d6;border-radius:9px;padding:10px;background:#fff}.field textarea{min-height:78px}.actions{display:flex;flex-wrap:wrap;gap:8px}.notice{padding:10px 12px;border-left:4px solid var(--teal);border-radius:7px;background:#edf7f6;font-size:.86rem}.notice.warn{border-color:#b97814;background:#fff7e7}
-    .public{max-width:1180px;margin:auto}.hero{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;min-height:390px;padding:54px;background:linear-gradient(135deg,#f8fbfa,#e6f3f1);border-radius:0 0 26px 26px}.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.98;margin:10px 0}.hero p{max-width:600px;color:var(--muted)}.hero-card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 12px 35px rgba(24,49,53,.12)}.public-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#fff}.public-nav a{color:var(--ink);text-decoration:none;font-weight:800;margin-left:18px}.rubysign{display:flex;align-items:center;gap:8px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{padding:22px}.camp{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:22px;border-radius:16px;background:var(--ruby);color:#fff}.camp h2{margin:0}
-    .monitor{position:fixed;z-index:50;inset:0;display:none;background:#081719;color:#fff;padding:34px}.monitor.active{display:grid;grid-template-rows:auto 1fr auto}.monitor-head{display:flex;justify-content:space-between;align-items:center}.monitor-brand{display:flex;align-items:center;gap:14px}.monitor-brand h1{margin:0;font-size:2.2rem}.clock{font-size:1.45rem}.monitor-main{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin:18px 0}.now,.next,.waiting{border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:22px;background:rgba(255,255,255,.055)}.now{border:3px solid #ec6a7b}.now-label{color:#ffb0ba;font-weight:900;text-transform:uppercase}.now-name{font-size:clamp(2.5rem,5vw,5.2rem);line-height:1.05;margin:18px 0}.now-token{font-size:2.4rem;color:#ffb0ba}.next-item,.wait-item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}.next-item strong,.wait-item strong{font-size:1.25rem}.monitor-right{display:grid;grid-template-rows:auto 1fr}.monitor .tag{background:#fff;color:var(--ink)}
-    .modal-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:20px;background:rgba(8,23,25,.55)}.modal-backdrop.active{display:grid}.modal{width:min(680px,100%);max-height:90vh;overflow:auto;border-radius:16px;background:#fff}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.modal-body{padding:18px}.id-preview{display:grid;place-items:center;min-height:170px;border:2px dashed #b9ccc8;border-radius:12px;background:#edf4f2;text-align:center}.id-preview svg{width:80px;height:80px}
-    .tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{border:0;border-bottom:3px solid transparent;background:transparent;padding:9px 10px;font-weight:850}.tabs button.active{border-color:var(--ruby);color:var(--ruby)}
-    .toast{position:fixed;z-index:70;right:20px;bottom:20px;max-width:360px;padding:12px 14px;border-radius:10px;background:var(--ink);color:#fff;box-shadow:var(--shadow);opacity:0;transform:translateY(20px);transition:.25s}.toast.show{opacity:1;transform:none}.timeline{display:flex;gap:8px;overflow:auto}.step{min-width:100px;text-align:center}.step i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 5px;border-radius:50%;background:var(--line)}.step.done i{background:var(--green);color:#fff}
-    @media(max-width:900px){.shell{grid-template-columns:78px 1fr}.sidebar{padding-inline:8px}.brand div:last-child,.nav button span,.sidebar-foot{display:none}.nav button{text-align:center}.nav b{margin:0}.topbar{padding-inline:14px}.g4,.g3{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:38px 24px}.public-nav a{display:none}.service-grid{grid-template-columns:1fr}.monitor-main{grid-template-columns:1fr}.monitor{overflow:auto}.queue-row{grid-template-columns:58px 1fr auto}.queue-row>.tag{display:none}}
-    @media(max-width:600px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:30;bottom:0;top:auto;height:64px;width:100%;padding:7px}.brand,.sidebar-foot{display:none}.nav{grid-template-columns:repeat(6,1fr)}.nav button{padding:7px 2px;text-align:center}.nav b{display:block;margin:auto}.main{padding-bottom:64px}.topbar h1{max-width:220px}.g2,.g3,.g4{grid-template-columns:1fr}.view{padding:12px}.queue-row{grid-template-columns:55px 1fr}.queue-row>div:last-child{grid-column:2}.public-nav{position:sticky;top:0}.monitor-head h1{font-size:1.2rem}.clock{font-size:.9rem}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruby Health Care Center prototype</title>
+<meta name="claude:search" content="Clickable prototype of an OPD clinic portal: public website, patient booking, reception check-in with live token queue, doctor desk with digital prescriptions and lab and X-ray orders, a partner view for pharmacies, labs and imaging centres, telecaller console and admin. Teal and white, like a clinic management system or EMR dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#0b6f72;--deep:#074a50;--night:#052528;--bright:#14a39a;--mint:#e4f4f2;--ruby:#b0164a;--rubysoft:#fde8ef;--ink:#10292b;--muted:#587173;--bg:#f2f8f7;--line:#d9ebe9;--white:#fff;--amber:#9a5b00;--ambersoft:#fff1d9;--blue:#2f55c8;--bluesoft:#e8eefc;--green:#178a45;--greensoft:#e2f6ea;--grad:linear-gradient(135deg,#14a39a,#0b6f72 55%,#074a50);--sh:0 1px 2px rgba(8,70,74,.06),0 10px 28px -10px rgba(8,70,74,.18)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ruby);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+
+<style>
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:18px 12px;background:var(--night);color:#cfe9e6;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 10px;color:#fff}.brand small{display:block;color:#9fd3cd;font-size:12px}
+.nav{display:grid;gap:4px}.nav button{display:flex;gap:10px;align-items:center;border:0;border-radius:11px;padding:10px 12px;background:transparent;color:#cfe9e6;text-align:left;font-weight:600}
+.nav button svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button:hover{background:rgba(255,255,255,.08)}.nav button[aria-current]{background:#fff;color:var(--deep)}
+.nav .new{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--ruby);color:#fff}
+.sidebar-foot{margin-top:auto;font-size:12px;color:#86bdb7;padding:0 8px}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar h1{font-size:19px}.status{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#20a273;box-shadow:0 0 0 4px #dff3ea}
+.view{padding:22px 24px 40px}.view[hidden]{display:none}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.span2{grid-column:span 2}
+.card{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--sh)}
+.card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}.card-head h2{font-size:17px}.card-head h3{font-size:15px}.card-body{padding:16px 18px}
+.stat{padding:16px 18px;position:relative;overflow:hidden}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;margin-top:2px;font:800 28px Manrope,sans-serif}.stat.hi{background:var(--grad);color:#fff;border:0}.stat.hi small{color:#c9efeb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:11px;padding:8px 14px;background:var(--grad);color:#fff;font-weight:600;box-shadow:0 6px 16px -6px rgba(11,111,114,.55)}
+.btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.ruby{background:var(--ruby);box-shadow:0 6px 16px -6px rgba(176,22,74,.5)}.btn.small{min-height:32px;padding:5px 10px;font-size:13px;border-radius:9px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;background:var(--mint);color:var(--deep);font-size:12px;font-weight:600;white-space:nowrap}
+.tag.wait{background:var(--ambersoft);color:var(--amber)}.tag.called{background:var(--bluesoft);color:var(--blue)}.tag.done{background:var(--greensoft);color:var(--green)}.tag.now{background:var(--rubysoft);color:var(--ruby)}.tag.walk{background:#efe8fb;color:#5b3c8f}
+.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea,input.in,select.in{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;font-size:15px}
+.field textarea{min-height:76px}.field input:focus,.field select:focus,.field textarea:focus,input.in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(11,111,114,.14)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.notice{padding:10px 12px;border-radius:12px;background:var(--mint);font-size:14px}.notice.warn{background:var(--ambersoft);color:#5c3a00}.notice.ruby{background:var(--rubysoft);color:#6d0c2c}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{color:var(--muted);font-size:12px;font-weight:600;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;padding:4px;background:var(--bg);border-radius:12px}.tabs button{border:0;border-radius:9px;background:transparent;padding:7px 12px;font-weight:600;color:var(--muted)}.tabs button[aria-pressed=true]{background:#fff;color:var(--teal);box-shadow:var(--sh)}
+.muted{color:var(--muted)}.small{font-size:13px}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.sidebar{position:fixed;z-index:30;inset:auto 0 0 0;height:auto;padding:6px;flex-direction:row}.brand,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;width:100%}.nav button{flex:none;flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}.nav .new{display:none}main{padding-bottom:72px}.g2{grid-template-columns:minmax(0,1fr)}.view{padding:14px}.topbar{padding:12px 14px}}
+@media(max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}}
+</style>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="gem">R</div><div><strong>Ruby</strong><small>Health Care Center</small></div></div>
-    <nav class="nav" id="roleNav">
-      <button class="active" data-view="public"><b>⌂</b><span>Public website</span></button>
-      <button data-view="patient"><b>♙</b><span>Patient</span></button>
-      <button data-view="reception"><b>◉</b><span>Reception</span></button>
-      <button data-view="doctor"><b>✚</b><span>Doctor desk</span></button>
-      <button data-view="telecaller"><b>☎</b><span>Telecaller</span></button>
-      <button data-view="admin"><b>⚙</b><span>Admin</span></button>
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h16l6 8-14 17L2 12z" fill="#b0164a"/><path d="M8 4l-6 8h28l-6-8z" fill="#e2487a"/><path d="M11 12l5 17 5-17z" fill="#7a0b31"/><path d="M13.5 17.5h5M16 15v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Ruby</strong><small>Health Care Center</small></div></div>
+    <nav class="nav" aria-label="Portal views">
+      <button data-v="public"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Website</button>
+      <button data-v="patient"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Patient<span class="new">New</span></button>
+      <button data-v="reception"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>Reception</button>
+      <button data-v="doctor"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M6 3h2M14 3h2"/><circle cx="18" cy="16" r="2"/><path d="M11 14v1a6 6 0 0 0 7 1"/></svg>Doctor desk<span class="new">New</span></button>
+      <button data-v="partner"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM9 7V4h6v3M12 11v5M9.5 13.5h5"/></svg>Partners<span class="new">New</span></button>
+      <button data-v="telecaller"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Telecaller</button>
+      <button data-v="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Admin</button>
     </nav>
-    <div class="sidebar-foot">Interactive prototype · Sample data only</div>
+    <div class="sidebar-foot">Prototype · sample data only · nothing is really sent</div>
   </aside>
-  <main class="main">
-    <header class="topbar"><h1 id="viewTitle">Public Website</h1><div class="status"><i class="dot"></i><span id="liveStatus">System live</span><button class="btn outline small" id="openMonitor">Waiting-room monitor</button></div></header>
+  <main>
+    <header class="topbar"><h1 id="title">Public website</h1><div class="status"><i class="dot"></i><span>System live</span><button class="btn outline small" data-a="monitor">Waiting-room monitor</button></div></header>
 
-    <section class="view active" id="public">
-      <div class="public">
-        <nav class="public-nav"><div class="rubysign"><div class="gem">R</div><strong>Ruby Health Care Center</strong></div><div><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#camp">Health camp</a><a href="#contact">Contact</a></div></nav>
-        <section class="hero"><div><p class="tag">Gachibowli · Hyderabad</p><h1>Trusted care, close to home.</h1><p>General medicine, pediatric OPD, diabetes and BP care, preventive check-ups and minor procedures.</p><div class="actions"><button class="btn ruby" data-go="patient">Book a visit</button><button class="btn outline" onclick="alert('Prototype: Call clinic with the confirmed phone number.')">Call clinic</button></div></div><div class="hero-card"><h3>Clinic location</h3><p>2-76/7/A, C. Anjaiah Nagar<br>Gachibowli, Hyderabad 500032</p><p><strong>Online capacity:</strong> 10 configurable appointments per doctor-hour</p></div></section>
-        <div class="view-grid" style="padding:24px 0"><section id="services"><h2>What we offer</h2><div class="service-grid"><article class="card service"><h3>General OPD</h3><p>Practical care for common illnesses and follow-ups.</p></article><article class="card service"><h3>Pediatric OPD</h3><p>General medical care for infants, children and adolescents.</p></article><article class="card service"><h3>Diabetes & BP care</h3><p>Monitoring and ongoing chronic-care support.</p></article></div></section></div>
-        <section class="camp" id="camp"><div><small>OPENING-DAY SPECIAL</small><h2>Free sugar, BP and health check-up camp</h2></div><button class="btn outline">Camp details</button></section>
-        <section class="grid g2" id="doctors" style="margin-top:24px"><article class="card"><div class="card-body"><h3>General Medicine & Pediatric OPD</h3><p><strong>15+ years of clinical experience</strong> in adult general medicine and pediatric care.</p><p>License, board certification and registration details will be verified and published before launch.</p></div></article><article class="card"><div class="card-body"><h3>Contact</h3><p id="contact">2-76/7/A, C. Anjaiah Nagar, Gachibowli<br>info@rubyhealthcarecenter.com</p></div></article></section>
-      </div>
-    </section>
+<!-- ================= PUBLIC ================= -->
+<style>
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;padding:40px;border-radius:24px;color:#fff;background:radial-gradient(circle at 10% 110%,rgba(120,235,220,.3),transparent 42%),var(--grad)}
+.hero h2{font-size:clamp(28px,4vw,44px);color:#fff;margin:8px 0 10px}.hero p{color:#dcf4f1;max-width:34em}.hero .tag{background:rgba(255,255,255,.16);color:#fff}
+.hero-card p{color:var(--muted)!important}.hero-card{background:#fff;color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,40,42,.5)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}.svc .card{padding:18px}.svc p{color:var(--muted);margin:6px 0 0}
+.camp{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;padding:20px 22px;border-radius:20px;background:var(--rubysoft);border:1px solid #f6cad8}.camp small{color:var(--ruby);font-weight:700}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding:26px}}
+</style>
+<section class="view" id="v-public">
+  <div class="hero">
+    <div><span class="tag">Gachibowli · Hyderabad</span><h2>Care that fits your day, right here in Gachibowli</h2><p>General medicine and pediatric OPD, diabetes and BP care, and preventive check-ups. Prescriptions and test orders can go digitally to the pharmacy or lab you choose.</p><div class="actions"><button class="btn" style="background:#fff;color:var(--deep)" data-go="patient">Book a visit</button><button class="btn outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" data-a="toast" data-v="The clinic phone number appears here once confirmed.">Call clinic</button></div></div>
+    <div class="hero-card"><h3>Clinic location</h3><p class="muted" style="margin:8px 0">2-76/7/A, C. Anjaiah Nagar<br>Gachibowli, Hyderabad 500032</p><p class="small"><b>Online capacity:</b> 10 appointments per doctor-hour (configurable)</p></div>
+  </div>
+  <div class="svc">
+    <article class="card"><h3>General OPD</h3><p>Care for common illnesses and follow-ups.</p></article>
+    <article class="card"><h3>Pediatric OPD</h3><p>Medical care for infants, children and adolescents.</p></article>
+    <article class="card"><h3>Diabetes and BP care</h3><p>Monitoring and ongoing chronic-care support.</p></article>
+    <article class="card"><h3>Digital prescriptions</h3><p>Your prescription on your phone, sent to a pharmacy only if you choose one.</p></article>
+  </div>
+  <div class="camp"><div><small>Opening-day special</small><h2 style="font-size:22px;margin-top:4px">Free sugar, BP and health check-up camp</h2></div><button class="btn ruby">Camp details</button></div>
+  <p class="small muted" style="margin-top:14px">Doctor profiles, qualifications and registration numbers are published only after verification.</p>
+</section>
 
-    <section class="view" id="patient">
-      <div class="grid g3"><article class="card" style="grid-column:span 2"><div class="card-head"><h2>Book an appointment</h2><span class="tag">Step 1 of 3</span></div><div class="card-body"><div class="grid g2"><div class="field"><label>Doctor</label><select id="patientDoctor"><option>General Medicine & Pediatric OPD</option><option>Dr. Profile to be confirmed</option></select></div><div class="field"><label>Date</label><input type="date" value="2026-12-23"></div><div class="field"><label>Time slot</label><select id="patientSlot"><option>09:00 AM · 7 / 10</option><option>10:00 AM · 3 / 10</option><option>11:00 AM · 9 / 10</option><option>12:00 PM · 10 / 10 — waitlist</option></select></div><div class="field"><label>Visit type</label><select><option>General medicine</option><option>Pediatric consultation</option><option>Diabetes / BP follow-up</option><option>New consultation</option><option>Follow-up</option></select></div></div><div class="actions"><button class="btn ruby" id="patientContinue">Continue</button><button class="btn outline" id="patientCancel">Cancel</button></div></div></article><aside class="card"><div class="card-head"><h3>Your next visit</h3></div><div class="card-body"><div class="notice"><strong>RHC018</strong><br>23 Dec · 10:00 AM<br>General Medicine & Pediatric OPD</div><div class="actions" style="margin-top:12px"><button class="btn small outline">Reschedule</button><button class="btn small outline">Cancel</button></div></div></aside></div>
-    </section>
+<!-- ================= PATIENT ================= -->
+<style>
+.order{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}.order+.order{margin-top:12px}
+.order-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}.order h3{font-size:15px}
+.kind{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font:800 13px Manrope,sans-serif;margin-right:8px;vertical-align:middle}
+.k-rx{background:var(--mint);color:var(--teal)}.k-lab{background:var(--bluesoft);color:var(--blue)}.k-img{background:#efe8fb;color:#5b3c8f}
+.steps{display:flex;gap:0;margin:14px 0 6px;overflow-x:auto}.steps div{flex:1;min-width:84px;text-align:center;font-size:12px;color:var(--muted);position:relative}
+.steps div::before{content:"";display:block;width:14px;height:14px;margin:0 auto 6px;border-radius:50%;background:var(--line);position:relative;z-index:1}
+.steps div::after{content:"";position:absolute;top:6px;left:50%;width:100%;height:2px;background:var(--line)}.steps div:last-child::after{display:none}
+.steps .ok{color:var(--ink);font-weight:600}.steps .ok::before{background:var(--teal)}.steps .ok::after{background:var(--teal)}
+.items{margin:8px 0 0;padding-left:18px;color:var(--ink)}.items li{margin:2px 0}
+</style>
+<section class="view" id="v-patient" hidden>
+  <div class="tabs" role="group" aria-label="Patient sections"><button data-a="ptab" data-v="orders">My prescriptions and orders</button><button data-a="ptab" data-v="book">Book a visit</button></div>
+  <div id="p-orders">
+    <div class="grid g3">
+      <div class="span2"><div class="card"><div class="card-head"><h2 id="p-name">Lakshmi Iyer</h2><span class="tag">Signed in with OTP · sample patient</span></div><div class="card-body" id="p-list"></div></div></div>
+      <aside class="grid" style="align-content:start">
+        <div class="card"><div class="card-head"><h3>How sharing works</h3></div><div class="card-body small">
+          <p style="margin-top:0">You always get your prescription and test orders on your phone.</p>
+          <p>If you want, send them to a pharmacy, lab or X-ray centre <b>you choose</b>. Nothing is shared without your consent, and every share is recorded.</p>
+          <p style="margin-bottom:0" class="muted">The clinic receives no payment from partners for your choice.</p></div></div>
+        <div class="card"><div class="card-head"><h3>Your next visit</h3></div><div class="card-body"><div class="notice"><b>RHC031</b> · Follow-up in 14 days<br>General Medicine and Pediatric OPD</div></div></div>
+      </aside>
+    </div>
+  </div>
+  <div id="p-book" hidden>
+    <div class="grid g3"><article class="card span2"><div class="card-head"><h2>Book an appointment</h2><span class="tag">Step 1 of 3</span></div><div class="card-body"><div class="grid g2"><div class="field"><label for="bk-doc">Doctor</label><select id="bk-doc"><option>General Medicine and Pediatric OPD</option><option>Second doctor (profile to be confirmed)</option></select></div><div class="field"><label for="bk-date">Date</label><input id="bk-date" type="date"></div><div class="field"><label for="bk-slot">Time slot</label><select id="bk-slot"><option>09:00 AM · 7 of 10 booked</option><option>10:00 AM · 3 of 10 booked</option><option>11:00 AM · 9 of 10 booked</option><option>12:00 PM · full, join waitlist</option></select></div><div class="field"><label for="bk-type">Visit type</label><select id="bk-type"><option>General medicine</option><option>Pediatric consultation</option><option>Diabetes or BP follow-up</option></select></div></div><div class="actions"><button class="btn" data-a="book">Continue</button></div></div></article></div>
+  </div>
+</section>
 
-    <section class="view" id="reception">
-      <div class="grid g4"><article class="card stat accent"><small>WAITING</small><strong id="waitingCount">6</strong></article><article class="card stat ruby"><small>WITH DOCTOR</small><strong id="doctorCount">2</strong></article><article class="card stat"><small>COMPLETE TODAY</small><strong id="completeCount">14</strong></article><article class="card stat"><small>HOURLY LIMIT</small><strong id="limitCount">10</strong></article></div>
-      <div class="grid g2" style="margin-top:16px"><article class="card" style="grid-column:span 1"><div class="card-head"><h2>Today's queue</h2><div class="actions"><button class="btn small outline" id="refreshQueue">Refresh</button><button class="btn ruby small" id="addWalkin">+ Walk-in</button></div></div><div class="card-body"><div class="queue" id="queueList"></div></div></article><article class="card"><div class="card-head"><h2>Quick check-in</h2><span class="tag">Reception</span></div><div class="card-body"><div class="tabs"><button class="active" data-checktab="search">Find patient</button><button data-checktab="id">Scan ID</button><button data-checktab="new">New patient</button></div><div id="checkSearch"><div class="field"><label>Search name or phone</label><input id="patientSearch" placeholder="e.g. Aarav or 98765…"></div><div class="field"><label>Visit type</label><select id="visitType"><option>Booked appointment</option><option>Walk-in / squeeze-in</option></select></div><button class="btn" id="checkInButton">Check in patient</button></div><div id="checkId" style="display:none"><div class="id-preview"><div><svg viewBox="0 0 100 100" fill="none" stroke="#0e7774" stroke-width="4"><rect x="20" y="15" width="60" height="70" rx="6"/><circle cx="50" cy="42" r="12"/><path d="M34 69c4-10 28-10 32 0M12 50h16M72 50h16"/></svg><br><strong>Camera / ID scanner</strong><br><small>Supports Aadhaar, DL, Voter ID, PAN or photo ID</small></div></div><div class="actions" style="margin-top:12px"><button class="btn" id="simulateScan">Simulate OCR scan</button><button class="btn outline">Manual entry</button></div></div><div id="checkNew" style="display:none"><div class="grid g2"><div class="field"><label>First name</label><input placeholder="First name"></div><div class="field"><label>Last name</label><input placeholder="Surname"></div><div class="field"><label>Mobile</label><input placeholder="10-digit mobile"></div><div class="field"><label>Date of birth</label><input type="date"></div></div><button class="btn" id="createWalkin">Create and squeeze-in</button></div></div></article></div>
-    </section>
+<!-- ================= RECEPTION ================= -->
+<style>
+.queue{display:grid;gap:8px}.qrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.qrow.now{border:2px solid var(--teal);background:#f4fbfa}.qrow strong{display:block}.qrow small{color:var(--muted)}.tok{font:800 15px Manrope,sans-serif;color:var(--teal)}
+.idbox{display:grid;place-items:center;min-height:150px;border:2px dashed var(--line);border-radius:14px;background:var(--bg);text-align:center;padding:14px}
+@media(max-width:600px){.qrow{grid-template-columns:60px minmax(0,1fr)}.qrow>.tag{display:none}.qrow>:last-child{grid-column:2}}
+</style>
+<section class="view" id="v-reception" hidden>
+  <div class="grid g4"><div class="card stat hi"><small>Waiting</small><strong id="k-wait">0</strong></div><div class="card stat"><small>With doctor</small><strong id="k-doc">0</strong></div><div class="card stat"><small>Completed today</small><strong id="k-done">14</strong></div><div class="card stat"><small>Hourly limit</small><strong>10</strong></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card"><div class="card-head"><h2>Today's queue</h2><div class="actions"><button class="btn small" data-a="walkin">+ Walk-in</button></div></div><div class="card-body"><div class="queue" id="q-reception"></div></div></article>
+    <article class="card"><div class="card-head"><h2>Quick check-in</h2></div><div class="card-body">
+      <div class="tabs" role="group" aria-label="Check-in method"><button data-a="ctab" data-v="find" aria-pressed="true">Find patient</button><button data-a="ctab" data-v="id">Scan ID</button><button data-a="ctab" data-v="new">New patient</button></div>
+      <div id="c-find"><div class="field"><label for="c-q">Name or phone</label><input id="c-q" placeholder="e.g. Aarav or 98765"></div><button class="btn" data-a="toast" data-v="Patient checked in and added to the waiting queue">Check in</button></div>
+      <div id="c-id" hidden><div class="idbox"><div><b>Camera ID scanner</b><br><span class="small muted">Aadhaar, driving licence, voter ID, PAN or other photo ID. Staff confirm every field; no ID image is stored.</span></div></div><div class="actions" style="margin-top:12px"><button class="btn" data-a="scan">Simulate scan</button><button class="btn outline">Manual entry</button></div></div>
+      <div id="c-new" hidden><div class="grid g2"><div class="field"><label for="n-f">First name</label><input id="n-f"></div><div class="field"><label for="n-l">Surname</label><input id="n-l"></div><div class="field"><label for="n-m">Mobile</label><input id="n-m" inputmode="numeric"></div><div class="field"><label for="n-d">Date of birth</label><input id="n-d" type="date"></div></div><button class="btn" data-a="toast" data-v="Walk-in profile created">Create and add to queue</button></div>
+    </div></article>
+  </div>
+</section>
 
-    <section class="view" id="doctor">
-      <div class="grid g3"><article class="card" style="grid-column:span 2"><div class="card-head"><h2>Doctor queue</h2><span class="tag">General Medicine & Pediatric OPD</span></div><div class="card-body"><div class="queue" id="doctorQueue"></div></div></article><article class="card"><div class="card-head"><h3>Selected patient</h3></div><div class="card-body" id="doctorPatient"><h2>Aarav N.</h2><p><strong>RHC018</strong> · 10:00 AM<br>General medicine · Arrived 09:52 AM</p><div class="field"><label>Vitals</label><input placeholder="BP / Pulse / Temp / Weight / SpO₂"></div><div class="field"><label>Clinical notes</label><textarea placeholder="Private clinical notes"></textarea></div><button class="btn ruby">Complete visit</button></div></article></div>
-    </section>
+<!-- ================= DOCTOR ================= -->
+<style>
+.dgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.rxrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 70px minmax(0,1.2fr) 36px;gap:6px;margin-bottom:6px}
+.rxrow input,.rxrow select{min-height:38px;font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:9px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:flex;gap:6px;align-items:center;padding:7px 11px;border:1.5px solid var(--line);border-radius:99px;font-size:14px;cursor:pointer;background:#fff}
+.chips input{accent-color:var(--teal)}.chips label:has(input:checked){border-color:var(--teal);background:var(--mint);font-weight:600}
+.pt-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.contact{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--muted)}.contact a{color:var(--teal);font-weight:600}
+.sendcontact{flex-basis:100%;padding-left:42px}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}.dmap{width:100%;height:auto;background:#f4fbfa;border-radius:14px}
+.cand{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.finder{grid-template-columns:minmax(0,1fr)}.sendcontact{padding-left:0}}
+.sendbox{margin:14px 0 6px;padding:14px;border:1.5px solid var(--teal);border-radius:14px;background:#f4fbfa}.sendbox h3{font-size:15px}
+.sendrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.sendrow select{flex:1;min-width:220px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:6px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}.consent input{accent-color:var(--teal);width:18px;height:18px;margin-top:2px;flex:none}
+.inbox-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1000px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.rxrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="view" id="v-doctor" hidden>
+  <div class="dgrid">
+    <div class="grid">
+      <article class="card"><div class="card-head"><h2>My queue</h2><span class="tag">Morning OPD</span></div><div class="card-body"><div class="queue" id="q-doctor"></div></div></article>
+      <article class="card"><div class="card-head"><h2>Results inbox</h2><span class="tag now" id="inbox-count">0</span></div><div class="card-body" id="inbox"></div></article>
+    </div>
+    <article class="card" id="consult"></article>
+  </div>
+</section>
 
-    <section class="view" id="telecaller">
-      <div class="grid g2"><article class="card"><div class="card-head"><h2>Call booking console</h2></div><div class="card-body"><div class="grid g2"><div class="field"><label>Patient name</label><input placeholder="Patient name"></div><div class="field"><label>Phone</label><input placeholder="Mobile number"></div><div class="field"><label>Doctor / visit pool</label><select><option>General Medicine & Pediatric OPD</option></select></div><div class="field"><label>Visit type</label><select><option>General medicine</option><option>Pediatric consultation</option><option>Diabetes / BP follow-up</option></select></div><div class="field"><label>Slot</label><select><option>10:00 AM</option><option>11:00 AM</option></select></div></div><div class="actions"><button class="btn ruby">Create booking</button><button class="btn outline">Send payment link</button></div></div></article><article class="card"><div class="card-head"><h2>Call follow-up</h2></div><div class="card-body"><table><thead><tr><th>Patient</th><th>Action</th><th>Due</th></tr></thead><tbody><tr><td>Meera S. · Pediatric</td><td><button class="btn small outline">Call</button></td><td>Today</td></tr><tr><td>Rahul K. · General</td><td><button class="btn small outline">Call</button></td><td>Today</td></tr></tbody></table></div></article></div>
-    </section>
+<!-- ================= PARTNER ================= -->
+<section class="view" id="v-partner" hidden>
+  <div class="notice warn" style="margin-bottom:14px"><b>This is what a pharmacy, lab or X-ray centre sees.</b> In the live system they open a secure link sent by WhatsApp or email and confirm with a one-time code. They see only what they need to fill the order: patient name, age, the order and the doctor's details. No phone number, no clinical notes.</div>
+  <div class="grid g3">
+    <aside class="card" style="align-self:start"><div class="card-head"><h3>Signed in as</h3></div><div class="card-body"><div class="field"><label for="pt-sel">Partner (switch for the demo)</label><select id="pt-sel"></select></div><p class="small muted" id="pt-meta"></p></div></aside>
+    <div class="span2"><div class="card"><div class="card-head"><h2>Incoming orders</h2><span class="tag" id="pt-count"></span></div><div class="card-body" id="pt-list"></div></div></div>
+  </div>
+</section>
 
-    <section class="view" id="admin">
-      <div class="grid g4"><article class="card stat"><small>DOCTOR POOLS</small><strong>1</strong></article><article class="card stat"><small>BOOKINGS TODAY</small><strong id="bookingCount">38</strong></article><article class="card stat"><small>WALK-INS</small><strong id="walkCount">8</strong></article><article class="card stat ruby"><small>NO-SHOWS</small><strong>3</strong></article></div><div class="grid g2" style="margin-top:16px"><article class="card"><div class="card-head"><h2>Doctor/hour capacity</h2><button class="btn small ruby">Save changes</button></div><div class="card-body"><table><thead><tr><th>Doctor / pool</th><th>09 AM</th><th>10 AM</th><th>11 AM</th><th>12 PM</th></tr></thead><tbody><tr><td>General Medicine & Pediatric OPD</td><td><input type="number" value="10" style="width:54px"></td><td><input type="number" value="10" style="width:54px"></td><td><input type="number" value="10" style="width:54px"></td><td><input type="number" value="8" style="width:54px"></td></tr></tbody></table></div></article><article class="card"><div class="card-head"><h2>Daily collection</h2><span class="tag done">Matches</span></div><div class="card-body"><table><tbody><tr><td>Cash</td><td><strong>₹18,400</strong></td></tr><tr><td>UPI</td><td><strong>₹32,650</strong></td></tr><tr><td>Refunds</td><td><strong>₹500</strong></td></tr><tr><td>Net total</td><td><strong>₹50,550</strong></td></tr></tbody></table></div></article></div>
-    </section>
+<!-- ================= TELECALLER ================= -->
+<section class="view" id="v-telecaller" hidden>
+  <div class="grid g2"><article class="card"><div class="card-head"><h2>Call booking console</h2></div><div class="card-body"><div class="grid g2"><div class="field"><label for="t-n">Patient name</label><input id="t-n"></div><div class="field"><label for="t-p">Phone</label><input id="t-p" inputmode="numeric"></div><div class="field"><label for="t-v">Visit type</label><select id="t-v"><option>General medicine</option><option>Pediatric consultation</option><option>Diabetes or BP follow-up</option></select></div><div class="field"><label for="t-s">Slot</label><select id="t-s"><option>10:00 AM</option><option>11:00 AM</option></select></div></div><div class="actions"><button class="btn" data-a="toast" data-v="Booking created and SMS sent (simulated)">Create booking</button><button class="btn outline" data-a="toast" data-v="UPI payment link sent (simulated)">Send payment link</button></div></div></article>
+  <article class="card"><div class="card-head"><h2>Follow-ups due</h2></div><div class="card-body scroll"><table><thead><tr><th>Patient</th><th>Reason</th><th>Due</th><th></th></tr></thead><tbody><tr><td>Meera S.</td><td>Pediatric review</td><td>Today</td><td><button class="btn small outline" data-a="toast" data-v="Call logged">Call</button></td></tr><tr><td>Lakshmi I.</td><td>Lab results ready</td><td>Today</td><td><button class="btn small outline" data-a="toast" data-v="Call logged">Call</button></td></tr><tr><td>Rahul K.</td><td>X-ray pending</td><td>Tomorrow</td><td><button class="btn small outline" data-a="toast" data-v="Call logged">Call</button></td></tr></tbody></table></div></article></div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section class="view" id="v-admin" hidden>
+  <div class="grid g4"><div class="card stat hi"><small>Bookings today</small><strong>38</strong></div><div class="card stat"><small>Orders issued today</small><strong id="a-orders">0</strong></div><div class="card stat"><small>Shared with partners</small><strong id="a-shared">0</strong></div><div class="card stat"><small>Results received</small><strong id="a-results">0</strong></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card"><div class="card-head"><h2>Partner directory</h2><button class="btn small" data-a="finder" data-v="">+ Find or add a partner</button></div><div class="card-body">
+      <div id="a-map" style="max-width:420px;margin:0 auto 12px"></div>
+      <div class="scroll"><table><thead><tr><th>Partner</th><th>Contact</th><th>Sends by</th></tr></thead><tbody id="a-partners"></tbody></table></div>
+      <p class="small muted">Rule built in: no paid ranking, no default partner, no referral fees.</p></div></article>
+    <article class="card"><div class="card-head"><h2>Consent and sharing log</h2><span class="tag">Kept for audits</span></div><div class="card-body scroll"><table><thead><tr><th>Time</th><th>Who</th><th>What</th></tr></thead><tbody id="a-log"></tbody></table></div></article>
+    <article class="card"><div class="card-head"><h2>Doctor/hour capacity</h2></div><div class="card-body scroll"><table><thead><tr><th>Doctor</th><th>9 AM</th><th>10 AM</th><th>11 AM</th><th>12 PM</th></tr></thead><tbody><tr><td>General Medicine and Pediatric OPD</td><td><input class="in" type="number" value="10" style="width:64px" aria-label="9 AM"></td><td><input class="in" type="number" value="10" style="width:64px" aria-label="10 AM"></td><td><input class="in" type="number" value="10" style="width:64px" aria-label="11 AM"></td><td><input class="in" type="number" value="8" style="width:64px" aria-label="12 PM"></td></tr></tbody></table></div></article>
+    <article class="card"><div class="card-head"><h2>Daily collection</h2><span class="tag done">Matches</span></div><div class="card-body"><table><tbody><tr><td>Cash</td><td><b>₹18,400</b></td></tr><tr><td>UPI</td><td><b>₹32,650</b></td></tr><tr><td>Refunds</td><td><b>₹500</b></td></tr><tr><td>Net total</td><td><b>₹50,550</b></td></tr></tbody></table></div></article>
+  </div>
+</section>
   </main>
 </div>
 
-<section class="monitor" id="monitor"><header class="monitor-head"><div class="monitor-brand"><div class="gem">R</div><div><h1>Ruby Health Care Center</h1><small>Live OPD queue · please wait for your token</small></div></div><div class="clock"><span id="monitorClock"></span></div></header><div class="monitor-main"><article class="now"><div class="now-label">Now serving</div><div class="now-name" id="monitorNowName">Aarav N.</div><div class="now-token" id="monitorNowToken">RHC018</div><p>Please proceed to consultation</p></article><div class="monitor-right"><article class="next"><h2>Next</h2><div id="monitorNext"></div></article><article class="waiting"><h2>Waiting</h2><div id="monitorWaiting"></div></article></div></div><footer style="display:flex;justify-content:space-between"><span>Online and walk-in patients are served by live queue order.</span><button class="btn outline" id="closeMonitor">Exit monitor</button></footer></section>
-
-<div class="modal-backdrop" id="walkModal"><div class="modal"><div class="modal-head"><h2>Add walk-in / squeeze-in</h2><button class="btn outline small" id="closeWalk">×</button></div><div class="modal-body"><div class="notice warn">This patient will be added to the end of the current queue. Staff action will be audited.</div><div class="grid g2" style="margin-top:14px"><div class="field"><label>First name</label><input id="walkFirst" value="Meera"></div><div class="field"><label>Last name</label><input id="walkLast" value="Sharma"></div><div class="field"><label>Mobile</label><input id="walkPhone" value="98765 43210"></div><div class="field"><label>Photo ID type</label><select id="walkId"><option>Aadhaar</option><option>Driving Licence</option><option>Voter ID</option><option>PAN</option><option>Other photo ID</option></select></div></div><div class="id-preview"><div><strong>ID verification</strong><br><small>Manual entry or camera / OCR scan will be confirmed by staff</small></div></div><div class="actions" style="margin-top:14px"><button class="btn outline" id="walkManual">Enter manually</button><button class="btn ruby" id="confirmWalkin">Verify and add to queue</button></div></div></div></div>
-<div class="modal-backdrop" id="scanModal"><div class="modal"><div class="modal-head"><h2>Confirm identity details</h2><button class="btn outline small" id="closeScan">×</button></div><div class="modal-body"><div class="notice">OCR result is a draft. Staff must confirm it against the physical or official document.</div><div class="grid g2" style="margin-top:14px"><div class="field"><label>Extracted name</label><input value="Aarav Nair"></div><div class="field"><label>ID type</label><select><option>Aadhaar</option><option>Driving Licence</option><option>Voter ID</option><option>PAN</option></select></div><div class="field"><label>Reference</label><input value="XXXX XXXX 4821"></div><div class="field"><label>Verified by</label><input value="Reception analyst"></div></div><div class="actions"><button class="btn outline" id="scanReject">Reject / manual entry</button><button class="btn ruby" id="scanConfirm">Confirm match</button></div></div></div></div>
-<div class="toast" id="toast"></div>
+<!-- ================= OVERLAYS ================= -->
+<style>
+.monitor{position:fixed;z-index:50;inset:0;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:30px;background:var(--night);color:#fff}.monitor[hidden]{display:none}
+.mon-main{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}.mon-box{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;background:rgba(255,255,255,.05)}
+.mon-now{border:3px solid var(--bright)}.mon-now .lbl{color:#8ff0e6;font-weight:700}.mon-now .nm{font:800 clamp(36px,6vw,72px)/1.05 Manrope,sans-serif;margin:16px 0}.mon-now .tk{font:800 36px Manrope,sans-serif;color:#8ff0e6}
+.mon-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:20px}
+@media(max-width:820px){.mon-main{grid-template-columns:1fr}.monitor{overflow:auto}}
+dialog{border:0;border-radius:20px;padding:0;width:min(860px,94vw);max-height:90vh;box-shadow:0 30px 80px rgba(0,30,32,.4)}dialog::backdrop{background:rgba(5,37,40,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.db{padding:18px}
+.rx-paper{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}.rx-letter{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--teal);padding-bottom:10px;margin-bottom:12px}
+.qr{width:84px;height:84px;flex:none}
+.opt{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}.opt:has(input:checked){border-color:var(--teal);background:var(--mint)}.opt input{accent-color:var(--teal)}
+.toast{position:fixed;z-index:70;right:18px;bottom:18px;max-width:380px;padding:12px 15px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:var(--sh);opacity:0;transform:translateY(16px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:820px){.toast{bottom:84px}}
+</style>
+<section class="monitor" id="monitor" hidden aria-label="Waiting-room monitor">
+  <header style="display:flex;justify-content:space-between;align-items:center"><div><h1 style="font-size:28px;color:#fff">Ruby Health Care Center</h1><span style="color:#9fd3cd">Live OPD queue · please wait for your token</span></div><span id="clock" style="font-size:22px"></span></header>
+  <div class="mon-main"><div class="mon-box mon-now"><div class="lbl">Now serving</div><div class="nm" id="m-name"></div><div class="tk" id="m-token"></div><p>Please go to the consultation room</p></div><div class="grid" style="align-content:start"><div class="mon-box"><h2 style="color:#fff">Next</h2><div id="m-next"></div></div><div class="mon-box"><h2 style="color:#fff">Waiting</h2><div id="m-wait"></div></div></div></div>
+  <footer style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="color:#9fd3cd">Shows token and first name only. No phone, diagnosis or ID details.</span><button class="btn outline" data-a="monitor-close">Exit monitor</button></footer>
+</section>
+<dialog id="dlg"><div class="dh"><h2 id="dlg-t" style="font-size:18px"></h2><button class="btn outline small" data-a="close" aria-label="Close">✕</button></div><div class="db" id="dlg-b"></div></dialog>
+<style>
+.chat-fab{position:fixed;z-index:60;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;box-shadow:0 14px 30px -10px rgba(7,74,80,.7)}
+.chat-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat{position:fixed;z-index:61;right:18px;bottom:82px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;border-radius:20px;background:#fff;box-shadow:0 30px 70px -20px rgba(5,37,40,.55);overflow:hidden}.chat[hidden]{display:none}
+.chat-h{display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--grad);color:#fff}.chat-h b{display:block}.chat-h small{color:#c9efeb}.chat-h button{margin-left:auto;border:0;background:rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:9px}
+.chat-note{padding:8px 14px;font-size:12px;background:var(--ambersoft);color:#5c3a00}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45}.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}.msg.me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.msg.urgent{background:var(--rubysoft);border-color:#f6cad8;color:#6d0c2c}
+.msg a{color:inherit;font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}.quick button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font-size:13px;font-weight:600;color:var(--deep)}
+.chat-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}.chat-f input{flex:1;min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;font-size:16px}
+@media(max-width:820px){.chat-fab{bottom:84px}.chat{bottom:146px}}
+</style>
+<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Ask Ruby</button>
+<section class="chat" id="chat" hidden aria-label="Ruby clinic assistant">
+  <div class="chat-h"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h16l6 8-14 17L2 12z" fill="#fff" opacity=".95"/><path d="M13.5 17.5h5M16 15v5" stroke="#0b6f72" stroke-width="2" stroke-linecap="round"/></svg><div><b>Ask Ruby</b><small>Clinic assistant · usually instant</small></div><button data-c="x" aria-label="Close chat">✕</button></div>
+  <div class="chat-note">Automated assistant for general information. It does not diagnose or give doses. In an emergency call <b>108</b> or <b>112</b>.</div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="quick" id="chatQuick"></div>
+  <form class="chat-f" id="chatForm"><input id="chatIn" placeholder="Ask about timings, tests, medicines…" aria-label="Your question" autocomplete="off"><button class="btn">Send</button></form>
+</section>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const patients=[
- {token:'RHC018',name:'Aarav Nair',display:'Aarav N.',status:'Called'},
- {token:'RHC019',name:'Meera Shah',display:'Meera S.',status:'Waiting'},
- {token:'RHC020',name:'Rahul Kumar',display:'Rahul K.',status:'Waiting'},
- {token:'RHC021',name:'Priya Reddy',display:'Priya R.',status:'Waiting'},
- {token:'RHC022',name:'Imran Khan',display:'Imran K.',status:'Waiting'},
- {token:'RHC023',name:'Lakshmi Iyer',display:'Lakshmi I.',status:'With Doctor'},
- {token:'RHC024',name:'Suresh Patel',display:'Suresh P.',status:'Waiting'}
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)};
+const dlg=$('#dlg');const modal=(t,h)=>{$('#dlg-t').textContent=t;$('#dlg-b').innerHTML=h;dlg.showModal()};
+
+const DOCTOR={name:'Dr. (name to be confirmed)',quals:'MBBS, MD',reg:'TSMC/xxxxx (to be added)'};
+const KIND={rx:{label:'Prescription',partner:'Pharmacy',art:'a',code:'Rx',cls:'k-rx',steps:['Issued','Shared','Received','Ready','Dispensed']},
+            lab:{label:'Lab tests',partner:'Lab',art:'a',code:'Lab',cls:'k-lab',steps:['Issued','Shared','Received','Sample collected','Results uploaded']},
+            img:{label:'X-ray / imaging',partner:'X-ray centre',art:'an',code:'XR',cls:'k-img',steps:['Issued','Shared','Received','Scan done','Results uploaded']}};
+const LABS=['CBC','Fasting blood sugar','HbA1c','Lipid profile','TSH','LFT','Creatinine','Urine routine','Vitamin D','Dengue NS1'];
+const REGIONS=['Chest','Knee','Lumbar spine','Cervical spine','Wrist','Ankle','Shoulder','Abdomen','Paranasal sinuses'];
+
+const S={
+ queue:[
+  {token:'RHC018',name:'Aarav Nair',age:34,sex:'M',status:'Called',visit:'General medicine'},
+  {token:'RHC019',name:'Meera Shah',age:7,sex:'F',status:'Waiting',visit:'Pediatric consultation'},
+  {token:'RHC020',name:'Rahul Kumar',age:41,sex:'M',status:'Waiting',visit:'Knee pain'},
+  {token:'RHC021',name:'Priya Reddy',age:29,sex:'F',status:'Waiting',visit:'Fever'},
+  {token:'RHC022',name:'Imran Khan',age:52,sex:'M',status:'Waiting',visit:'Diabetes follow-up'},
+  {token:'RHC023',name:'Lakshmi Iyer',age:58,sex:'F',status:'With doctor',visit:'BP follow-up'},
+  {token:'RHC024',name:'Suresh Patel',age:63,sex:'M',status:'Waiting',visit:'Cough'}],
+ next:25,
+ partners:[
+  {id:'ph1',kind:'rx',name:'Pharmacy A',address:'Shop 4, Gachibowli main road',area:'Gachibowli',km:0.4,phone:'+91 55500 10001',whatsapp:'+91 55500 10001',email:'orders@pharmacy-a.example',channel:'WhatsApp',licence:'Drug licence on file'},
+  {id:'ph2',kind:'rx',name:'Pharmacy B',address:'Plot 12, Indira Nagar',area:'Indira Nagar',km:1.1,phone:'+91 55500 10002',whatsapp:'+91 55500 10002',email:'rx@pharmacy-b.example',channel:'WhatsApp',licence:'Drug licence on file'},
+  {id:'ph3',kind:'rx',name:'Pharmacy C',address:'Telecom Nagar circle',area:'Telecom Nagar',km:1.8,phone:'+91 55500 10003',whatsapp:'',email:'store@pharmacy-c.example',channel:'Email',licence:'Drug licence on file'},
+  {id:'lb1',kind:'lab',name:'Diagnostic Lab A',address:'1st floor, DLF road',area:'Gachibowli',km:0.7,phone:'+91 55500 20001',whatsapp:'+91 55500 20001',email:'reports@lab-a.example',channel:'Email',note:'Home sample collection',licence:'NABL accredited'},
+  {id:'lb2',kind:'lab',name:'Diagnostic Lab B',address:'Kondapur main road',area:'Kondapur',km:2.3,phone:'+91 55500 20002',whatsapp:'+91 55500 20002',email:'desk@lab-b.example',channel:'WhatsApp',licence:''},
+  {id:'im1',kind:'img',name:'Imaging Centre A',address:'Botanical Garden road',area:'Kondapur',km:2.9,phone:'+91 55500 30001',whatsapp:'',email:'xray@imaging-a.example',channel:'Email',licence:'AERB-registered X-ray unit'},
+  {id:'im2',kind:'img',name:'Imaging Centre B',address:'Hitech City road',area:'Madhapur',km:4.2,phone:'+91 55500 30002',whatsapp:'+91 55500 30002',email:'front@imaging-b.example',channel:'WhatsApp',licence:'AERB-registered X-ray unit'}],
+ nearby:[
+  {id:'n1',kind:'rx',name:'Pharmacy D',address:'Near Gachibowli stadium',area:'Gachibowli',km:0.9,phone:'+91 55500 10004',whatsapp:'+91 55500 10004',email:'hello@pharmacy-d.example'},
+  {id:'n2',kind:'rx',name:'Pharmacy E (24 hours)',address:'Nanakramguda road',area:'Nanakramguda',km:2.6,phone:'+91 55500 10005',whatsapp:'',email:'care@pharmacy-e.example'},
+  {id:'n3',kind:'lab',name:'Diagnostic Lab C',address:'Khajaguda junction',area:'Khajaguda',km:3.4,phone:'+91 55500 20003',whatsapp:'+91 55500 20003',email:'lab@lab-c.example'},
+  {id:'n4',kind:'img',name:'Imaging Centre C',address:'Lingampally road',area:'Serilingampally',km:4.6,phone:'+91 55500 30003',whatsapp:'',email:'scan@imaging-c.example'},
+  {id:'n5',kind:'lab',name:'Diagnostic Lab D',address:'Financial District',area:'Nanakramguda',km:1.6,phone:'+91 55500 20004',whatsapp:'+91 55500 20004',email:'book@lab-d.example'}],
+ orders:[
+  {id:'ORD-1040',token:'RHC009',patient:'Lakshmi Iyer',age:58,sex:'F',kind:'rx',items:['Amlodipine 5 mg · 1 tab · 1-0-0 · 30 days · morning'],partner:'ph1',step:3,date:'Last week',verify:'RX-7K2Q'},
+  {id:'ORD-1041',token:'RHC009',patient:'Lakshmi Iyer',age:58,sex:'F',kind:'lab',items:['Lipid profile','Creatinine'],partner:'lb1',step:4,date:'Last week',verify:'LB-3M9D',result:'lipid-creatinine-report.pdf',reviewed:false},
+  {id:'ORD-1042',token:'RHC011',patient:'Rahul Kumar',age:41,sex:'M',kind:'img',items:['X-ray Knee AP and lateral (right) · Pain after fall, rule out fracture · Routine'],partner:null,step:0,date:'Yesterday',verify:'XR-5T1P'}],
+ nextOrder:1043,
+ audit:[{t:'Last week',who:'Lakshmi Iyer (patient)',what:'Consented: ORD-1040 prescription shared with Pharmacy A'},{t:'Last week',who:'Lakshmi Iyer (patient)',what:'Consented: ORD-1041 lab tests shared with Diagnostic Lab A'},{t:'Yesterday',who:'Diagnostic Lab A',what:'Uploaded results for ORD-1041'}],
+ sel:'RHC023',
+ draft:null,
+ dtab:'rx',
+ me:'Lakshmi Iyer',
+ partnerId:'ph1'
+};
+const blankDraft=()=>({notes:'',dx:'',rx:[{drug:'',str:'',dose:'',freq:'1-0-1',days:'',note:''}],labs:[],img:{on:false,region:'Chest',view:'PA',side:'',reason:'',urgency:'Routine'},generic:true,fu:'',route:{rx:'',lab:'',img:''},inperson:false});
+S.draft=blankDraft();
+const log=(who,what)=>S.audit.unshift({t:now(),who,what});
+const partner=id=>S.partners.find(p=>p.id===id);
+const mapsUrl=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.address+', '+p.area+', Hyderabad');
+const contact=p=>`<span class="contact"><span>${esc(p.address)}, ${esc(p.area)} · ${p.km} km</span><a href="tel:${esc(p.phone.replace(/\s/g,''))}">Call ${esc(p.phone)}</a>${p.whatsapp?`<a href="https://wa.me/${esc(p.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<a href="mailto:${esc(p.email)}">${esc(p.email)}</a><a href="${mapsUrl(p)}" target="_blank" rel="noopener">Directions</a></span>`;
+const channelTo=p=>p.channel==='Email'?`email (${p.email})`:p.channel==='SMS'?`SMS (${p.phone})`:`WhatsApp (${p.whatsapp||p.phone})`;
+const KCOL={rx:'#0b6f72',lab:'#2f55c8',img:'#5b3c8f'};
+function distanceMap(kind){const all=[...S.partners.map(p=>({...p,added:true})),...S.nearby.map(p=>({...p,added:false}))].filter(p=>!kind||p.kind===kind);
+  const R=r=>Math.sqrt(r/5.2)*150;let dots='';all.forEach((p,i)=>{const a=(-90+i*360/all.length+18)*Math.PI/180;const x=180+Math.cos(a)*R(p.km),y=180+Math.sin(a)*R(p.km);
+    dots+=`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${p.added?KCOL[p.kind]:'#fff'}" stroke="${KCOL[p.kind]}" stroke-width="2.5"/><text x="${(x+(x<180?-10:10)).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${x<180?'end':'start'}" font-size="11" fill="#10292b" paint-order="stroke" stroke="#f4fbfa" stroke-width="3">${esc(p.name.replace(/ \(.*\)/,''))}</text></g>`});
+  return `<svg viewBox="-60 0 480 360" class="dmap" role="img" aria-label="Partners by distance from the clinic">${[1,2,3,5].map(k=>`<circle cx="180" cy="180" r="${R(k)}" fill="none" stroke="#c9e2df" stroke-dasharray="4 4"/><text x="180" y="${180-R(k)-3}" text-anchor="middle" font-size="10" fill="#587173">${k} km</text>`).join('')}<circle cx="180" cy="180" r="11" fill="#b0164a"/><path d="M175 180h10M180 175v10" stroke="#fff" stroke-width="2.5"/><text x="180" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#b0164a" paint-order="stroke" stroke="#f4fbfa" stroke-width="4">Clinic</text>${dots}</svg>
+  <p class="small muted" style="margin:4px 0 0">Filled = in your directory · outlined = found nearby, not added. Positions show distance only; the live portal uses a real map.</p>`}
+function finder(kind){const K=kind?KIND[kind]:null;const list=S.nearby.filter(p=>!kind||p.kind===kind).sort((a,b)=>a.km-b.km);
+  modal(`Find or add ${K?K.art+' '+K.partner.replace('Pharmacy','pharmacy').replace('Lab','lab'):'a partner'}`,`<div class="tabs" role="group" aria-label="Find or add"><button data-a="ftab" data-v="near" aria-pressed="true">Nearby</button><button data-a="ftab" data-v="manual">Add manually</button></div>
+  <div id="f-near"><div class="finder"><div>${distanceMap(kind)}</div><div>${list.map(p=>`<div class="cand"><div><b>${esc(p.name)}</b> <span class="tag">${KIND[p.kind].partner}</span><br>${contact(p)}</div><button class="btn small" data-a="addnear" data-v="${p.id}" data-k="${kind||''}">Add</button></div>`).join('')||'<p class="muted">Everything nearby is already in your directory. Add one manually.</p>'}</div></div><p class="small muted">Sample results. The live portal searches the map around the clinic (OpenStreetMap or Google Places) and fills in address, phone and distance.</p></div>
+  <form id="f-manual" hidden data-k="${kind||''}"><div class="grid g2"><div class="field"><label for="m-n">Name</label><input id="m-n" required></div><div class="field"><label for="m-t">Type</label><select id="m-t">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${k===kind?'selected':''}>${v.partner}</option>`).join('')}</select></div>
+  <div class="field"><label for="m-a">Address</label><input id="m-a" required placeholder="Shop / building, road"></div><div class="field"><label for="m-ar">Area</label><input id="m-ar" value="Gachibowli"></div>
+  <div class="field"><label for="m-p">Phone</label><input id="m-p" required inputmode="tel" placeholder="+91"></div><div class="field"><label for="m-w">WhatsApp (optional)</label><input id="m-w" inputmode="tel" placeholder="+91"></div>
+  <div class="field"><label for="m-e">Email</label><input id="m-e" type="email" required></div><div class="field"><label for="m-c">Send orders by</label><select id="m-c"><option>WhatsApp</option><option>Email</option><option>SMS</option></select></div>
+  <div class="field"><label for="m-l">Licence / accreditation</label><input id="m-l" placeholder="e.g. drug licence no., NABL, AERB"></div><div class="field"><label for="m-k">Distance from clinic (km)</label><input id="m-k" type="number" step="0.1" value="1.0"></div></div>
+  <div class="actions"><button class="btn">Add to directory</button></div></form>`)}
+function addPartner(p,kind){const onDoc=!$('#v-doctor').hidden;S.partners.push(p);log(onDoc?DOCTOR.name:'Admin',`Added ${KIND[p.kind].partner.toLowerCase()} ${p.name} (${p.phone}, ${p.email})`);
+  if(onDoc)S.draft.route[p.kind]=p.id;dlg.close();R[document.querySelector('.view:not([hidden])').id.slice(2)]();toast(`${p.name} added${onDoc?' and selected':''}. Orders go to it by ${channelTo(p)}.`)}
+const qr=seed=>{let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let s='';for(let y=0;y<11;y++)for(let x=0;x<11;x++){h=(h*1103515245+12345)>>>0;const corner=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);if(corner?((x%2===0&&y%2===0)||(x===1&&y===1)||(x===9&&y===1)||(x===1&&y===9)?true:(x===0||y===0||x===2||y===2||x===8||x===10||y===8||y===10)):(h>>16)&1)s+=`<rect x="${x*8}" y="${y*8}" width="8" height="8"/>`}return `<svg class="qr" viewBox="0 0 88 88" role="img" aria-label="Verification QR code (prototype)"><rect width="88" height="88" fill="#fff"/><g fill="#10292b">${s}</g></svg>`};
+const steps=o=>`<div class="steps">${(o.partner===null&&o.self?['Issued','Patient copy']:KIND[o.kind].steps).map((s,i)=>`<div class="${i<=o.step?'ok':''}">${s}</div>`).join('')}</div>`;
+
+/* ---------- navigation ---------- */
+const TITLES={public:'Public website',patient:'Patient app',reception:'Reception and check-in',doctor:'Doctor desk',partner:'Partner view: pharmacy, lab, X-ray',telecaller:'Telecaller console',admin:'Clinic admin'};
+const R={public(){},patient:renderPatient,reception:renderQueues,doctor(){renderQueues();renderConsult();renderInbox()},partner:renderPartner,telecaller(){},admin:renderAdmin};
+function go(v){if(!TITLES[v])v='public';document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));$('#title').textContent=TITLES[v];R[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- queue / reception / monitor ---------- */
+const tagFor=s=>({Waiting:'wait',Called:'called','With doctor':'now',Completed:'done','Squeeze-in':'walk'}[s]||'wait');
+function renderQueues(){
+  $('#q-reception').innerHTML=S.queue.map((p,i)=>`<div class="qrow ${p.status==='Called'?'now':''}"><span class="tok">${p.token}</span><div><strong>${esc(p.name)}</strong><small>${esc(p.visit)}</small></div><span class="tag ${tagFor(p.status)}">${p.status}</span><div class="actions">${p.status==='Completed'?'':`<button class="btn small outline" data-a="call" data-v="${i}">${p.status==='Called'?'Call again':'Call'}</button>`}</div></div>`).join('');
+  $('#q-doctor').innerHTML=S.queue.filter(p=>p.status!=='Completed').map(p=>`<div class="qrow ${p.token===S.sel?'now':''}" style="grid-template-columns:70px minmax(0,1fr) auto"><span class="tok">${p.token}</span><div><strong>${esc(p.name.split(' ')[0])} ${esc(p.name.split(' ')[1]?.[0]||'')}.</strong><small>${p.status}</small></div><button class="btn small outline" data-a="open" data-v="${p.token}">Open</button></div>`).join('');
+  $('#k-wait').textContent=S.queue.filter(p=>p.status==='Waiting'||p.status==='Squeeze-in').length;
+  $('#k-doc').textContent=S.queue.filter(p=>p.status==='With doctor').length;
+  renderMonitor();
+}
+const disp=p=>p.name.split(' ')[0]+' '+(p.name.split(' ')[1]?.[0]||'')+'.';
+function renderMonitor(){const n=S.queue.find(p=>p.status==='Called')||S.queue.find(p=>p.status==='With doctor');$('#m-name').textContent=n?disp(n):'—';$('#m-token').textContent=n?n.token:'';const w=S.queue.filter(p=>p.status==='Waiting'||p.status==='Squeeze-in');$('#m-next').innerHTML=w.slice(0,2).map(p=>`<div class="mon-row"><b>${esc(disp(p))}</b><span>${p.token}</span></div>`).join('')||'<p>No one next</p>';$('#m-wait').innerHTML=w.slice(2,7).map(p=>`<div class="mon-row"><span>${esc(disp(p))}</span><span>${p.token}</span></div>`).join('')||'<p>Queue is clear</p>'}
+
+/* ---------- doctor consultation ---------- */
+function renderConsult(){
+  const p=S.queue.find(x=>x.token===S.sel);const c=$('#consult');
+  if(!p){c.innerHTML='<div class="card-body">Open a patient from the queue.</div>';return}
+  const d=S.draft,tab=S.dtab;
+  const T=(k,l,n)=>`<button data-a="dtab" data-v="${k}" aria-pressed="${tab===k}">${l}${n?` <span class="tag" style="margin-left:4px">${n}</span>`:''}</button>`;
+  let body='';
+  if(tab==='notes')body=`<div class="grid g2"><div class="field"><label for="d-vit">Vitals</label><input id="d-vit" value="BP 148/92 · Pulse 80 · SpO₂ 98%"></div><div class="field"><label for="d-dx">Diagnosis</label><input id="d-dx" data-d="dx" value="${esc(d.dx)}" placeholder="e.g. Hypertension, uncontrolled"></div></div><div class="field"><label for="d-notes">Clinical notes (private to doctors)</label><textarea id="d-notes" data-d="notes" placeholder="History, examination, plan">${esc(d.notes)}</textarea></div>`;
+  if(tab==='rx')body=`<div class="actions" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">Medicine · strength · dose · when · days · instructions</span><label class="small"><input type="checkbox" data-d="generic" ${d.generic?'checked':''} style="accent-color:var(--teal)"> Prefer generic names</label></div>
+    ${d.rx.map((r,i)=>`<div class="rxrow"><input aria-label="Medicine" placeholder="${d.generic?'Generic name, e.g. Telmisartan':'Medicine'}" data-rx="${i}" data-k="drug" value="${esc(r.drug)}" list="drugs"><input aria-label="Strength" placeholder="40 mg" data-rx="${i}" data-k="str" value="${esc(r.str)}"><input aria-label="Dose" placeholder="1 tab" data-rx="${i}" data-k="dose" value="${esc(r.dose)}"><input aria-label="Days" placeholder="Days" data-rx="${i}" data-k="days" value="${esc(r.days)}"><select aria-label="When" data-rx="${i}" data-k="freq">${['1-0-0','0-0-1','1-0-1','1-1-1','SOS'].map(f=>`<option ${f===r.freq?'selected':''}>${f}</option>`).join('')}</select><button class="btn small outline" data-a="rxdel" data-v="${i}" aria-label="Remove">✕</button></div>`).join('')}
+    <datalist id="drugs"><option>Telmisartan</option><option>Amlodipine</option><option>Metformin</option><option>Paracetamol</option><option>Cetirizine</option><option>Pantoprazole</option><option>Amoxicillin</option></datalist>
+    <div class="actions" style="margin-top:6px"><button class="btn small outline" data-a="rxadd">+ Add medicine</button><button class="btn small outline" data-a="rxsample">Fill sample</button></div>`;
+  if(tab==='lab')body=`<p class="small muted" style="margin-top:0">Tick the tests to order.</p><div class="chips">${LABS.map(l=>`<label><input type="checkbox" data-lab="${esc(l)}" ${d.labs.includes(l)?'checked':''}>${esc(l)}</label>`).join('')}</div>`;
+  if(tab==='img')body=`<label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" data-d="imgon" ${d.img.on?'checked':''} style="accent-color:var(--teal);width:18px;height:18px"> Order an X-ray</label>
+    <div class="grid g2" style="${d.img.on?'':'opacity:.5;pointer-events:none'}"><div class="field"><label for="i-r">Body part</label><select id="i-r" data-img="region">${REGIONS.map(r=>`<option ${r===d.img.region?'selected':''}>${r}</option>`).join('')}</select></div><div class="field"><label for="i-v">View</label><select id="i-v" data-img="view">${['PA','AP','AP and lateral','Lateral','Oblique'].map(v=>`<option ${v===d.img.view?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label for="i-s">Side</label><select id="i-s" data-img="side">${['','Left','Right','Both'].map(v=>`<option ${v===d.img.side?'selected':''}>${v||'Not applicable'}</option>`).join('')}</select></div><div class="field"><label for="i-u">Urgency</label><select id="i-u" data-img="urgency">${['Routine','Same day'].map(v=>`<option ${v===d.img.urgency?'selected':''}>${v}</option>`).join('')}</select></div></div>
+    <div class="field" style="${d.img.on?'':'opacity:.5;pointer-events:none'}"><label for="i-why">Clinical reason (required)</label><input id="i-why" data-img="reason" value="${esc(d.img.reason)}" placeholder="e.g. Cough for 3 weeks, rule out chest infection"></div>`;
+  const nrx=d.rx.filter(r=>r.drug.trim()).length,nl=d.labs.length,ni=d.img.on?1:0;
+  c.innerHTML=`<div class="card-head"><div><h2>${esc(p.name)}</h2><span class="small muted">${p.token} · ${p.age} yrs · ${p.sex} · ${esc(p.visit)}</span></div><span class="tag ${tagFor(p.status)}">${p.status}</span></div>
+  <div class="card-body">${nrx+nl+ni?'':'<div class="notice" style="margin-bottom:12px"><b>Try it:</b> on the Prescription tab click <b>Fill sample</b>, choose a pharmacy, lab and X-ray centre under <b>Send digitally to</b>, tick the patient\'s consent, then <b>Preview, sign and send</b>.</div>'}<div class="tabs" role="group" aria-label="Consultation">${T('notes','Notes')}${T('rx','Prescription',nrx)}${T('lab','Lab tests',nl)}${T('img','X-ray',ni)}</div>${body}
+  ${sendPanel(nrx,nl,ni)}
+  <div class="field" style="margin-top:6px;max-width:260px"><label for="d-fu">Follow-up</label><select id="d-fu" data-d="fu">${['','7 days','14 days','1 month','3 months'].map(v=>`<option ${v===d.fu?'selected':''}>${v||'No follow-up'}</option>`).join('')}</select></div>
+  <div class="actions"><button class="btn" data-a="preview" ${nrx+nl+ni?'':'disabled'}>Preview, sign and send (${nrx+nl+ni})</button><button class="btn outline" data-a="complete">Complete visit</button></div></div>${todaysOrders()}`;
+}
+function sendPanel(nrx,nl,ni){const d=S.draft,rows=[['rx',nrx],['lab',nl],['img',ni]];
+  const any=rows.some(([k])=>partner(d.route[k]));
+  return `<div class="sendbox"><div class="actions" style="justify-content:space-between"><h3>Send digitally to</h3><button class="btn small outline" data-a="finder" data-v="">+ Find or add a partner</button></div><p class="small muted" style="margin:2px 0 10px">Pick where each order goes. Partners are sorted by distance. The patient always gets a copy on their phone.</p>
+  ${rows.map(([k,n])=>{const K=KIND[k];return `<div class="sendrow"><span class="kind ${K.cls}">${K.code}</span><label for="rt-${k}" style="font-weight:600;min-width:120px">${K.label}<br><span class="small muted" style="font-weight:400">${n?n+' item'+(n>1?'s':''):'nothing ordered yet'}</span></label><select id="rt-${k}" data-route="${k}" class="in"><option value="app" ${!d.route[k]||d.route[k]==='app'?'selected':''}>Patient chooses later in the app</option><option value="self" ${d.route[k]==='self'?'selected':''}>Patient takes it personally</option>${S.partners.filter(p=>p.kind===k).sort((a,b)=>a.km-b.km).map(p=>`<option value="${p.id}" ${d.route[k]===p.id?'selected':''}>${esc(p.name)} · ${esc(p.area)} · ${p.km} km</option>`).join('')}</select><button class="btn small outline" data-a="finder" data-v="${k}">Find</button>${partner(d.route[k])?`<div class="sendcontact">${contact(partner(d.route[k]))}<div class="small" style="margin-top:2px">Order link goes by <b>${esc(partner(d.route[k]).channel)}</b></div></div>`:''}</div>`}).join('')}
+  ${any?`<label class="consent"><input type="checkbox" data-d="inperson" ${d.inperson?'checked':''}><span>The patient agreed <b>in person</b> to send these orders to the places selected above. Your name and the time are recorded in the consent log.</span></label>`:''}</div>`}
+function todaysOrders(){const p=S.queue.find(x=>x.token===S.sel);const list=S.orders.filter(o=>p&&o.patient===p.name);
+  if(!list.length)return '';
+  return `<div class="card-body" style="border-top:1px solid var(--line)"><h3 style="font-size:15px;margin-bottom:8px">Orders for ${esc(p.name.split(' ')[0])}</h3>${list.map(o=>{const K=KIND[o.kind],pt=partner(o.partner);return `<div class="inbox-row"><div><span class="kind ${K.cls}">${K.code}</span><b>${K.label}</b> <span class="small muted">· ${o.id} · ${esc(o.date)}</span><br><span class="small muted">${pt?'Sent to <b>'+esc(pt.name)+'</b> · '+K.steps[o.step]+' · <a href="tel:'+esc(pt.phone.replace(/\s/g,''))+'">Call '+esc(pt.phone)+'</a>':o.self?'Patient takes it personally':'Not sent yet · patient can choose in the app'}</span></div><div class="actions"><button class="btn small outline" data-a="paper" data-v="${o.id}">Document</button>${!pt&&!o.self?`<button class="btn small" data-a="dshare" data-v="${o.id}">Send to ${K.art} ${K.partner.replace('Pharmacy','pharmacy').replace('Lab','lab')}</button>`:''}</div></div>`}).join('')}</div>`}
+function itemsFromDraft(){const d=S.draft,o=[];
+  const rx=d.rx.filter(r=>r.drug.trim()).map(r=>[r.drug+(r.str?' '+r.str:''),r.dose,r.freq,r.days?r.days+' days':'',r.note].filter(Boolean).join(' · '));if(rx.length)o.push(['rx',rx]);
+  if(d.labs.length)o.push(['lab',[...d.labs]]);
+  if(d.img.on)o.push(['img',[`X-ray ${d.img.region} ${d.img.view}${d.img.side?' ('+d.img.side.toLowerCase()+')':''} · ${d.img.reason||'reason not given'} · ${d.img.urgency}`]]);
+  return o}
+function paper(p,kind,items,code){return `<div class="rx-paper"><div class="rx-letter"><div><b style="font:800 17px Manrope">Ruby Health Care Center</b><br><span class="small muted">2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032</span></div><div class="small" style="text-align:right"><b>${esc(DOCTOR.name)}</b><br>${esc(DOCTOR.quals)}<br>Reg. no. ${esc(DOCTOR.reg)}</div></div>
+  <div class="small"><b>${esc(p.name)}</b> · ${p.age} yrs · ${p.sex} · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+  ${S.draft.dx?`<div class="small" style="margin-top:4px">Diagnosis: ${esc(S.draft.dx)}</div>`:''}
+  <h3 style="margin:12px 0 4px;font-size:15px">${kind==='rx'?'℞':KIND[kind].label}</h3><ol class="items">${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:12px">${qr(code)}<div class="small" style="text-align:right">Verify at rubyhealthcarecenter.com/verify<br>Code <b>${code}</b><br><i>Digitally signed</i></div></div></div>`}
+function preview(){const p=S.queue.find(x=>x.token===S.sel);const its=itemsFromDraft();const d=S.draft;
+  if(its.some(([k])=>partner(d.route[k]))&&!d.inperson){toast('Tick that the patient agreed to share before sending to a pharmacy, lab or X-ray centre');document.querySelector('[data-d="inperson"]')?.focus();return}
+  const dest=k=>{const pt=partner(d.route[k]);return `<div class="notice" style="margin-top:8px">${pt?`<b>Will be sent to ${esc(pt.name)}</b>, ${esc(pt.address)}, ${esc(pt.area)} · secure link by ${esc(channelTo(pt))}`:d.route[k]==='self'?'Patient takes it personally':'Patient chooses where to send it in the app'} · copy to patient's phone</div>`};
+  modal('Preview before signing and sending',its.map(([k,i])=>paper(p,k,i,'XX-PREVIEW')+dest(k)).join('<div style="height:16px"></div>')+`<div class="notice" style="margin-top:14px">The patient receives ${its.length===1?'this':'these '+its.length} on WhatsApp/SMS and in the patient app.</div><div class="actions" style="margin-top:14px;justify-content:flex-end"><button class="btn outline" data-a="close">Edit</button><button class="btn" data-a="issue">Sign and send</button></div>`)}
+function issue(){const p=S.queue.find(x=>x.token===S.sel);const its=itemsFromDraft();const ids=[],sent=[];
+  for(const [kind,items] of its){const id='ORD-'+S.nextOrder++;const code=KIND[kind].code.toUpperCase().slice(0,2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();const r=S.draft.route[kind],pt=partner(r);const o={id,token:p.token,patient:p.name,age:p.age,sex:p.sex,kind,items,partner:pt?pt.id:null,step:pt?1:(r==='self'?1:0),self:r==='self',date:'Today '+now(),verify:code};S.orders.unshift(o);ids.push(id);log(DOCTOR.name,`Issued ${id} (${KIND[kind].label.toLowerCase()}) for ${p.name}`);
+    if(pt){log(DOCTOR.name,`Recorded in-person consent from ${p.name}; sent ${id} to ${pt.name}`);sent.push(pt.name+' ('+pt.channel+')');setTimeout(()=>{if(o.step===1){o.step=2;log(pt.name,`Opened secure link for ${id}`)}},2000)}}
+  S.me=p.name;S.draft=blankDraft();dlg.close();renderConsult();toast(sent.length?`Signed and sent to ${sent.join(', ')} by secure link, with a copy to ${p.name.split(' ')[0]}'s phone (simulated)`:`${ids.length} order${ids.length>1?'s':''} sent to ${p.name.split(' ')[0]}'s phone (simulated)`);}
+
+function renderInbox(){const list=S.orders.filter(o=>o.result&&!o.reviewed);$('#inbox-count').textContent=list.length;
+  $('#inbox').innerHTML=list.map(o=>`<div class="inbox-row"><div><b>${esc(o.patient)}</b><br><span class="small muted">${o.id} · ${KIND[o.kind].label} · from ${esc(partner(o.partner)?.name||'')}</span></div><div class="actions"><button class="btn small outline" data-a="viewres" data-v="${o.id}">View</button><button class="btn small" data-a="reviewed" data-v="${o.id}">Mark reviewed</button></div></div>`).join('')||'<p class="small muted" style="margin:0">No new results.</p>'}
+
+/* ---------- patient ---------- */
+let ptab='orders';
+function renderPatient(){$('#p-orders').hidden=ptab!=='orders';$('#p-book').hidden=ptab!=='book';document.querySelectorAll('[data-a="ptab"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ptab));
+  $('#p-name').textContent=S.me;const mine=S.orders.filter(o=>o.patient===S.me);
+  $('#p-list').innerHTML=mine.map(o=>{const K=KIND[o.kind],pt=partner(o.partner);
+    const action=o.step===0&&!o.self?`<button class="btn small" data-a="share" data-v="${o.id}">Send to ${K.art} ${K.partner.replace("Pharmacy","pharmacy").replace("Lab","lab")}</button><button class="btn small outline" data-a="self" data-v="${o.id}">I'll take it myself</button>`:o.result?`<button class="btn small outline" data-a="viewres" data-v="${o.id}">View results</button>`:'';
+    return `<div class="order"><div class="order-top"><h3><span class="kind ${K.cls}">${K.code}</span>${K.label} <span class="small muted">· ${o.id} · ${esc(o.date)}</span></h3><button class="btn small outline" data-a="paper" data-v="${o.id}">View document</button></div>
+    <ul class="items">${o.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${steps(o)}
+    <div class="actions" style="justify-content:space-between"><span class="small muted">${pt?`Shared with <b>${esc(pt.name)}</b>, ${esc(pt.area)}`:o.self?'You chose to take this yourself':'Not shared with anyone'}</span><div class="actions">${action}</div></div></div>`}).join('')||'<p class="muted">No prescriptions or orders yet. Ask the doctor desk to issue some for this patient.</p>'}
+function shareDialog(id,byDoctor){const o=S.orders.find(x=>x.id===id),K=KIND[o.kind];const list=S.partners.filter(p=>p.kind===o.kind).sort((a,b)=>a.km-b.km);
+  modal(`Send ${K.label.toLowerCase()} to ${K.art} ${K.partner.replace('Pharmacy','pharmacy').replace('Lab','lab')}`,`<p class="small muted" style="margin-top:0">Sorted by distance from the clinic. Choose any; the clinic gets nothing for your choice.</p>
+  <form id="shareForm" data-v="${id}" data-by="${byDoctor?'doctor':'patient'}">${list.map((p,i)=>`<label class="opt"><input type="radio" name="pid" value="${p.id}" ${i===0?'':''} required><span style="flex:1"><b>${esc(p.name)}</b>${p.note?' <span class="tag">'+esc(p.note)+'</span>':''}<br>${contact(p)}</span></label>`).join('')}${byDoctor?`<p class="small" style="margin:4px 0 0"><a href="#" data-a="finder" data-v="${o.kind}">Not listed? Find or add one</a></p>`:''}
+  <div class="notice" style="margin:12px 0"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" required style="accent-color:var(--teal);width:18px;height:18px;margin-top:2px"><span>${byDoctor?`The patient agreed <b>in person</b> to send this ${K.label.toLowerCase()} to the place selected. Your name and the time are recorded.`:`I agree to share this ${K.label.toLowerCase()} (my name, age, the order and the doctor's details) with the partner I picked, so they can prepare it. I can withdraw this before they receive it.`}</span></label></div>
+  <div class="actions" style="justify-content:flex-end"><button type="button" class="btn outline" data-a="close">Cancel</button><button class="btn">Share securely</button></div></form>`)}
+
+/* ---------- partner ---------- */
+function renderPartner(){const sel=$('#pt-sel');sel.innerHTML=S.partners.map(p=>`<option value="${p.id}" ${p.id===S.partnerId?'selected':''}>${esc(p.name)} (${KIND[p.kind].partner})</option>`).join('');
+  const me=partner(S.partnerId);$('#pt-meta').innerHTML=`${contact(me)}<br>Receives order links by <b>${esc(me.channel)}</b>${me.licence?'<br>'+esc(me.licence):''}`;
+  const list=S.orders.filter(o=>o.partner===S.partnerId);$('#pt-count').textContent=list.length+' order'+(list.length===1?'':'s');
+  $('#pt-list').innerHTML=list.map(o=>{const K=KIND[o.kind],nx=K.steps[o.step+1];const last=o.step+1===K.steps.length-1&&o.kind!=='rx';
+    return `<div class="order"><div class="order-top"><h3><span class="kind ${K.cls}">${K.code}</span>${esc(o.patient)} <span class="small muted">· ${o.age} yrs · ${o.sex} · ${o.id}</span></h3><span class="tag ${o.step>=K.steps.length-1?'done':'wait'}">${K.steps[o.step]}</span></div>
+    <ul class="items">${o.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p class="small muted" style="margin:8px 0 0">${esc(DOCTOR.name)} · Reg. no. ${esc(DOCTOR.reg)} · verification code <b>${o.verify}</b></p>${steps(o)}
+    <div class="actions" style="justify-content:flex-end">${nx?(last?`<label class="btn small outline" style="cursor:pointer">Upload report<input type="file" accept=".pdf,image/*" data-up="${o.id}" hidden></label><button class="btn small" data-a="upsample" data-v="${o.id}">Upload sample report</button>`:`<button class="btn small" data-a="advance" data-v="${o.id}">Mark "${nx}"</button>`):'<span class="small muted">Complete</span>'}</div></div>`}).join('')||'<p class="muted">No orders shared with this partner yet. As a patient, share one with them.</p>'}
+function upload(id,file){const o=S.orders.find(x=>x.id===id);o.step=KIND[o.kind].steps.length-1;o.result=file;o.reviewed=false;log(partner(o.partner).name,`Uploaded results for ${o.id}`);renderPartner();toast('Report uploaded. The doctor and patient are notified (simulated).')}
+
+/* ---------- admin ---------- */
+function renderAdmin(){$('#a-orders').textContent=S.orders.filter(o=>o.date.startsWith('Today')).length;$('#a-shared').textContent=S.orders.filter(o=>o.partner).length;$('#a-results').textContent=S.orders.filter(o=>o.result).length;
+  $('#a-map').innerHTML=distanceMap();$('#a-partners').innerHTML=[...S.partners].sort((a,b)=>a.kind.localeCompare(b.kind)||a.km-b.km).map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="small muted">${KIND[p.kind].partner}${p.licence?' · '+esc(p.licence):''}</span></td><td class="small">${contact(p)}</td><td>${esc(p.channel)}</td></tr>`).join('');
+  $('#a-log').innerHTML=S.audit.map(a=>`<tr><td>${esc(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.what)}</td></tr>`).join('')}
+
+/* ---------- actions ---------- */
+const A={
+  toast:v=>toast(v),close:()=>dlg.close(),
+  monitor:()=>{renderMonitor();$('#monitor').hidden=false;$('#chatFab').hidden=true;$('#chat').hidden=true},'monitor-close':()=>{$('#monitor').hidden=true;$('#chatFab').hidden=false},
+  call:v=>{S.queue.forEach(p=>{if(p.status==='Called')p.status='Waiting'});S.queue[+v].status='Called';renderQueues();toast(S.queue[+v].token+' called to the consultation room')},
+  walkin:()=>modal('Add walk-in',`<div class="notice warn">Added to the end of the queue. This staff action is recorded.</div><form id="walkForm" class="grid g2" style="margin-top:14px"><div class="field"><label for="w-f">First name</label><input id="w-f" value="Meera" required></div><div class="field"><label for="w-l">Surname</label><input id="w-l" value="Sharma"></div><div class="field"><label for="w-m">Mobile</label><input id="w-m" value="98765 43210"></div><div class="field"><label for="w-v">Visit type</label><select id="w-v"><option>General medicine</option><option>Pediatric consultation</option></select></div><div class="actions"><button class="btn">Add to queue</button></div></form>`),
+  ctab:v=>{document.querySelectorAll('[data-a="ctab"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));['find','id','new'].forEach(k=>$('#c-'+k).hidden=k!==v)},
+  scan:()=>modal('Confirm identity details',`<div class="notice">Scanned text is a draft. Check it against the physical ID before confirming.</div><div class="grid g2" style="margin-top:14px"><div class="field"><label for="s-n">Name</label><input id="s-n" value="Aarav Nair"></div><div class="field"><label for="s-r">ID reference (masked)</label><input id="s-r" value="XXXX XXXX 4821"></div></div><div class="actions"><button class="btn outline" data-a="close">Manual entry</button><button class="btn" data-a="scanok">Confirm match</button></div>`),
+  scanok:()=>{dlg.close();toast('Identity confirmed and matched to patient record')},
+  open:v=>{S.sel=v;S.draft=blankDraft();S.dtab='rx';const p=S.queue.find(x=>x.token===v);if(p.status==='Waiting'||p.status==='Called')p.status='With doctor';renderQueues();renderConsult()},
+  dtab:v=>{S.dtab=v;renderConsult()},
+  rxadd:()=>{S.draft.rx.push({drug:'',str:'',dose:'',freq:'1-0-1',days:'',note:''});renderConsult()},
+  rxdel:v=>{S.draft.rx.splice(+v,1);if(!S.draft.rx.length)S.draft.rx.push({drug:'',str:'',dose:'',freq:'1-0-1',days:'',note:''});renderConsult()},
+  rxsample:()=>{S.draft.dx=S.draft.dx||'Hypertension, uncontrolled';S.draft.rx=[{drug:'Telmisartan',str:'40 mg',dose:'1 tab',freq:'1-0-0',days:'30',note:'Morning'},{drug:'Amlodipine',str:'5 mg',dose:'1 tab',freq:'0-0-1',days:'30',note:''}];S.draft.labs=['Lipid profile','Creatinine','HbA1c'];S.draft.img={on:true,region:'Chest',view:'PA',side:'',reason:'Baseline before treatment change',urgency:'Routine'};S.draft.fu='1 month';renderConsult();toast('Sample prescription, tests and X-ray filled in')},
+  preview,issue,
+  complete:()=>{const p=S.queue.find(x=>x.token===S.sel);if(p)p.status='Completed';S.sel=(S.queue.find(x=>x.status==='Called'||x.status==='Waiting')||{}).token;S.draft=blankDraft();renderQueues();renderConsult();toast('Visit completed')},
+  viewres:v=>{const o=S.orders.find(x=>x.id===v);modal(`Results · ${o.id}`,`<p><b>${esc(o.patient)}</b> · ${KIND[o.kind].label} · from ${esc(partner(o.partner).name)}</p><div class="idbox"><div><b>${esc(o.result)}</b><br><span class="small muted">The uploaded PDF or image opens here, stored in the clinic's private files.</span></div></div>`)},
+  reviewed:v=>{const o=S.orders.find(x=>x.id===v);o.reviewed=true;log(DOCTOR.name,`Reviewed results for ${o.id}`);renderInbox();toast('Marked reviewed. The patient app shows "Reviewed by doctor".')},
+  ptab:v=>{ptab=v;renderPatient()},
+  book:()=>{const s=$('#bk-slot').value;toast(s.includes('full')?'That hour is full: you are on the waitlist':'Booking confirmed. Token RHC031 sent by SMS (simulated)')},
+  paper:v=>{const o=S.orders.find(x=>x.id===v);modal(`${KIND[o.kind].label} · ${o.id}`,paper(o,o.kind,o.items,o.verify))},
+  share:v=>shareDialog(v),dshare:v=>shareDialog(v,true),
+  finder:v=>finder(v||''),
+  ftab:v=>{document.querySelectorAll('[data-a="ftab"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#f-near').hidden=v!=='near';$('#f-manual').hidden=v!=='manual'},
+  addnear:(v,b)=>{const i=S.nearby.findIndex(x=>x.id===v);const n=S.nearby.splice(i,1)[0];addPartner({...n,id:'p'+Date.now(),channel:n.whatsapp?'WhatsApp':'Email',licence:''},b.dataset.k||n.kind)},
+  self:v=>{const o=S.orders.find(x=>x.id===v);o.self=true;o.partner=null;o.step=1;log(o.patient+' (patient)',`Chose to take ${o.id} personally; nothing shared`);renderPatient();toast('Keep the document on your phone; any pharmacy or lab can scan its QR code to verify it')},
+  advance:v=>{const o=S.orders.find(x=>x.id===v);o.step++;log(partner(o.partner).name,`Marked ${o.id} as "${KIND[o.kind].steps[o.step]}"`);renderPartner();toast(`Patient notified: ${KIND[o.kind].steps[o.step]} (simulated)`)},
+  upsample:v=>upload(v,'report-'+v.toLowerCase()+'.pdf')
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='LABEL')return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v,b)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);ptab='book';renderPatient()}));
+
+document.addEventListener('submit',e=>{const f=e.target;if(f.id==='chatForm')return;e.preventDefault();
+  if(f.id==='shareForm'){const o=S.orders.find(x=>x.id===f.dataset.v);const pid=new FormData(f).get('pid');o.partner=pid;o.step=1;const pt=partner(pid);log(f.dataset.by==='doctor'?DOCTOR.name:o.patient+' (patient)',f.dataset.by==='doctor'?`Recorded in-person consent from ${o.patient}; sent ${o.id} to ${pt.name}`:`Consented: ${o.id} ${KIND[o.kind].label.toLowerCase()} shared with ${pt.name}`);
+    setTimeout(()=>{o.step=2;log(pt.name,`Opened secure link for ${o.id}`)},1500);dlg.close();renderPatient();if(f.dataset.by==='doctor')renderConsult();toast(`Sent to ${pt.name} by secure link (simulated)`)}
+  if(f.id==='walkForm'){const fn=$('#w-f').value.trim()||'Walk-in',ln=$('#w-l').value.trim();const p={token:'RHC'+pad(S.next++).padStart(3,'0'),name:(fn+' '+ln).trim(),age:30,sex:'F',status:'Squeeze-in',visit:$('#w-v').value};S.queue.push(p);dlg.close();renderQueues();toast(p.token+' added at the end of the queue')}
+  if(f.id==='f-manual'){addPartner({id:'p'+Date.now(),kind:$('#m-t').value,name:$('#m-n').value.trim(),address:$('#m-a').value.trim(),area:$('#m-ar').value.trim(),km:+$('#m-k').value||1,phone:$('#m-p').value.trim(),whatsapp:$('#m-w').value.trim(),email:$('#m-e').value.trim(),channel:$('#m-c').value,licence:$('#m-l').value.trim()},$('#m-t').value)}
+});
+document.addEventListener('input',e=>{const t=e.target,d=S.draft;
+  if(t.dataset.rx!==undefined){d.rx[+t.dataset.rx][t.dataset.k]=t.value}
+  else if(t.dataset.d==='dx'||t.dataset.d==='notes'){d[t.dataset.d]=t.value}
+  else if(t.dataset.img==='reason'){d.img.reason=t.value}});
+document.addEventListener('change',e=>{const t=e.target,d=S.draft;
+  if(t.dataset.rx!==undefined&&t.tagName==='SELECT'){d.rx[+t.dataset.rx][t.dataset.k]=t.value}
+  else if(t.dataset.lab){const l=t.dataset.lab;d.labs=t.checked?[...d.labs,l]:d.labs.filter(x=>x!==l);renderConsult()}
+  else if(t.dataset.d==='generic'){d.generic=t.checked;renderConsult()}
+  else if(t.dataset.d==='imgon'){d.img.on=t.checked;renderConsult()}
+  else if(t.dataset.d==='fu'){d.fu=t.value}
+  else if(t.dataset.route){d.route[t.dataset.route]=t.value;renderConsult()}
+  else if(t.dataset.d==='inperson'){d.inperson=t.checked}
+  else if(t.dataset.img&&t.tagName==='SELECT'){d.img[t.dataset.img]=t.value}
+  else if(t.id==='pt-sel'){S.partnerId=t.value;renderPartner()}
+  else if(t.dataset.up&&t.files[0]){upload(t.dataset.up,t.files[0].name)}});
+
+
+/* ---------- chatbot (scripted for the prototype; AI-backed in the real build) ---------- */
+const CHIPS=['Clinic timings','Consultation fee','Book a visit','Fasting before tests','How to read my prescription','Can I take two medicines together?','Where are my reports?','Health camp'];
+const LINK=(v,l)=>`<a href="#${v}" data-c="go" data-v="${v}">${l}</a>`;
+const RULES=[
+ {k:/chest pain|breathless|can.?t breathe|unconscious|fainted|seizure|fits|stroke|heavy bleeding|suicid|kill myself|overdose|poison/i,urgent:true,a:()=>`This sounds like an emergency. <b>Call 108 (ambulance) or 112 now</b>, or go to the nearest hospital emergency department. Don't wait for a chat reply.`},
+ {k:/\bfeel|pain|fever|dizz|vomit|cough|cold|rash|headache|sick|unwell|symptom|loose motion|diarrh/i,a:()=>`I can't assess symptoms in chat, but the doctor can see you. ${LINK('patient','Book a visit')} or walk in during OPD hours. Go to emergency or call <b>108</b> if there's chest pain, trouble breathing, fainting, confusion, a seizure, a very high fever that won't come down, or a child who is very drowsy.`},
+ {k:/dose|dosage|how much.*(take|give)|how many (tablet|tab|ml)|mg for|increase|stop (taking|my)|skip|double/i,a:()=>`I can't advise on doses or changing your medicines, because that depends on your health and other medicines. Please ask the doctor or your pharmacist. ${LINK('patient','Request a call back')} and the clinic team will call you.`},
+ {k:/together|interact|combine|with alcohol|side.?effect|allerg|pregnan|breastfeed/i,a:()=>`Questions about side effects, interactions, pregnancy or allergies need someone who knows your full history. Please ask your pharmacist when you collect the medicine, or the doctor at your next visit. If you feel unwell after a medicine, stop and seek care; for a severe reaction call 108.`},
+ {k:/\bread\b|1-0-1|1-0-0|0-0-1|1-1-1|sos|morning.*night|prescription mean/i,a:()=>`On your prescription the numbers show when to take each medicine: <b>1-0-1</b> = morning and night, <b>1-0-0</b> = morning only, <b>0-0-1</b> = night only, <b>1-1-1</b> = morning, afternoon and night, <b>SOS</b> = only when needed. "Days" is how long to continue. Your prescriptions are in ${LINK('patient','My prescriptions and orders')}.`},
+ {k:/fast|empty stomach|before (the )?(test|blood)|lipid|sugar test|fbs|hba1c/i,a:()=>`For a <b>fasting blood sugar</b> or <b>lipid profile</b>, labs usually ask for an overnight fast (about 8 to 12 hours; water is fine). <b>HbA1c</b>, CBC and TSH usually don't need fasting. Always follow the instructions your lab gives you, and take your regular medicines unless the doctor said otherwise.`},
+ {k:/x.?ray|scan/i,a:()=>`For an X-ray, wear clothes without metal, and tell the centre if you might be pregnant. Your X-ray order is in ${LINK('patient','My prescriptions and orders')}, where you can send it to an X-ray centre you choose.`},
+ {k:/report|result/i,a:()=>`When a lab or X-ray centre uploads your results, they appear in ${LINK('patient','My prescriptions and orders')} and the doctor is notified to review them. You'll get an SMS when they're ready.`},
+ {k:/pharmac|send.*(prescription|order)|share/i,a:()=>`You can send your prescription to a nearby pharmacy, or tests to a lab, from ${LINK('patient','My prescriptions and orders')}. You pick the place, and nothing is shared without your consent. Or keep it on your phone: any pharmacy can scan its QR code.`},
+ {k:/\btimes?\b|timing|hour|open|close|shift|sunday/i,a:()=>`We run a <b>morning OPD</b> and an <b>evening OPD</b>. Exact hours will be published before opening day.`},
+ {k:/\bfees?\b|cost|price|charge|₹|rs\b|rupee|pay/i,a:()=>`Consultation starts from <b>₹300</b>. You can pay by UPI, card or cash at the desk, or online when booking.`},
+ {k:/book|appointment|slot|token|visit/i,a:()=>`You can ${LINK('patient','book a visit online')} and get a token number by SMS. Walk-ins are welcome too and join the same queue.`},
+ {k:/where|address|location|direction|map|reach/i,a:()=>`We're at <b>2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032</b>.`},
+ {k:/child|kid|baby|pediatric|paediatric|son|daughter/i,a:()=>`Yes, we have a <b>pediatric OPD</b> for infants, children and adolescents. Book under "Pediatric consultation". For a child with breathing difficulty, a seizure or who is very drowsy, call 108 immediately.`},
+ {k:/camp|free|check.?up/i,a:()=>`On opening day there's a <b>free sugar, BP and basic health check-up camp</b>. The date will be announced soon.`},
+ {k:/service|treat|offer|diabet|bp|pressure|thyroid/i,a:()=>`We offer general medicine, pediatric OPD, diabetes and blood pressure care, health check-ups, minor procedures and follow-up visits.`},
+ {k:/\b(hi|hello|hey|namaste)\b/i,a:()=>`Hello! I can help with clinic timings, fees, booking, test preparation and reading your prescription. What would you like to know?`}
 ];
-let nextToken=25;
-function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
-function switchView(id){document.queryAll?null:null;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={public:'Public Website',patient:'Patient Booking',reception:'Reception & Check-in',doctor:'Doctor Desk',telecaller:'Telecaller Console',admin:'Clinic Administration'};document.getElementById('viewTitle').textContent=titles[id]}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.go)));
-function tagFor(status){const map={'Waiting':'wait','Called':'called','With Doctor':'now','Completed':'done','Squeeze-in':'walk'};return map[status]||'wait'}
-function renderQueue(){const queue=document.getElementById('queueList');queue.innerHTML=patients.map((p,i)=>`<div class="queue-row ${p.status==='Called'?'now-serving':''}"><div class="token">${p.token}</div><div class="patient"><strong>${p.name}</strong><small>${p.status==='Squeeze-in'?'Walk-in / squeeze-in':p.status+' · 10:00 AM'}</small></div><span class="tag ${tagFor(p.status)}">${p.status}</span><div class="actions"><button class="btn small outline" onclick="callPatient(${i})">${p.status==='Called'?'Call again':'Call'}</button></div></div>`).join('');renderDoctorQueue();renderMonitor();document.getElementById('waitingCount').textContent=patients.filter(p=>p.status==='Waiting'||p.status==='Squeeze-in').length}
-function renderDoctorQueue(){const el=document.getElementById('doctorQueue');el.innerHTML=patients.filter(p=>p.status==='Called'||p.status==='Waiting'||p.status==='With Doctor').map(p=>`<div class="queue-row ${p.status==='Called'?'now-serving':''}"><div class="token">${p.token}</div><div class="patient"><strong>${p.display}</strong><small>${p.status==='With Doctor'?'Currently consulting':'Arrived and waiting'}</small></div><span class="tag ${tagFor(p.status)}">${p.status}</span><button class="btn small outline" onclick="selectDoctorPatient('${p.token}')">Open</button></div>`).join('')}
-function renderMonitor(){const now=patients.find(p=>p.status==='Called')||patients[0];document.getElementById('monitorNowName').textContent=now?.display||'—';document.getElementById('monitorNowToken').textContent=now?.token||'—';const waiting=patients.filter(p=>p.status==='Waiting'||p.status==='Squeeze-in');document.getElementById('monitorNext').innerHTML=waiting.slice(0,2).map(p=>`<div class="next-item"><strong>${p.display}</strong><span>${p.token}</span></div>`).join('')||'<p>No next patient</p>';document.getElementById('monitorWaiting').innerHTML=waiting.slice(2,7).map(p=>`<div class="wait-item"><strong>${p.display}</strong><span>${p.token}</span></div>`).join('')||'<p>Queue is clear</p>'}
-window.callPatient=i=>{patients.forEach(p=>{if(p.status==='Called')p.status='Waiting'});patients[i].status='Called';renderQueue();toast(patients[i].token+' called')};window.selectDoctorPatient=token=>{const p=patients.find(x=>x.token===token);if(!p)return;document.getElementById('doctorPatient').innerHTML=`<h2>${p.name}</h2><p><strong>${p.token}</strong> · 10:00 AM<br>Arrived and ready</p><div class="field"><label>Vitals</label><input placeholder="BP / Pulse / Temp / Weight / SpO₂"></div><div class="field"><label>Clinical notes</label><textarea placeholder="Private clinical notes"></textarea></div><button class="btn ruby" onclick="completePatient('${p.token}')">Complete visit</button>`};window.completePatient=token=>{const p=patients.find(x=>x.token===token);if(p)p.status='Completed';renderQueue();document.getElementById('completeCount').textContent='15';toast(token+' visit completed')};
-document.getElementById('addWalkin').onclick=()=>document.getElementById('walkModal').classList.add('active');document.getElementById('closeWalk').onclick=()=>document.getElementById('walkModal').classList.remove('active');document.getElementById('confirmWalkin').onclick=()=>{const first=document.getElementById('walkFirst').value.trim()||'Walk-in';const last=document.getElementById('walkLast').value.trim();const p={token:'RHC'+String(nextToken++).padStart(3,'0'),name:`${first} ${last}`.trim(),display:`${first}${last?' '+last.charAt(0)+'.':''}`,status:'Squeeze-in'};patients.push(p);renderQueue();document.getElementById('walkModal').classList.remove('active');document.getElementById('walkCount').textContent='9';toast(p.token+' added at end of queue')};
-document.querySelectorAll('[data-checktab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-checktab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');['search','id','new'].forEach(k=>document.getElementById(k==='search'?'checkSearch':k==='id'?'checkId':'checkNew').style.display=k===b.dataset.checktab?'block':'none')});
-document.getElementById('simulateScan').onclick=()=>document.getElementById('scanModal').classList.add('active');document.getElementById('closeScan').onclick=()=>document.getElementById('scanModal').classList.remove('active');document.getElementById('scanConfirm').onclick=()=>{document.getElementById('scanModal').classList.remove('active');toast('Identity fields confirmed and matched')};document.getElementById('scanReject').onclick=()=>{document.getElementById('scanModal').classList.remove('active');toast('Manual identity entry selected')};
-document.getElementById('checkInButton').onclick=()=>{toast('Patient checked in and added to waiting queue')};document.getElementById('createWalkin').onclick=()=>{toast('Walk-in profile created')};document.getElementById('patientContinue').onclick=()=>{const slot=document.getElementById('patientSlot').value;toast(slot.includes('10 / 10')?'This slot is full; join waitlist or choose another slot':'Booking details confirmed')};document.getElementById('patientCancel').onclick=()=>toast('Booking form reset');
-document.getElementById('openMonitor').onclick=()=>document.getElementById('monitor').classList.add('active');document.getElementById('closeMonitor').onclick=()=>document.getElementById('monitor').classList.remove('active');document.getElementById('refreshQueue').onclick=()=>{renderQueue();toast('Queue refreshed')};
-function clock(){document.getElementById('monitorClock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})};setInterval(clock,1000);clock();renderQueue();
+const log2=$('#chatLog');
+const say=(html,who='bot',urgent=false)=>{const d=document.createElement('div');d.className='msg '+who+(urgent?' urgent':'');if(who==='me')d.textContent=html;else d.innerHTML=html;log2.append(d);log2.scrollTop=log2.scrollHeight};
+const answer=q=>{const r=RULES.find(x=>x.k.test(q));if(r)return say(r.a(),'bot',!!r.urgent);say(`I'm not sure about that one. I can help with timings, fees, booking, test preparation and your prescriptions. For anything else, ${LINK('patient','request a call back')} and the clinic team will help.`)};
+const chips=()=>{$('#chatQuick').innerHTML=CHIPS.map(c=>`<button type="button" data-c="ask">${c}</button>`).join('')};
+let greeted=false;
+const openChat=open=>{$('#chat').hidden=!open;$('#chatFab').setAttribute('aria-expanded',open);if(open&&!greeted){greeted=true;say('Hi, I\'m Ruby, the clinic assistant. Ask me about timings, fees, booking, test preparation or your prescription.');chips()}if(open)$('#chatIn').focus()};
+$('#chatFab').addEventListener('click',()=>openChat($('#chat').hidden));
+$('#chat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.c==='x')openChat(false);
+  if(b.dataset.c==='ask'){say(b.textContent,'me');setTimeout(()=>answer(b.textContent),350)}
+  if(b.dataset.c==='go'){go(b.dataset.v);if(b.dataset.v==='patient'){ptab='orders';renderPatient()}}});
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const q=$('#chatIn').value.trim();if(!q)return;$('#chatIn').value='';say(q,'me');setTimeout(()=>answer(q),350)});
+
+$('#bk-date').value=today();
+const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+go(location.hash.slice(1)||'public');
+}
 </script>
 </body>
 </html>
