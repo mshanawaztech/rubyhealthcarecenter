@@ -1,0 +1,10 @@
+uuid: d46b9c23-9163-41da-bd67-3ab5c1ff8615
+langcode: en
+status: true
+dependencies: {  }
+id: node__service
+label: 'Content: Service'
+tags:
+  title: '[node:title] in Gachibowli | [site:name]'
+  description: '[node:field_service_highlights] [node:title] at Ruby Health Care Center, Gachibowli, Hyderabad.'
+  og_description: '[node:field_service_highlights]'

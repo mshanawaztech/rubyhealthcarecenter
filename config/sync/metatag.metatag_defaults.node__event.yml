@@ -1,0 +1,9 @@
+uuid: c54dde05-04d3-48e1-ad94-08dfedcaf77f
+langcode: en
+status: true
+dependencies: {  }
+id: node__event
+label: 'Content: Event'
+tags:
+  description: '[node:summary]'
+  og_type: article
