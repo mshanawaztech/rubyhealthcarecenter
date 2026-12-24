@@ -1,0 +1,24 @@
+uuid: b827cff1-3911-4466-8361-af5f0a8e0ea3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_camp_inclusions
+    - node.type.event
+  module:
+    - text
+_core:
+  default_config_hash: rw0ZErZzQsp1cXHMfteuGSFZ_rzLLH9l5LMKW7ZilWo
+id: node.event.field_camp_inclusions
+field_name: field_camp_inclusions
+entity_type: node
+bundle: event
+label: 'Camp inclusions'
+description: 'What is included in the health camp.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

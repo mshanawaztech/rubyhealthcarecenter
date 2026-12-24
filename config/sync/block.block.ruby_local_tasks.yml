@@ -1,0 +1,22 @@
+uuid: d89a254c-8a74-4edf-8608-b9c37b2a0f3e
+langcode: en
+status: true
+dependencies:
+  theme:
+    - ruby
+_core:
+  default_config_hash: O4IY340dSLGHAaf_DGZ0Th1kPDfDPaDEelcSvJ4phhg
+id: ruby_local_tasks
+theme: ruby
+region: highlighted
+weight: 1
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

@@ -1,9 +1,4 @@
-ruby_site.home:
-  title: Home
-  route_name: ruby_site.home
-  menu_name: main
-  weight: -10
-
+# "Home" comes from the standard profile's front-page link.
 ruby_site.services:
   title: Services
   route_name: ruby_site.services

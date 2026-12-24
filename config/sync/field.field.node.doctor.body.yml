@@ -1,0 +1,26 @@
+uuid: 2894bbf7-3da7-4091-8c49-a8d1f7eace8f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.doctor
+  module:
+    - text
+_core:
+  default_config_hash: ajAyPBvUVsxFJ1kaqVRAMzryfsfG5_WU-DX4IK20mZE
+id: node.doctor.body
+field_name: body
+entity_type: node
+bundle: doctor
+label: Profile
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

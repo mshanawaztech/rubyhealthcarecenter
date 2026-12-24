@@ -1,0 +1,22 @@
+uuid: 132e8ee1-9a65-4c1d-bcf6-4ea5bb718b57
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - ruby
+_core:
+  default_config_hash: yBNkKF4poh4T46eV5-MME-C9OOgr1KqJ8vdsQE5bw_U
+id: ruby_messages
+theme: ruby
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

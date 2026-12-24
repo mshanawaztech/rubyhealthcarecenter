@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: d3a944fc-a5b9-497a-a4e1-cbdc3114497b
+name: 'Ruby Health Care Center'
+mail: info@rubyhealthcarecenter.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /home
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

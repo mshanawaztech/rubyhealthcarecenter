@@ -1,0 +1,13 @@
+uuid: 0cdcfc4f-5791-4986-828d-d315ee5fad55
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: '-FDpFCGL1xCD5sxKmXtma5Ky31WFt9pjsIx8cIjhWiE'
+name: 'Notice / Event'
+type: event
+description: 'A clinic notice, opening-day event or health camp.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

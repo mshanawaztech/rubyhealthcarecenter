@@ -17,3 +17,9 @@ $settings['trusted_host_patterns'] = [
   '^localhost$',
 ];
 $settings['config_sync_directory'] = '../config/sync';
+$settings['file_private_path'] = '../private';
+
+// Local development only: show errors, skip CSS/JS aggregation.
+$config['system.logging']['error_level'] = 'verbose';
+$config['system.performance']['css']['preprocess'] = FALSE;
+$config['system.performance']['js']['preprocess'] = FALSE;

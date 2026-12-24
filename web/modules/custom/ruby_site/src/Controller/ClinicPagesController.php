@@ -11,9 +11,15 @@ class ClinicPagesController extends ControllerBase {
 
   /** Build render arrays for public pages. */
   private function page($template, array $variables = []) {
-    $variables += ['#attached' => ['library' => ['ruby_site/launch-pages']]];
-    $variables['#theme'] = $template;
-    return $variables;
+    $build = [
+      '#theme' => $template,
+      '#attached' => ['library' => ['ruby_site/launch-pages']],
+    ];
+    // Template variables must be passed as '#'-prefixed render array keys.
+    foreach ($variables as $name => $value) {
+      $build['#' . $name] = $value;
+    }
+    return $build;
   }
 
   public function home() {

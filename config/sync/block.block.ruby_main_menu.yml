@@ -1,0 +1,27 @@
+uuid: 54a8c10c-48a9-4d71-8e91-b32cfad1cdb8
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - ruby
+_core:
+  default_config_hash: _jLxtBF1kfVpaWyK3xc1ZMgu2NjlKwnTgrX4Ns8tdn4
+id: ruby_main_menu
+theme: ruby
+region: primary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

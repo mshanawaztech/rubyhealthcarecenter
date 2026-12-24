@@ -1,0 +1,23 @@
+uuid: d20ebd59-bc52-4933-b2c2-55150725cdb4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_date
+    - node.type.event
+  module:
+    - datetime
+_core:
+  default_config_hash: MKtnQDI_f4Yj4vF0jTCeadDSjN6_O0-LF9J1vtrwDvs
+id: node.event.field_event_date
+field_name: field_event_date
+entity_type: node
+bundle: event
+label: 'Event date and time'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

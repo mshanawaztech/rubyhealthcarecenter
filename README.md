@@ -106,7 +106,7 @@ ddev drush site:install --existing-config -y --account-name=admin
 ddev drush uli            # one-time admin login link
 ```
 
-The site runs at **https://ruby.ddev.site**.
+The site runs at **https://ruby.ddev.site:8443**.
 
 To work with real-looking content, import a **sanitised** staging dump instead of a fresh install:
 

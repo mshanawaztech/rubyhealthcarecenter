@@ -1,0 +1,13 @@
+uuid: 2bff0068-287c-4f3a-bda0-447a3655797c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: fAtp2eOgTppzsZpKtmb4LuC1Nlw0s_Bo3oFsd2OGGSQ
+id: node.card
+label: Card
+description: 'Compact clinic card view.'
+targetEntityType: node
+cache: true

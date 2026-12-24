@@ -1,0 +1,23 @@
+uuid: 61d096cc-69bf-4efc-ac54-91d320ae0bcd
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 7CMIy0w4Oim4n_h_GwlD1nK8Z8q8rgYBa3saOnAdlb0
+id: node.field_shift
+field_name: field_shift
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

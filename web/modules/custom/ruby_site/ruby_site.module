@@ -43,3 +43,14 @@ function ruby_site_theme() {
     'ruby_disclaimer' => ['variables' => [], 'template' => 'pages/ruby-disclaimer'],
   ];
 }
+
+/**
+ * Implements hook_menu_links_discovered_alter().
+ *
+ * Keeps the standard profile's "Home" link first in the main menu.
+ */
+function ruby_site_menu_links_discovered_alter(array &$links) {
+  if (isset($links['standard.front_page'])) {
+    $links['standard.front_page']['weight'] = -20;
+  }
+}

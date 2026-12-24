@@ -1,0 +1,22 @@
+uuid: ee84753c-3489-4ddd-8913-f1731b7fe9b8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - ruby
+_core:
+  default_config_hash: MXlDc77_B1LelBNRZNiTvHdSr_bI4zJ4jHoQ6J9yAEk
+id: ruby_content
+theme: ruby
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

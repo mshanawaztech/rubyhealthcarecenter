@@ -1,0 +1,13 @@
+uuid: 797bde6e-863d-4bbe-82c6-ab07e5bc2c9b
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sYZxzcsnN1F90zbAwyscmBxjgnQ1JyVhWdnuUo3IiRE
+name: Service
+type: service
+description: 'A clinic service or health-care offering.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

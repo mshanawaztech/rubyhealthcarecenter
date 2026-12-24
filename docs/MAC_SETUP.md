@@ -12,7 +12,7 @@ ddev drush site:install --existing-config -y --account-name=admin
 ddev drush uli
 ```
 
-Open the site URL reported by DDEV, normally `https://ruby.ddev.site`.
+Open the site URL reported by DDEV, normally `https://ruby.ddev.site:8443`.
 
 Alternatively, after Docker Desktop is running, execute:
 
