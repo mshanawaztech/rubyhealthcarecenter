@@ -54,3 +54,99 @@ function ruby_site_menu_links_discovered_alter(array &$links) {
     $links['standard.front_page']['weight'] = -20;
   }
 }
+
+/**
+ * Implements hook_node_access().
+ *
+ * Doctor profiles are public only once "Details verified" is ticked, so an
+ * unverified profile can't be reached by URL or indexed by search engines.
+ * Staff who can edit doctors (and admins) still see it.
+ */
+function ruby_site_node_access(\Drupal\node\NodeInterface $node, $operation, \Drupal\Core\Session\AccountInterface $account) {
+  if ($operation !== 'view' || $node->bundle() !== 'doctor' || !$node->hasField('field_details_verified')) {
+    return \Drupal\Core\Access\AccessResult::neutral();
+  }
+  $verified = (bool) $node->get('field_details_verified')->value;
+  return \Drupal\Core\Access\AccessResult::forbiddenIf(!$verified && !$account->hasPermission('edit any doctor content'))
+    ->addCacheableDependency($node)
+    ->cachePerPermissions();
+}
+
+/**
+ * Search descriptions for the clinic's custom pages, keyed by route name.
+ */
+function _ruby_site_page_descriptions() {
+  return [
+    'ruby_site.services' => 'General OPD, pediatric OPD, diabetes and blood pressure care, health check-ups, minor procedures and follow-up visits at Ruby Health Care Center, Gachibowli, Hyderabad.',
+    'ruby_site.doctors' => 'Meet the doctors at Ruby Health Care Center, Gachibowli: general medicine and pediatric OPD, with qualifications and medical council registration numbers.',
+    'ruby_site.health_camp' => 'Free sugar, blood pressure and basic health check-up camp on the opening day of Ruby Health Care Center, Gachibowli, Hyderabad.',
+    'ruby_site.contact' => 'Address, timings and a call-back request form for Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032.',
+    'ruby_site.privacy' => 'How Ruby Health Care Center collects, uses and protects your personal information.',
+    'ruby_site.terms' => 'Terms of use for the Ruby Health Care Center website.',
+    'ruby_site.disclaimer' => 'Medical disclaimer for information on the Ruby Health Care Center website.',
+  ];
+}
+
+/**
+ * Implements hook_metatags_alter().
+ */
+function ruby_site_metatags_alter(array &$metatags, array &$context) {
+  $route = \Drupal::routeMatch()->getRouteName();
+  $descriptions = _ruby_site_page_descriptions();
+  if (isset($descriptions[$route])) {
+    $metatags['description'] = $descriptions[$route];
+    $metatags['og_description'] = $descriptions[$route];
+  }
+}
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Adds MedicalClinic structured data (JSON-LD) to the home page so search
+ * engines can show the clinic's name, address and contact details.
+ */
+function ruby_site_page_attachments(array &$attachments) {
+  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+    return;
+  }
+  $base = \Drupal::request()->getSchemeAndHttpHost() . base_path();
+  $data = [
+    '@context' => 'https://schema.org',
+    '@type' => 'MedicalClinic',
+    'name' => 'Ruby Health Care Center',
+    'url' => $base,
+    'logo' => $base . 'themes/custom/ruby/logo.svg',
+    'email' => 'info@rubyhealthcarecenter.com',
+    'address' => [
+      '@type' => 'PostalAddress',
+      'streetAddress' => '2-76/7/A, C. Anjaiah Nagar',
+      'addressLocality' => 'Gachibowli, Hyderabad',
+      'addressRegion' => 'Telangana',
+      'postalCode' => '500032',
+      'addressCountry' => 'IN',
+    ],
+    'medicalSpecialty' => ['PrimaryCare', 'Pediatric'],
+    'isAcceptingNewPatients' => TRUE,
+  ];
+
+  // Phone and WhatsApp come from the editable "Clinic contact" footer block,
+  // so staff update them in one place.
+  $block = \Drupal::entityTypeManager()->getStorage('block')->load('ruby_clinic_contact');
+  $settings = $block ? $block->get('settings') : [];
+  if (!empty($settings['phone'])) {
+    $data['telephone'] = $settings['phone'];
+  }
+  if ($block) {
+    $attachments['#cache']['tags'] = array_merge($attachments['#cache']['tags'] ?? [], $block->getCacheTags());
+  }
+
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'script',
+      '#attributes' => ['type' => 'application/ld+json'],
+      '#value' => json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+    ],
+    'ruby_site_clinic_schema',
+  ];
+}

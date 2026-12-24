@@ -1,0 +1,11 @@
+uuid: fa779f44-d3c7-4ce3-ac8b-4add8ecf5030
+langcode: en
+status: true
+dependencies: {  }
+id: node__doctor
+label: 'Content: Doctor'
+tags:
+  description: '[node:title], [node:field_specialty] at Ruby Health Care Center, Gachibowli, Hyderabad. [node:field_qualifications].'
+  og_description: '[node:title], [node:field_specialty] at Ruby Health Care Center, Gachibowli.'
+  og_type: profile
+  og_image: '[node:field_photo:entity:url]'
