@@ -1,0 +1,20 @@
+uuid: a07a397d-7e6f-44b6-aef0-2c038764542c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_display_order
+field_name: field_display_order
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

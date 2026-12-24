@@ -1,0 +1,26 @@
+uuid: 16f7dde4-f824-40e2-8345-7dd276fefbdc
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.service.body
+    - field.field.node.service.field_display_order
+    - field.field.node.service.field_service_highlights
+    - node.type.service
+id: node.service.card
+targetEntityType: node
+bundle: service
+mode: card
+content:
+  field_service_highlights:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  field_display_order: true
+  links: true

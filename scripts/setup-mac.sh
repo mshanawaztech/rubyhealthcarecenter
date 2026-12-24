@@ -35,6 +35,8 @@ else
   echo "Exported config to config/sync. Commit it together with composer.lock."
 fi
 
+# Starter content (services, opening-day camp). Each hook runs only once.
+ddev drush deploy:hook -y
 ddev drush cr
 echo
 echo "Site: $(ddev describe -j | python3 -c 'import json,sys;print(json.load(sys.stdin)["raw"]["primary_url"])')"

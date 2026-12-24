@@ -1,0 +1,23 @@
+uuid: 747718a6-b552-41e3-a123-4a82a1d1ebbc
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.event
+  module:
+    - node
+id: ruby_event
+label: 'Event pages'
+type: 'canonical_entities:node'
+pattern: '/events/[node:title]'
+selection_criteria:
+  13a9f0c3-562c-4598-b139-42bae06539be:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      event: event
+selection_logic: and
+weight: 0
+relationships: {  }
