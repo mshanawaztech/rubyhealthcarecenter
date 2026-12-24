@@ -1,3 +1,4 @@
+uuid: b7e64cd9-3682-4120-9d92-38a29b741f4a
 langcode: en
 status: true
 dependencies:
@@ -13,11 +14,20 @@ provider: null
 plugin: page_title_block
 settings:
   id: page_title_block
-  label: "Page title"
-  label_display: "0"
+  label: 'Page title'
+  label_display: '0'
   provider: core
 visibility:
   request_path:
     id: request_path
     negate: true
-    pages: "<front>\n/home\n/services\n/doctors\n/opening-day-health-camp\n/contact\n/privacy-policy\n/terms-of-use\n/medical-disclaimer"
+    pages: |-
+      <front>
+      /home
+      /services
+      /doctors
+      /opening-day-health-camp
+      /contact
+      /privacy-policy
+      /terms-of-use
+      /medical-disclaimer

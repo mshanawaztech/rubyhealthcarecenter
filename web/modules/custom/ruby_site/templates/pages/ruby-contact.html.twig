@@ -2,8 +2,15 @@
   <p class="ruby-eyebrow">Visit or call</p>
   <h1>Contact Ruby Health Care Center</h1>
 </section>
-<div class="ruby-card-grid ruby-card-grid--wide">
-  <article><h2>Address</h2><address>{{ address }}</address></article>
-  <article><h2>Email</h2><p><a href="mailto:{{ email }}">{{ email }}</a></p></article>
-  <article><h2>Clinic timings</h2><p>Day and evening timings are to be confirmed.</p></article>
+<div class="ruby-contact-layout">
+  <section id="callback" class="ruby-callback" aria-labelledby="callback-heading">
+    <h2 id="callback-heading">Request a call back</h2>
+    {{ callback_form }}
+  </section>
+  <div class="ruby-contact-details">
+    <article><h2>Address</h2><address>{{ address }}</address></article>
+    <article><h2>Email</h2><p><a href="mailto:{{ email }}">{{ email }}</a></p></article>
+    <article><h2>Clinic timings</h2><p>Day and evening timings are to be confirmed.</p></article>
+    <article class="ruby-emergency"><h2>Emergency?</h2><p>This form is not for emergencies. Call <strong>108</strong> or <strong>112</strong>, or go to the nearest hospital.</p></article>
+  </div>
 </div>

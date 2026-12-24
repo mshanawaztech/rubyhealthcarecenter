@@ -73,3 +73,46 @@
 .ruby-listing .ruby-card img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 0.75rem; }
 .ruby-listing .field--label-inline > * { display: inline; }
 .ruby-listing .field--label-inline > div:first-child::after { content: ": "; }
+
+/* Contact page: call-back form beside the clinic details. */
+.ruby-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(2rem, 6vw, 4rem);
+  align-items: start;
+}
+.ruby-callback,
+.ruby-contact-details article {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #dfe7e5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(24, 49, 53, 0.10);
+}
+.ruby-contact-details { display: grid; gap: 1rem; }
+.ruby-contact-details h2 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.ruby-emergency { border-color: #f3c2c8; background: #fff6f7; }
+.ruby-callback .form-item { margin-bottom: 1rem; }
+.ruby-callback label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+.ruby-callback input[type="text"],
+.ruby-callback input[type="tel"],
+.ruby-callback input[type="email"],
+.ruby-callback select,
+.ruby-callback textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #dfe7e5;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.ruby-callback input:focus,
+.ruby-callback select:focus,
+.ruby-callback textarea:focus { outline: 3px solid rgba(14, 119, 116, 0.25); border-color: #0e7774; }
+.ruby-callback .form-type-checkbox label,
+.ruby-callback input[type="checkbox"] + label { display: inline; font-weight: 400; }
+.ruby-callback .description { font-size: 0.875rem; color: #607174; margin-top: 0.25rem; }
+@media (max-width: 800px) {
+  .ruby-contact-layout { grid-template-columns: 1fr; }
+}
