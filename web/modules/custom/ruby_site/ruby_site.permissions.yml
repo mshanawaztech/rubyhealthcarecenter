@@ -1,0 +1,8 @@
+edit ruby clinic details:
+  title: 'Edit clinic details'
+  description: 'Change the clinic phone, WhatsApp, email, address and opening hours shown across the website.'
+
+verify doctor profiles:
+  title: 'Verify doctor profiles'
+  description: 'Tick "Details verified" after checking qualifications and medical council registration. Verified profiles appear on the website.'
+  restrict access: true

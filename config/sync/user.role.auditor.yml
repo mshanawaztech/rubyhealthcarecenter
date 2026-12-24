@@ -1,0 +1,20 @@
+uuid: d980e5dc-6048-4139-84d4-531cf2b2e2e5
+langcode: en
+status: true
+dependencies:
+  module:
+    - navigation
+    - node
+    - system
+    - toolbar
+id: auditor
+label: Auditor
+weight: 7
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'access navigation'
+  - 'access site reports'
+  - 'access toolbar'
+  - 'view all revisions'
+  - 'view the administration theme'

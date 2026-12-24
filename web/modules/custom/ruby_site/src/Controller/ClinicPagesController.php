@@ -11,9 +11,11 @@ class ClinicPagesController extends ControllerBase {
 
   /** Build render arrays for public pages. */
   private function page($template, array $variables = []) {
+    $clinic = $this->config('ruby_site.settings');
     $build = [
       '#theme' => $template,
       '#attached' => ['library' => ['ruby_site/launch-pages']],
+      '#cache' => ['tags' => $clinic->getCacheTags()],
     ];
     // Template variables must be passed as '#'-prefixed render array keys.
     foreach ($variables as $name => $value) {
@@ -23,8 +25,10 @@ class ClinicPagesController extends ControllerBase {
   }
 
   public function home() {
+    $clinic = $this->config('ruby_site.settings');
     return $this->page('ruby_home', [
-      'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
+      'address' => $clinic->get('address'),
+      'opening_hours' => $clinic->get('opening_hours'),
       'services' => $this->listing('ruby_services'),
     ]);
   }
@@ -40,7 +44,7 @@ class ClinicPagesController extends ControllerBase {
   public function healthCamp() {
     return $this->page('ruby_health_camp', [
       'listing' => $this->listing('ruby_health_camp'),
-      'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
+      'address' => $this->config('ruby_site.settings')->get('address'),
     ]);
   }
 
@@ -52,9 +56,12 @@ class ClinicPagesController extends ControllerBase {
   }
 
   public function contact() {
+    $clinic = $this->config('ruby_site.settings');
     return $this->page('ruby_contact', [
-      'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
-      'email' => 'info@rubyhealthcarecenter.com',
+      'address' => $clinic->get('address'),
+      'email' => $clinic->get('email'),
+      'phone' => $clinic->get('phone'),
+      'opening_hours' => $clinic->get('opening_hours'),
       'callback_form' => [
         '#type' => 'webform',
         '#webform' => 'callback_request',

@@ -9,8 +9,9 @@
   </section>
   <div class="ruby-contact-details">
     <article><h2>Address</h2><address>{{ address }}</address></article>
+    {% if phone %}<article><h2>Phone</h2><p><a href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a></p></article>{% endif %}
     <article><h2>Email</h2><p><a href="mailto:{{ email }}">{{ email }}</a></p></article>
-    <article><h2>Clinic timings</h2><p>Day and evening timings are to be confirmed.</p></article>
+    <article><h2>Clinic timings</h2><p>{% if opening_hours %}{{ opening_hours|nl2br }}{% else %}Morning and evening OPD. Exact hours will be announced before opening.{% endif %}</p></article>
     <article class="ruby-emergency"><h2>Emergency?</h2><p>This form is not for emergencies. Call <strong>108</strong> or <strong>112</strong>, or go to the nearest hospital.</p></article>
   </div>
 </div>

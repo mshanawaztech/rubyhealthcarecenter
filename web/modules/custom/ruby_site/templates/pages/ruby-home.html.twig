@@ -13,7 +13,7 @@
       <h2>Ruby Health Care Center</h2>
       <dl>
         <div><dt>Address</dt><dd><address>{{ address }}</address></dd></div>
-        <div><dt>Timings</dt><dd>Morning and evening OPD. Exact hours announced before opening.</dd></div>
+        <div><dt>Timings</dt><dd>{% if opening_hours %}{{ opening_hours|nl2br }}{% else %}Morning and evening OPD. Exact hours announced before opening.{% endif %}</dd></div>
         <div><dt>Opening day</dt><dd>Free sugar, BP and health check-up camp</dd></div>
       </dl>
       <a class="button" href="/contact#callback">Request a call back</a>

@@ -1,0 +1,35 @@
+uuid: b537b3ff-4c57-4f7a-923c-d5f26da64db1
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - node.type.doctor
+    - node.type.event
+    - node.type.service
+  module:
+    - contextual
+    - filter
+    - navigation
+    - node
+    - path
+    - system
+    - toolbar
+id: doctor
+label: Doctor
+weight: 4
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access navigation'
+  - 'access toolbar'
+  - 'create event content'
+  - 'create service content'
+  - 'create url aliases'
+  - 'edit any event content'
+  - 'edit any service content'
+  - 'edit own doctor content'
+  - 'use text format basic_html'
+  - 'view own unpublished content'
+  - 'view the administration theme'

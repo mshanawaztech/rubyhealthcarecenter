@@ -83,16 +83,20 @@ class ClinicContactBlock extends BlockBase {
    * {@inheritdoc}
    */
   public function build() {
-    $build = [
+    // Contact details come from the "Clinic details" page so staff edit them
+    // in one place; the block's own settings are used only as a fallback.
+    $clinic = \Drupal::config('ruby_site.settings');
+    $value = fn(string $key) => $clinic->get($key) ?: ($this->configuration[$key] ?? '');
+    return [
       '#theme' => 'ruby_clinic_contact',
       '#heading' => $this->configuration['heading'],
-      '#address' => $this->configuration['address'],
-      '#phone' => $this->configuration['phone'],
-      '#whatsapp' => $this->configuration['whatsapp'],
-      '#email' => $this->configuration['email'],
-      '#opening_hours' => $this->configuration['opening_hours'],
+      '#address' => $value('address'),
+      '#phone' => $value('phone'),
+      '#whatsapp' => $value('whatsapp'),
+      '#email' => $value('email'),
+      '#opening_hours' => $value('opening_hours'),
       '#attached' => ['library' => ['ruby_site/clinic-actions']],
+      '#cache' => ['tags' => $clinic->getCacheTags()],
     ];
-    return $build;
   }
 }
