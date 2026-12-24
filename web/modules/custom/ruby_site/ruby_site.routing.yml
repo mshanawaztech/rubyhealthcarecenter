@@ -61,3 +61,13 @@ ruby_site.disclaimer:
     _title: 'Medical Disclaimer'
   requirements:
     _access: 'TRUE'
+
+ruby_site.clinic_details:
+  path: '/admin/clinic-details'
+  defaults:
+    _form: '\Drupal\ruby_site\Form\ClinicDetailsForm'
+    _title: 'Clinic details'
+  requirements:
+    _permission: 'edit ruby clinic details'
+  options:
+    _admin_route: TRUE

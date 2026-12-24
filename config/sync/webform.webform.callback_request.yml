@@ -224,11 +224,16 @@ access:
     users: {  }
     permissions: {  }
   view_any:
-    roles: {  }
+    roles:
+      - doctor
+      - receptionist
+      - nurse
+      - auditor
     users: {  }
     permissions: {  }
   update_any:
-    roles: {  }
+    roles:
+      - receptionist
     users: {  }
     permissions: {  }
   delete_any:

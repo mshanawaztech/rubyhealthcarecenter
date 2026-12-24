@@ -1,0 +1,18 @@
+uuid: 7b6ba064-1b5f-4f09-bb4d-e46d55158b67
+langcode: en
+status: true
+dependencies:
+  module:
+    - navigation
+    - node
+    - system
+    - toolbar
+id: nurse
+label: Nurse
+weight: 6
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'access navigation'
+  - 'access toolbar'
+  - 'view the administration theme'
