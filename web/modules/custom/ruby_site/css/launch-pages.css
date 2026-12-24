@@ -1,118 +1,233 @@
-.ruby-hero,
-.ruby-camp-banner,
-.ruby-camp-details,
-.ruby-card-grid {
-  display: grid;
-  gap: clamp(1rem, 3vw, 2rem);
-}
+/**
+ * Ruby Health Care Center — public launch pages (home, services, doctors,
+ * health camp, contact, legal). Tokens come from the ruby theme.
+ */
 
+.ruby-wrap { max-width: var(--wrap, 1200px); margin-inline: auto; }
+.ruby-eyebrow { margin: 0 0 0.6rem; color: var(--teal); font-weight: 700; font-size: 0.95rem; }
+
+/* ---------- Home hero ---------- */
 .ruby-hero {
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) clamp(4rem, 9vw, 6.5rem);
+  color: var(--white);
+  background:
+    radial-gradient(circle at 12% 110%, rgba(120, 235, 220, 0.3), transparent 42%),
+    radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.18), transparent 38%),
+    var(--grad);
+}
+.ruby-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M26 22h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23fff' fill-opacity='.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.ruby-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
-  min-height: 520px;
-  padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 6vw, 4rem);
-  background: linear-gradient(135deg, #f7faf9 0%, #eaf6f4 100%);
 }
+.ruby-hero h1 { color: var(--white); }
+.ruby-hero p { max-width: 34em; font-size: 1.125rem; color: #e0f6f3; }
+.ruby-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ruby-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff8fb1; box-shadow: 0 0 0 4px rgba(255, 143, 177, 0.3); }
+.ruby-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.ruby-hero .button { background: var(--white); color: var(--teal-deep); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35); }
+.ruby-hero .button--secondary { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.4); }
+.ruby-hero .button--secondary:hover { color: var(--white); border-color: var(--white); }
 
-.ruby-hero-card,
-.ruby-card-grid article,
-.ruby-camp-details article,
-.ruby-empty-state {
-  border: 1px solid #dfe7e5;
+.ruby-hero-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -20px rgba(0, 40, 42, 0.55), 0 0 0 8px rgba(255, 255, 255, 0.1);
+}
+.ruby-hero-card h2 { font-size: 1.3rem; }
+.ruby-hero-card dl { display: grid; gap: 0.9rem; margin: 0 0 1.25rem; }
+.ruby-hero-card dt { font-size: 0.85rem; color: var(--muted); }
+.ruby-hero-card dd { margin: 0.1rem 0 0; font-weight: 600; }
+.ruby-hero-card .button { width: 100%; background: var(--grad); color: var(--white); }
+
+/* ---------- Trust strip (overlaps the hero) ---------- */
+.ruby-trust {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: calc(-1 * clamp(2.5rem, 5vw, 3.5rem)) auto 0;
+  padding: 0 var(--gutter);
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+}
+.ruby-trust div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(24, 49, 53, 0.10);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
-
-.ruby-hero-card { padding: 2rem; }
-.ruby-eyebrow { color: #0e7774; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
-.ruby-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.ruby-section,
-.ruby-page-heading,
-.ruby-legal { padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 4rem); }
-.ruby-page-heading { background: #f7faf9; }
-.ruby-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ruby-card-grid--wide { padding: clamp(2rem, 6vw, 4rem); }
-.ruby-card-grid article { padding: clamp(1rem, 3vw, 2rem); }
-.ruby-camp-banner { grid-template-columns: 1fr auto; align-items: center; padding: 2.5rem clamp(1rem, 6vw, 4rem); background: #b11226; color: #fff; }
-.ruby-camp-banner h2 { color: #fff; }
-.ruby-camp-banner .ruby-eyebrow { color: #ffd8dc; }
-.ruby-camp-details { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 2.5rem clamp(1rem, 6vw, 4rem); }
-.ruby-camp-details article { padding: 1.5rem; }
-.ruby-empty-state { margin: 2rem clamp(1rem, 6vw, 4rem) 4rem; padding: 3rem; text-align: center; }
-.ruby-legal { max-width: 860px; margin-inline: auto; }
-.ruby-legal h2 { margin-top: 2rem; }
-
-@media (max-width: 800px) {
-  .ruby-hero,
-  .ruby-card-grid,
-  .ruby-camp-details,
-  .ruby-camp-banner { grid-template-columns: 1fr; }
-  .ruby-hero { min-height: auto; }
-  .ruby-camp-banner .button { justify-self: start; }
+.ruby-trust b { display: block; color: var(--ink); font-size: 0.95rem; }
+.ruby-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--teal);
 }
+.ruby-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Listings rendered from Views (services, doctors, health camp). */
-.ruby-listing { padding: clamp(2rem, 6vw, 4rem); }
+/* ---------- Sections ---------- */
+.ruby-section { padding: clamp(2.5rem, 7vw, 4.5rem) var(--gutter); }
+.ruby-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.ruby-section__head p { margin: 0; color: var(--muted); }
+
+/* Page heading band on inner pages. */
+.ruby-page-heading {
+  padding: clamp(2.5rem, 7vw, 4.5rem) var(--gutter) clamp(1.5rem, 4vw, 2.5rem);
+  background: radial-gradient(ellipse 80% 300px at 50% 0, var(--mint), transparent);
+}
+.ruby-page-heading > * { max-width: var(--wrap); margin-inline: auto; }
+.ruby-page-heading p:not(.ruby-eyebrow) { color: var(--muted); font-size: 1.08rem; }
+
+/* ---------- Cards and listings ---------- */
+.ruby-card-grid,
 .ruby-listing--grid :has(> .ruby-card) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
 }
-.ruby-listing .ruby-card,
-.ruby-listing--single article {
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid #dfe7e5;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(24, 49, 53, 0.10);
-}
-.ruby-listing--single { max-width: 860px; margin-inline: auto; }
-.ruby-listing .ruby-card h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
-.ruby-listing .ruby-card h2 a { color: inherit; text-decoration: none; }
-.ruby-listing .ruby-card img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 0.75rem; }
-.ruby-listing .field--label-inline > * { display: inline; }
-.ruby-listing .field--label-inline > div:first-child::after { content: ": "; }
+.ruby-listing { padding: 0 var(--gutter) clamp(2.5rem, 7vw, 4.5rem); }
+.ruby-listing > * { max-width: var(--wrap); margin-inline: auto; }
+.ruby-listing--single > * { max-width: 860px; }
 
-/* Contact page: call-back form beside the clinic details. */
+.ruby-card,
+.ruby-card-grid article,
+.ruby-camp-details article,
+.ruby-callback,
+.ruby-contact-details article,
+.ruby-empty-state {
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.ruby-card { transition: transform 0.15s, box-shadow 0.15s; }
+.ruby-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(8, 70, 74, 0.06), 0 16px 36px -10px rgba(8, 70, 74, 0.22); }
+.ruby-card h2,
+.ruby-card-grid h2,
+.ruby-card-grid h3 { margin-bottom: 0.4rem; font-size: 1.15rem; }
+.ruby-card h2 a { color: var(--ink); text-decoration: none; }
+.ruby-card h2 a::after { content: " →"; color: var(--teal); }
+.ruby-card p,
+.ruby-card div { color: var(--muted); }
+.ruby-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin-bottom: 0.9rem; }
+.ruby-listing--single h2 a { color: var(--ink); text-decoration: none; }
+/* The empty message a listing shows when nothing is published yet. */
+.ruby-listing--grid :not(.ruby-card) > p:only-child { max-width: 40em; padding: 1.25rem 1.5rem; border-radius: 16px; background: var(--mint); color: var(--ink); }
+
+/* ---------- Opening-day camp banner (home) ---------- */
+.ruby-camp-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: var(--wrap);
+  margin: 0 auto clamp(2.5rem, 7vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 24px;
+  background: var(--ruby-soft);
+  border: 1px solid #f6cad8;
+}
+.ruby-camp-banner .ruby-eyebrow { color: var(--ruby); }
+.ruby-camp-banner h2 { margin: 0; }
+.ruby-camp-banner .button { background: var(--ruby); box-shadow: 0 8px 20px -6px rgba(176, 22, 74, 0.5); }
+.ruby-camp-banner-wrap { padding: 0 var(--gutter); }
+
+.ruby-camp-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto clamp(2.5rem, 7vw, 4.5rem);
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Contact page ---------- */
 .ruby-contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(1rem, 3vw, 2rem);
-  padding: clamp(2rem, 6vw, 4rem);
+  gap: 16px;
   align-items: start;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(2.5rem, 7vw, 4.5rem);
 }
-.ruby-callback,
-.ruby-contact-details article {
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid #dfe7e5;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(24, 49, 53, 0.10);
+.ruby-contact-details { display: grid; gap: 16px; }
+.ruby-contact-details h2 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+.ruby-contact-details p,
+.ruby-contact-details address { margin: 0; color: var(--muted); }
+.ruby-emergency { background: var(--ruby-soft) !important; border-color: #f6cad8 !important; }
+.ruby-emergency h2 { color: var(--ruby); }
+.ruby-callback h2 { font-size: 1.5rem; }
+
+/* ---------- Legal pages ---------- */
+.ruby-legal {
+  max-width: 820px;
+  margin: clamp(2rem, 6vw, 3.5rem) auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
 }
-.ruby-contact-details { display: grid; gap: 1rem; }
-.ruby-contact-details h2 { font-size: 1.2rem; margin-bottom: 0.35rem; }
-.ruby-emergency { border-color: #f3c2c8; background: #fff6f7; }
-.ruby-callback .form-item { margin-bottom: 1rem; }
-.ruby-callback label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
-.ruby-callback input[type="text"],
-.ruby-callback input[type="tel"],
-.ruby-callback input[type="email"],
-.ruby-callback select,
-.ruby-callback textarea {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.6rem 0.8rem;
-  border: 1.5px solid #dfe7e5;
-  border-radius: 12px;
-  font-size: 16px;
+.ruby-legal h2 { margin-top: 1.75rem; font-size: 1.3rem; }
+.ruby-empty-state { max-width: 640px; margin: 2rem auto 4rem; text-align: center; }
+
+/* ---------- Visit band (home) ---------- */
+.ruby-visit { padding: clamp(2.5rem, 7vw, 4.5rem) var(--gutter); background: var(--white); border-top: 1px solid var(--line); }
+.ruby-visit .ruby-card-grid article { box-shadow: none; background: var(--bg); }
+
+@media (max-width: 900px) {
+  .ruby-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .ruby-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ruby-contact-layout { grid-template-columns: minmax(0, 1fr); }
 }
-.ruby-callback input:focus,
-.ruby-callback select:focus,
-.ruby-callback textarea:focus { outline: 3px solid rgba(14, 119, 116, 0.25); border-color: #0e7774; }
-.ruby-callback .form-type-checkbox label,
-.ruby-callback input[type="checkbox"] + label { display: inline; font-weight: 400; }
-.ruby-callback .description { font-size: 0.875rem; color: #607174; margin-top: 0.25rem; }
-@media (max-width: 800px) {
-  .ruby-contact-layout { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .ruby-trust { grid-template-columns: minmax(0, 1fr); }
+  .ruby-camp-banner { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Field labels inside cards and content pages (e.g. "Camp inclusions"). */
+.node__content > div > div:first-child:not(:only-child) { margin-top: 0.75rem; font-weight: 700; color: var(--ink); }
+.ruby-listing--single .ruby-card h2 a::after { content: ""; }

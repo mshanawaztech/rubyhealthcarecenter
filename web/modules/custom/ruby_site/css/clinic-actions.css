@@ -1,12 +1,14 @@
-.ruby-clinic-contact address {
-  display: block;
-  margin-bottom: 1rem;
-  font-style: normal;
+/* Clinic contact block (site footer). */
+.ruby-clinic-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
 }
-
-.ruby-clinic-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block: 1rem;
+.ruby-clinic-contact h2 { grid-column: 1 / -1; margin: 0; }
+.ruby-clinic-contact address,
+.ruby-clinic-contact p { margin: 0; }
+.ruby-clinic-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 700px) {
+  .ruby-clinic-contact { grid-template-columns: minmax(0, 1fr); }
 }

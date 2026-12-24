@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Clinic content (service, doctor, event).
+ * - Full page: content in a card, followed by a call-back prompt.
+ * - Other view modes (listing cards): linked title and content.
+ */
+#}
+{% set classes = ['node', 'node--' ~ node.bundle|clean_class, 'node--' ~ view_mode|clean_class] %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if not page %}
+    <h2{{ title_attributes }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
+  {% endif %}
+  {{ title_suffix }}
+  <div{{ content_attributes.addClass('node__content') }}>
+    {{ content }}
+  </div>
+</article>
+{% if page and node.bundle in ['service', 'doctor', 'event'] %}
+  <aside class="ruby-node-cta" aria-label="{{ 'Book a consultation'|t }}">
+    <div>
+      <h2>{{ node.bundle == 'event' ? 'Questions about the camp?'|t : 'Want to book a consultation?'|t }}</h2>
+      <p>{{ 'Leave your number and the clinic team will call you back during clinic hours.'|t }}</p>
+    </div>
+    <a class="button" href="/contact#callback">{{ 'Request a call back'|t }}</a>
+  </aside>
+{% endif %}
