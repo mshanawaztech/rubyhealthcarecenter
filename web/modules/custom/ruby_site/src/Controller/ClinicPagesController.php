@@ -25,6 +25,7 @@ class ClinicPagesController extends ControllerBase {
   public function home() {
     return $this->page('ruby_home', [
       'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
+      'services' => $this->listing('ruby_services'),
     ]);
   }
 

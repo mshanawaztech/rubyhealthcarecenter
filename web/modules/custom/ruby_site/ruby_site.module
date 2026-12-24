@@ -33,7 +33,7 @@ function ruby_site_theme() {
       ],
       'template' => 'ruby-clinic-contact',
     ],
-    'ruby_home' => ['variables' => ['address' => ''], 'template' => 'pages/ruby-home'],
+    'ruby_home' => ['variables' => ['address' => '', 'services' => NULL], 'template' => 'pages/ruby-home'],
     'ruby_services' => ['variables' => ['listing' => NULL], 'template' => 'pages/ruby-services'],
     'ruby_doctors' => ['variables' => ['listing' => NULL], 'template' => 'pages/ruby-doctors'],
     'ruby_health_camp' => ['variables' => ['listing' => NULL, 'address' => ''], 'template' => 'pages/ruby-health-camp'],

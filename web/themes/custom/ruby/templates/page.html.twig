@@ -23,7 +23,15 @@
     {{ page.content }}
   </main>
 
-  {% if page.footer %}
-    <footer class="site-footer" role="contentinfo">{{ page.footer }}</footer>
-  {% endif %}
+  <footer class="site-footer" role="contentinfo">
+    {{ page.footer }}
+    <div class="site-footer-bottom">
+      <span>© {{ 'now'|date('Y') }} Ruby Health Care Center, Gachibowli, Hyderabad</span>
+      <ul>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms-of-use">Terms of use</a></li>
+        <li><a href="/medical-disclaimer">Medical disclaimer</a></li>
+      </ul>
+    </div>
+  </footer>
 </div>
