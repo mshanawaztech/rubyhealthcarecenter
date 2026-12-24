@@ -54,6 +54,10 @@ class ClinicPagesController extends ControllerBase {
     return $this->page('ruby_contact', [
       'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
       'email' => 'info@rubyhealthcarecenter.com',
+      'callback_form' => [
+        '#type' => 'webform',
+        '#webform' => 'callback_request',
+      ],
     ]);
   }
 

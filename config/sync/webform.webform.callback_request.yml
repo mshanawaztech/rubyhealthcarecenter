@@ -1,0 +1,305 @@
+uuid: a691d3d2-6b02-4512-a807-0e5915cb0028
+langcode: en
+status: open
+dependencies:
+  module:
+    - honeypot
+third_party_settings:
+  honeypot:
+    honeypot: true
+    time_restriction: true
+weight: 0
+open: null
+close: null
+uid: 0
+template: false
+archive: false
+id: callback_request
+title: 'Request a call back'
+description: 'Call-back requests from the Contact page. Emailed to info@ and kept for 90 days.'
+categories: {  }
+elements: |-
+  intro:
+    '#type': processed_text
+    '#text': '<p>Leave your number and we will call you back during clinic hours to answer questions or book a consultation.</p>'
+    '#format': basic_html
+  name:
+    '#type': textfield
+    '#title': 'Your name'
+    '#required': true
+    '#maxlength': 100
+    '#autocomplete': name
+  phone:
+    '#type': tel
+    '#title': 'Mobile number'
+    '#description': '10-digit Indian mobile number, for example 98765 43210.'
+    '#required': true
+    '#pattern': '^(\+?91[ \-]?)?[6-9][0-9]{4}[ \-]?[0-9]{5}$'
+    '#pattern_error': 'Please enter a valid 10-digit Indian mobile number.'
+    '#autocomplete': tel
+  email:
+    '#type': email
+    '#title': 'Email (optional)'
+    '#autocomplete': email
+  preferred_time:
+    '#type': select
+    '#title': 'Best time to call'
+    '#required': true
+    '#options':
+      morning: Morning
+      afternoon: Afternoon
+      evening: Evening
+      any: 'Any time'
+    '#default_value': any
+  reason:
+    '#type': select
+    '#title': 'What is it about?'
+    '#required': true
+    '#options':
+      consultation: 'General consultation'
+      pediatric: "Child's consultation (pediatric)"
+      chronic: 'Diabetes or blood pressure follow-up'
+      checkup: 'Health check-up'
+      camp: 'Opening-day health camp'
+      other: Other
+  message:
+    '#type': textarea
+    '#title': 'Anything else we should know? (optional)'
+    '#description': 'Please do not share detailed medical information here. The doctor will discuss it with you in person.'
+    '#rows': 3
+    '#maxlength': 500
+    '#counter_type': character
+    '#counter_maximum': 500
+  consent:
+    '#type': checkbox
+    '#title': 'I agree that Ruby Health Care Center may call or message me on this number about my request, as described in the <a href="/privacy-policy">privacy policy</a>.'
+    '#required': true
+    '#required_error': 'Please agree so that we can contact you.'
+  actions:
+    '#type': webform_actions
+    '#title': 'Submit'
+    '#submit__label': 'Request a call back'
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: false
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: ''
+  form_title: both
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: ''
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: true
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_file_limit_message: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: inline
+  confirmation_url: ''
+  confirmation_title: ''
+  confirmation_message: '<p><strong>Thank you, [webform_submission:values:name].</strong> We have received your request and will call you on [webform_submission:values:phone] during clinic hours.</p><p>For anything urgent, please call the clinic or visit us directly. In a medical emergency, call 108 or 112.</p>'
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: 'Send another request'
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: 5
+  limit_user_interval: 3600
+  limit_user_message: 'You have already sent several requests in the last hour. We will call you back soon.'
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: all
+  purge_days: 90
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers:
+  email_clinic:
+    id: email
+    handler_id: email_clinic
+    label: 'Email the clinic'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: info@rubyhealthcarecenter.com
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: '[site:mail]'
+      from_options: {  }
+      from_name: '[site:name]'
+      reply_to: '[webform_submission:values:email:raw]'
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Call-back request: [webform_submission:values:name] ([webform_submission:values:reason])'
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
+variants: {  }
