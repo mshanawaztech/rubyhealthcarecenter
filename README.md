@@ -227,7 +227,7 @@ Do this once for **production** and once for **staging** (as a subdomain `stagin
 
 ### How it works
 
-1. A push to `develop` deploys to **staging**. Pushing a tag `v*` on `main` deploys to **production**.
+1. A merge into `main` deploys to **staging**. Pushing a tag `v*` deploys to **production**. First-time server setup: see [docs/STAGING.md](docs/STAGING.md).
 2. GitHub Actions checks out the code, runs `composer install --no-dev --optimize-autoloader`, and builds the theme assets if any.
 3. The build is rsynced over SSH to `~/domains/<domain>/app/`, excluding `web/sites/default/files`, `settings.local.php` and `private/`.
 4. `scripts/deploy-remote.sh` runs on the server: maintenance mode on, `drush deploy` (database updates, config import, cache rebuild), maintenance mode off.

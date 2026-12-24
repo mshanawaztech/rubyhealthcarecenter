@@ -1,9 +1,25 @@
 #!/usr/bin/env bash
+# Runs on the server after GitHub Actions has synced the files.
+# PHP_BIN lets the host's PHP 8.3 binary be used when `php` is an older version,
+# for example PHP_BIN=/opt/alt/php83/usr/bin/php on CloudLinux hosts.
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
 
-vendor/bin/drush state:set system.maintenance_mode 1 --input-format=integer
-vendor/bin/drush deploy -y
-vendor/bin/drush state:set system.maintenance_mode 0 --input-format=integer
-vendor/bin/drush cr
+PHP_BIN="${PHP_BIN:-php}"
+drush() { "$PHP_BIN" vendor/bin/drush "$@"; }
+
+"$PHP_BIN" -r 'exit(version_compare(PHP_VERSION, "8.3.0", ">=") ? 0 : 1);' \
+  || { echo "PHP 8.3+ needed, found $("$PHP_BIN" -r 'echo PHP_VERSION;'). Set PHP_BIN." >&2; exit 1; }
+
+if ! drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
+  echo "Drupal is not installed here yet. Run scripts/first-install-remote.sh once over SSH." >&2
+  exit 1
+fi
+
+drush state:set system.maintenance_mode 1 --input-format=integer
+# If the deploy fails, the site stays in maintenance mode on purpose: a half-applied
+# update is worse than a short outage. Fix the problem, then redeploy.
+drush deploy -y
+drush state:set system.maintenance_mode 0 --input-format=integer
+drush cr
+echo "Deploy finished."

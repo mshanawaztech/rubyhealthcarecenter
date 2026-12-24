@@ -23,3 +23,22 @@ $settings['file_private_path'] = '../private';
 $config['system.logging']['error_level'] = 'verbose';
 $config['system.performance']['css']['preprocess'] = FALSE;
 $config['system.performance']['js']['preprocess'] = FALSE;
+
+// ---------------------------------------------------------------------------
+// Staging / production only (leave out locally: DDEV sends mail to Mailpit).
+// ---------------------------------------------------------------------------
+// Outgoing mail through Zoho SMTP. Use a Zoho app-specific password, not the
+// account password. Zoho accounts in India use smtp.zoho.in; others smtp.zoho.com.
+// $config['system.mail']['mailer_dsn'] = [
+//   'scheme' => 'smtps',
+//   'host' => 'smtp.zoho.in',
+//   'port' => 465,
+//   'user' => 'accounts@rubyhealthcarecenter.com',
+//   'password' => 'ZOHO_APP_PASSWORD',
+//   'options' => [],
+// ];
+//
+// Staging only: send every email to one test inbox, never to real addresses,
+// and mark the site so it isn't mistaken for production.
+// $config['system.site']['name'] = 'Ruby Health Care Center (STAGING)';
+// $config['webform.webform.callback_request']['handlers']['email_clinic']['settings']['to_mail'] = 'accounts@rubyhealthcarecenter.com';
