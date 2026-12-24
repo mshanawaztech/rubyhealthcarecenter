@@ -1,0 +1,23 @@
+uuid: 3d8df94c-ffc6-4119-94c7-6faecb3c23f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.doctor
+  module:
+    - node
+id: ruby_doctor
+label: 'Doctor pages'
+type: 'canonical_entities:node'
+pattern: '/doctors/[node:title]'
+selection_criteria:
+  4efa4770-0f4d-424a-9528-4470f8cbfae4:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      doctor: doctor
+selection_logic: and
+weight: 0
+relationships: {  }

@@ -29,15 +29,25 @@ class ClinicPagesController extends ControllerBase {
   }
 
   public function services() {
-    return $this->page('ruby_services');
+    return $this->page('ruby_services', ['listing' => $this->listing('ruby_services')]);
   }
 
   public function doctors() {
-    return $this->page('ruby_doctors');
+    return $this->page('ruby_doctors', ['listing' => $this->listing('ruby_doctors')]);
   }
 
   public function healthCamp() {
-    return $this->page('ruby_health_camp');
+    return $this->page('ruby_health_camp', [
+      'listing' => $this->listing('ruby_health_camp'),
+      'address' => '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032',
+    ]);
+  }
+
+  /**
+   * Renders a listing View, or NULL if it doesn't exist yet.
+   */
+  private function listing(string $view_id) {
+    return views_embed_view($view_id, 'default');
   }
 
   public function contact() {

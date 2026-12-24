@@ -1,0 +1,23 @@
+uuid: b68581d2-2316-4d4f-ab84-7a8ddc947db8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_display_order
+    - node.type.service
+id: node.service.field_display_order
+field_name: field_display_order
+entity_type: node
+bundle: service
+label: 'Display order'
+description: 'Lower numbers appear first on the Services page.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

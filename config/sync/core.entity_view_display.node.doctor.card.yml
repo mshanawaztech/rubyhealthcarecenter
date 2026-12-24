@@ -1,0 +1,65 @@
+uuid: 9b8c9441-8872-47f7-9cf5-24e567add76a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.doctor.body
+    - field.field.node.doctor.field_details_verified
+    - field.field.node.doctor.field_photo
+    - field.field.node.doctor.field_qualifications
+    - field.field.node.doctor.field_registration_number
+    - field.field.node.doctor.field_shift
+    - field.field.node.doctor.field_specialty
+    - image.style.medium
+    - node.type.doctor
+  module:
+    - image
+id: node.doctor.card
+targetEntityType: node
+bundle: doctor
+mode: card
+content:
+  field_photo:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_qualifications:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_shift:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_specialty:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  body: true
+  field_details_verified: true
+  field_registration_number: true
+  links: true

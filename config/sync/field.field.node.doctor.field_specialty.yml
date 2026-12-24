@@ -1,0 +1,19 @@
+uuid: 766cb5ed-ed82-42db-8fc4-46134fcb7839
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_specialty
+    - node.type.doctor
+id: node.doctor.field_specialty
+field_name: field_specialty
+entity_type: node
+bundle: doctor
+label: Speciality
+description: 'Shown under the name, for example: General Medicine and Pediatrics.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

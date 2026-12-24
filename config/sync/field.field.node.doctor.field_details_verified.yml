@@ -1,0 +1,21 @@
+uuid: 39cad33a-1e25-4857-b77a-e2edff035764
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_details_verified
+    - node.type.doctor
+id: node.doctor.field_details_verified
+field_name: field_details_verified
+entity_type: node
+bundle: doctor
+label: 'Details verified'
+description: "Tick only after the clinic has checked this doctor's qualifications and active medical council registration. Only verified doctors appear on the website."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Verified
+  off_label: 'Not verified'
+field_type: boolean

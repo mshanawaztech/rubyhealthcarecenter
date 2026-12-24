@@ -1,0 +1,79 @@
+uuid: 2137ce67-caee-4dd1-9e00-9f085603420c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.doctor.body
+    - field.field.node.doctor.field_details_verified
+    - field.field.node.doctor.field_photo
+    - field.field.node.doctor.field_qualifications
+    - field.field.node.doctor.field_registration_number
+    - field.field.node.doctor.field_shift
+    - field.field.node.doctor.field_specialty
+    - image.style.large
+    - node.type.doctor
+  module:
+    - image
+    - text
+id: node.doctor.default
+targetEntityType: node
+bundle: doctor
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_photo:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_qualifications:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_registration_number:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_shift:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_specialty:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_details_verified: true
+  links: true
