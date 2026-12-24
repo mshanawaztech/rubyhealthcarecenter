@@ -1,0 +1,7 @@
+{# Adds region classes so the theme CSS (.region-header etc.) applies. #}
+{% set classes = ['region', 'region-' ~ region|clean_class] %}
+{% if content %}
+  <div{{ attributes.addClass(classes) }}>
+    {{ content }}
+  </div>
+{% endif %}

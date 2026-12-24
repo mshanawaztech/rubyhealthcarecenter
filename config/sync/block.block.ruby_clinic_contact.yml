@@ -1,0 +1,28 @@
+uuid: 9d79e03b-92e7-4e0f-8cb0-7df8ccc1ecd1
+langcode: en
+status: true
+dependencies:
+  module:
+    - ruby_site
+  theme:
+    - ruby
+_core:
+  default_config_hash: 94Th21dj1EeQDen9YzGCzcXYpilA8aRZGk8QRDait60
+id: ruby_clinic_contact
+theme: ruby
+region: footer
+weight: 0
+provider: null
+plugin: ruby_clinic_contact
+settings:
+  id: ruby_clinic_contact
+  label: 'Clinic contact'
+  label_display: '0'
+  provider: ruby_site
+  heading: 'Visit Ruby Health Care Center'
+  address: '2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032'
+  phone: ''
+  whatsapp: ''
+  email: info@rubyhealthcarecenter.com
+  opening_hours: ''
+visibility: {  }

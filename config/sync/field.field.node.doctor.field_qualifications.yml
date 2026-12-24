@@ -1,0 +1,21 @@
+uuid: 73861cdf-a6e0-4dad-a15a-7fba9f657284
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_qualifications
+    - node.type.doctor
+_core:
+  default_config_hash: PsBLuE1M-oBQSCsnX473WxraxNRZ4_-huycX4QYw8oQ
+id: node.doctor.field_qualifications
+field_name: field_qualifications
+entity_type: node
+bundle: doctor
+label: Qualifications
+description: 'Example: MBBS, MD (General Medicine).'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

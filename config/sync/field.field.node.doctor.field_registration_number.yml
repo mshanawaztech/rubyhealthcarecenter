@@ -1,0 +1,21 @@
+uuid: 52f65b0a-5d74-4928-90bd-24cd9ffca363
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_registration_number
+    - node.type.doctor
+_core:
+  default_config_hash: 2l60UPxtvHduDTsGzOyiBWfpOPUQYsTITJBsU1-eZwU
+id: node.doctor.field_registration_number
+field_name: field_registration_number
+entity_type: node
+bundle: doctor
+label: 'Registration number'
+description: 'Medical council registration number to show on the profile and prescription.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

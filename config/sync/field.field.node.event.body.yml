@@ -1,10 +1,14 @@
+uuid: e45eaeaa-a56a-4f31-a57b-ac72c8fc9bde
 langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.node.body
     - node.type.event
   module:
     - text
+_core:
+  default_config_hash: nZIH4euu2Yotpmt8RFrFsBbweqQvhHgLdKZaOG87NI0
 id: node.event.body
 field_name: body
 entity_type: node
@@ -18,4 +22,5 @@ default_value_callback: ''
 settings:
   display_summary: false
   required_summary: false
+  allowed_formats: {  }
 field_type: text_with_summary

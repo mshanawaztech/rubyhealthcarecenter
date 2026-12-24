@@ -170,3 +170,37 @@ footer a { color: var(--white); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Site header: logo and name on the left, main menu on the right. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .region-header,
+.site-header .region-primary-menu { max-width: none; margin: 0; padding: 0; }
+.site-header .region-header > div,
+.site-header .region-header .block { display: flex; align-items: center; gap: 0.6rem; }
+.site-header .region-header img { display: block; width: 40px; height: 40px; }
+.site-header .region-header a { color: var(--ink); font: 800 1.15rem/1.1 Manrope, Inter, sans-serif; text-decoration: none; }
+.site-header nav { margin-left: auto; }
+.site-header .region-primary-menu ul.menu { padding: 0; }
+.site-header .region-primary-menu ul.menu a { padding: 0.5rem 0.25rem; }
+.site-header .menu-item--active-trail > a { color: var(--teal); box-shadow: inset 0 -2px 0 var(--teal); }
+@media (max-width: 700px) {
+  .site-header { position: static; }
+  .site-header nav { margin-left: 0; width: 100%; }
+}
+@media (min-width: 701px) {
+  .site-header nav { flex: 0 0 auto; width: auto; }
+  .site-header .region-primary-menu ul.menu { flex-wrap: nowrap; }
+}

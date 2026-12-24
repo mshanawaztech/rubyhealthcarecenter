@@ -1,0 +1,25 @@
+uuid: c8235896-1be2-436f-866f-9334a0296ad9
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - ruby
+_core:
+  default_config_hash: 1sE8TWj6qfBoJtVQUsaacu_djfSKhWzore1Lkt3jRZE
+id: ruby_branding
+theme: ruby
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

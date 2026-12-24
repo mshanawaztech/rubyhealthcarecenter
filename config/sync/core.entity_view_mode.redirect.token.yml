@@ -1,0 +1,11 @@
+uuid: 833cbf4e-cb23-4c14-aeab-7678e9438ecd
+langcode: en
+status: true
+dependencies:
+  module:
+    - redirect
+id: redirect.token
+label: Token
+description: null
+targetEntityType: redirect
+cache: true

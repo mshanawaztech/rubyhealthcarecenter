@@ -2,14 +2,15 @@ langcode: en
 status: true
 dependencies:
   config:
-    - node.type.service
+    - field.storage.node.body
+    - node.type.doctor
   module:
     - text
-id: node.service.body
+id: node.doctor.body
 field_name: body
 entity_type: node
-bundle: service
-label: Description
+bundle: doctor
+label: Profile
 description: ''
 required: false
 translatable: true

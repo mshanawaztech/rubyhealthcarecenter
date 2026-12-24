@@ -1,0 +1,21 @@
+uuid: 17ed178a-f731-4858-a9c8-eedc47d07f85
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+_core:
+  default_config_hash: jn_Gv9qqR8_s77Ghx4NQopHYi8URlvs8SMeKj_SOIGs
+id: node.field_camp_inclusions
+field_name: field_camp_inclusions
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
