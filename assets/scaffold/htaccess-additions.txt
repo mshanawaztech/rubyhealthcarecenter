@@ -16,3 +16,11 @@
   Header always unset X-Powered-By
   Header unset X-Powered-By
 </IfModule>
+# The staging subdomain's folder lives inside the main site's public_html.
+# Never serve it through the main domain (staging.… keeps working).
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+  RewriteCond %{HTTP_HOST} ^(www\.)?rubyhealthcarecenter\.com$ [NC]
+  RewriteCond %{REQUEST_URI} ^/staging(\.bak)?(/|$)
+  RewriteRule ^ - [F,L]
+</IfModule>

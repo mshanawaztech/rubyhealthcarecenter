@@ -15,10 +15,18 @@ mkdir -p "$BASE/private" "$BASE/tmp" "$BASE/backups"
 chmod 700 "$BASE/private" "$BASE/tmp" "$BASE/backups"
 
 read -rsp "Production database password (u180152952_rhc_prod): " DBPW; echo
-read -rp  "Zoho mailbox that sends the emails [info@rubyhealthcarecenter.com]: " SMTP_USER
-SMTP_USER="${SMTP_USER:-info@rubyhealthcarecenter.com}"
-read -rp  "Zoho SMTP host [smtp.zoho.in]: " SMTP_HOST
-SMTP_HOST="${SMTP_HOST:-smtp.zoho.in}"
+read -rp  "Zoho login mailbox (the primary address) [accounts@rubyhealthcarecenter.com]: " SMTP_USER
+SMTP_USER="${SMTP_USER:-accounts@rubyhealthcarecenter.com}"
+read -rp  "Address the website sends from (that mailbox or one of its aliases) [info@rubyhealthcarecenter.com]: " SITE_FROM
+SITE_FROM="${SITE_FROM:-info@rubyhealthcarecenter.com}"
+read -rp  "Zoho SMTP host [smtp.zoho.com]: " SMTP_HOST
+SMTP_HOST="${SMTP_HOST:-smtp.zoho.com}"
+for addr in "$SMTP_USER" "$SITE_FROM"; do
+  [[ "$addr" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[a-z]{2,}$ ]] || {
+    echo "An address prompt got something that is not an email address (a password in the wrong box?). Nothing written. Run again and press Enter at the address prompts." >&2
+    exit 1
+  }
+done
 read -rsp "Zoho APP password for $SMTP_USER (not the login password): " SMTP_PASS; echo
 [ -n "$DBPW" ] && [ -n "$SMTP_PASS" ] || { echo "Both passwords are needed. Nothing done." >&2; exit 1; }
 SALT=$(openssl rand -hex 48)
@@ -61,9 +69,9 @@ $config['system.logging']['error_level'] = 'hide';
 $config['automated_cron.settings']['interval'] = 0;
 $config['simple_sitemap.settings']['base_url'] = 'https://rubyhealthcarecenter.com';
 
-// Outgoing mail through Zoho. The site's From address must be this mailbox
-// (or one of its aliases), or Zoho refuses to send.
-$config['system.site']['mail'] = __SMTP_USER__;
+// Outgoing mail through Zoho: log in as the primary mailbox, send From one of
+// its addresses (an alias such as info@). Any other From is refused by Zoho.
+$config['system.site']['mail'] = __SITE_FROM__;
 $config['system.mail']['mailer_dsn'] = [
   'scheme' => 'smtps',
   'host' => __SMTP_HOST__,
@@ -74,9 +82,9 @@ $config['system.mail']['mailer_dsn'] = [
 ];
 PHP
 
-DBPW="$DBPW" SMTP_USER="$SMTP_USER" SMTP_HOST="$SMTP_HOST" SMTP_PASS="$SMTP_PASS" php -r '
+DBPW="$DBPW" SMTP_USER="$SMTP_USER" SITE_FROM="$SITE_FROM" SMTP_HOST="$SMTP_HOST" SMTP_PASS="$SMTP_PASS" php -r '
 $f = $argv[1]; $c = file_get_contents($f);
-foreach (["DBPW", "SMTP_USER", "SMTP_HOST", "SMTP_PASS"] as $k) {
+foreach (["DBPW", "SMTP_USER", "SITE_FROM", "SMTP_HOST", "SMTP_PASS"] as $k) {
   $c = str_replace("__{$k}__", var_export(getenv($k), true), $c);
 }
 file_put_contents($f, $c);' "$OUT"
