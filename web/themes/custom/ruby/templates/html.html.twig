@@ -3,6 +3,10 @@
   <head>
     <head-placeholder token="{{ placeholder_token }}">
     <title>{{ head_title|safe_join(' | ') }}</title>
+    {# Site icons. favicon.ico in the theme folder is added by Drupal itself. #}
+    <link rel="icon" href="{{ base_path ~ directory }}/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ base_path ~ directory }}/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#0b6f72">
     <css-placeholder token="{{ placeholder_token }}">
     <js-placeholder token="{{ placeholder_token }}">
   </head>
