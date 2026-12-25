@@ -305,4 +305,50 @@ handlers:
       langcode: ''
       parameters: {  }
       debug: false
+  email_patient:
+    id: email
+    handler_id: email_patient
+    label: 'Confirmation to the patient'
+    notes: 'Sent only when the patient gives an email address. Never repeats the reason or message, so no health details sit in their inbox.'
+    status: true
+    conditions:
+      enabled:
+        ':input[name="email"]':
+          filled: true
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email:raw]'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: '[site:mail]'
+      from_options: {  }
+      from_name: '[site:name]'
+      reply_to: '[site:mail]'
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'We have received your call-back request – Ruby Health Care Center'
+      body: |
+        <p>Dear [webform_submission:values:name],</p>
+        <p>Thank you for contacting Ruby Health Care Center. We have received your request and will call you on <strong>[webform_submission:values:phone]</strong> during clinic hours.</p>
+        <p><strong>In a medical emergency, please do not wait for our call: dial 108 or 112.</strong></p>
+        <p>Ruby Health Care Center<br>2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032<br>Timings and contact details: <a href="[site:url]contact">[site:url]contact</a></p>
+        <p style="color:#5b6b6b;font-size:13px">You are receiving this email because this address was entered on our call-back form. If that was not you, reply to this email and we will delete the request.</p>
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
 variants: {  }

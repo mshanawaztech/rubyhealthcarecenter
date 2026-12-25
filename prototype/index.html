@@ -86,6 +86,7 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}button,i
     <article class="card"><h3>Diabetes and BP care</h3><p>Monitoring and ongoing chronic-care support.</p></article>
     <article class="card"><h3>Digital prescriptions</h3><p>Your prescription on your phone, sent to a pharmacy only if you choose one.</p></article>
   </div>
+  <div class="card" style="margin-top:14px"><div class="card-head"><h2>Request a call back</h2><span class="tag">Live on rubyhealthcarecenter.com</span></div><div class="card-body"><form id="cbForm" class="grid g2"><div class="field"><label for="cb-n">Your name</label><input id="cb-n" value="Ravi Kumar" required></div><div class="field"><label for="cb-m">Mobile number</label><input id="cb-m" value="98480 12345" required></div><div class="field"><label for="cb-e">Email (optional)</label><input id="cb-e" type="email" value="ravi@example.com"></div><div class="field"><label for="cb-r">What is it about?</label><select id="cb-r"><option>General consultation</option><option>Child's consultation (pediatric)</option><option>Health check-up</option></select></div><div class="actions" style="grid-column:1/-1"><button class="btn">Request a call back</button><span class="small muted">Clear the email to see the clinic-only case.</span></div></form></div></div>
   <div class="camp"><div><small>Opening-day special</small><h2 style="font-size:22px;margin-top:4px">Free sugar, BP and health check-up camp</h2></div><button class="btn ruby">Camp details</button></div>
   <p class="small muted" style="margin-top:14px">Doctor profiles, qualifications and registration numbers are published only after verification.</p>
 </section>
@@ -196,7 +197,7 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}button,i
       <p class="small muted">Rule built in: no paid ranking, no default partner, no referral fees.</p></div></article>
     <article class="card"><div class="card-head"><h2>Consent and sharing log</h2><span class="tag">Kept for audits</span></div><div class="card-body scroll"><table><thead><tr><th>Time</th><th>Who</th><th>What</th></tr></thead><tbody id="a-log"></tbody></table></div></article>
     <article class="card"><div class="card-head"><h2>Doctor/hour capacity</h2></div><div class="card-body scroll"><table><thead><tr><th>Doctor</th><th>9 AM</th><th>10 AM</th><th>11 AM</th><th>12 PM</th></tr></thead><tbody><tr><td>General Medicine and Pediatric OPD</td><td><input class="in" type="number" value="10" style="width:64px" aria-label="9 AM"></td><td><input class="in" type="number" value="10" style="width:64px" aria-label="10 AM"></td><td><input class="in" type="number" value="10" style="width:64px" aria-label="11 AM"></td><td><input class="in" type="number" value="8" style="width:64px" aria-label="12 PM"></td></tr></tbody></table></div></article>
-    <article class="card"><div class="card-head"><h2>Daily collection</h2><span class="tag done">Matches</span></div><div class="card-body"><table><tbody><tr><td>Cash</td><td><b>₹18,400</b></td></tr><tr><td>UPI</td><td><b>₹32,650</b></td></tr><tr><td>Refunds</td><td><b>₹500</b></td></tr><tr><td>Net total</td><td><b>₹50,550</b></td></tr></tbody></table></div></article>
+    <article class="card"><div class="card-head"><h2>Daily collection</h2><span class="tag done">Matches</span></div><div class="card-body"><table><tbody><tr><td>Cash at desk</td><td><b>₹18,400</b></td></tr><tr><td>UPI at desk</td><td><b>₹24,350</b></td></tr><tr><td>Online · Razorpay</td><td><b>₹4,800</b></td></tr><tr><td>Online · Cashfree</td><td><b>₹2,100</b></td></tr><tr><td>Online · PhonePe</td><td><b>₹1,400</b></td></tr><tr><td>Refunds</td><td><b>−₹500</b></td></tr><tr><td>Net total</td><td><b>₹50,550</b></td></tr></tbody></table></div></article>
   </div>
 </section>
   </main>
@@ -256,6 +257,7 @@ const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes(
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)};
 const dlg=$('#dlg');const modal=(t,h)=>{$('#dlg-t').textContent=t;$('#dlg-b').innerHTML=h;dlg.showModal()};
+const mailPreview=(subj,body)=>`<div style="border:1px solid var(--line);border-radius:12px;overflow:hidden"><div style="background:var(--bg);padding:8px 12px;font-size:13px"><b>From:</b> Ruby Health Care Center &lt;info@rubyhealthcarecenter.com&gt;<br><b>Subject:</b> ${esc(subj)}</div><div style="padding:10px 12px;font-size:14px">${body}</div></div>`;
 
 const DOCTOR={name:'Dr. (name to be confirmed)',quals:'MBBS, MD',reg:'TSMC/xxxxx (to be added)'};
 const KIND={rx:{label:'Prescription',partner:'Pharmacy',art:'a',code:'Rx',cls:'k-rx',steps:['Issued','Shared','Received','Ready','Dispensed']},
@@ -448,7 +450,20 @@ const A={
   viewres:v=>{const o=S.orders.find(x=>x.id===v);modal(`Results · ${o.id}`,`<p><b>${esc(o.patient)}</b> · ${KIND[o.kind].label} · from ${esc(partner(o.partner).name)}</p><div class="idbox"><div><b>${esc(o.result)}</b><br><span class="small muted">The uploaded PDF or image opens here, stored in the clinic's private files.</span></div></div>`)},
   reviewed:v=>{const o=S.orders.find(x=>x.id===v);o.reviewed=true;log(DOCTOR.name,`Reviewed results for ${o.id}`);renderInbox();toast('Marked reviewed. The patient app shows "Reviewed by doctor".')},
   ptab:v=>{ptab=v;renderPatient()},
-  book:()=>{const s=$('#bk-slot').value;toast(s.includes('full')?'That hour is full: you are on the waitlist':'Booking confirmed. Token RHC031 sent by SMS (simulated)')},
+  book:()=>{const s=$('#bk-slot').value;if(s.includes('full')){toast('That hour is full: you are on the waitlist');return}
+    modal('Book an appointment · Step 2 of 3',`<form id="bookForm"><fieldset style="border:0;padding:0;margin:0"><legend class="small muted" style="margin-bottom:8px">How would you like to book?</legend>
+      <label class="opt"><input type="radio" name="who" value="guest" checked> <span><b>Book as a guest</b><br><span class="small muted">Name and mobile number only. No account needed.</span></span></label>
+      <label class="opt"><input type="radio" name="who" value="email"> <span><b>Sign in with an email code</b><br><span class="small muted">See and manage your bookings later. SMS / WhatsApp codes come after DLT registration.</span></span></label></fieldset>
+      <div class="grid g2" style="margin-top:12px"><div class="field"><label for="bk-n">Patient name</label><input id="bk-n" value="Lakshmi Iyer" required></div><div class="field"><label for="bk-m">Mobile number</label><input id="bk-m" value="98765 43210" inputmode="tel" required></div>
+      <div class="field"><label for="bk-e">Email <span class="muted">(optional for guests)</span></label><input id="bk-e" type="email" placeholder="you@example.com"></div>
+      <div class="field" id="bk-codebox" hidden><label for="bk-code">6-digit code sent to your email</label><input id="bk-code" inputmode="numeric" placeholder="e.g. 482913"><span class="small muted">Demo: any 6 digits work.</span></div></div>
+      <h3 style="font-size:15px;margin:14px 0 6px">Step 3 of 3 · Payment</h3>
+      <label class="opt"><input type="radio" name="pay" value="clinic" checked> <span><b>Pay at the clinic</b> <span class="tag">Cash or UPI at the desk</span></span></label>
+      <label class="opt"><input type="radio" name="pay" value="Razorpay"> <span><b>Pay online · Razorpay</b> <span class="small muted">UPI, cards, net banking</span></span></label>
+      <label class="opt"><input type="radio" name="pay" value="Cashfree"> <span><b>Pay online · Cashfree</b> <span class="small muted">UPI, cards, net banking</span></span></label>
+      <label class="opt"><input type="radio" name="pay" value="PhonePe"> <span><b>Pay online · PhonePe</b> <span class="small muted">UPI</span></span></label>
+      <p class="small muted">Online gateways are switched on one by one as each KYC completes. Consultation from ₹300.</p>
+      <div class="actions"><button class="btn">Confirm booking</button></div></form>`)},
   paper:v=>{const o=S.orders.find(x=>x.id===v);modal(`${KIND[o.kind].label} · ${o.id}`,paper(o,o.kind,o.items,o.verify))},
   share:v=>shareDialog(v),dshare:v=>shareDialog(v,true),
   finder:v=>finder(v||''),
@@ -464,9 +479,20 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 document.addEventListener('submit',e=>{const f=e.target;if(f.id==='chatForm')return;e.preventDefault();
   if(f.id==='shareForm'){const o=S.orders.find(x=>x.id===f.dataset.v);const pid=new FormData(f).get('pid');o.partner=pid;o.step=1;const pt=partner(pid);log(f.dataset.by==='doctor'?DOCTOR.name:o.patient+' (patient)',f.dataset.by==='doctor'?`Recorded in-person consent from ${o.patient}; sent ${o.id} to ${pt.name}`:`Consented: ${o.id} ${KIND[o.kind].label.toLowerCase()} shared with ${pt.name}`);
     setTimeout(()=>{o.step=2;log(pt.name,`Opened secure link for ${o.id}`)},1500);dlg.close();renderPatient();if(f.dataset.by==='doctor')renderConsult();toast(`Sent to ${pt.name} by secure link (simulated)`)}
+  if(f.id==='bookForm'){const who=new FormData(f).get('who'),pay=new FormData(f).get('pay'),email=$('#bk-e').value.trim(),name=$('#bk-n').value.trim()||'Patient',mob=$('#bk-m').value.trim();
+    if(who==='email'&&!email){toast('Enter your email to receive a sign-in code');return}
+    if(who==='email'&&!/^\d{6}$/.test($('#bk-code').value.trim())){$('#bk-codebox').hidden=false;toast('Code sent to '+email+' (simulated). Enter it to continue.');return}
+    const tok='RHC'+String(S.next++).padStart(3,'0'),slot=$('#bk-slot').value.split(' · ')[0],paid=pay==='clinic'?'Pay at the clinic (cash or UPI)':'Paid online via '+pay+' (simulated)';
+    modal('Booking confirmed',`<div class="notice">Token <b>${tok}</b> · ${esc(slot)} · ${esc($('#bk-type').value)}<br>${esc(paid)}${who==='guest'?'<br>Booked as a guest. Keep this token; we will also confirm by SMS once DLT is approved.':''}</div>
+      ${email?`<h3 style="font-size:15px;margin:14px 0 6px">Email ${esc(email)} receives</h3>${mailPreview('Your appointment is confirmed – Ruby Health Care Center',`<p>Dear ${esc(name)},</p><p>Your appointment is booked: <b>token ${tok}</b>, ${esc(slot)}, ${esc($('#bk-type').value)}.</p><p>${esc(paid)}.</p><p>Please arrive 10 minutes early. To reschedule or cancel, reply to this email or call the clinic.</p><p><b>In a medical emergency, dial 108 or 112.</b></p>`)}`:'<p class="small muted" style="margin-top:12px">No email given, so no confirmation email is sent.</p>'}`)}
+  if(f.id==='cbForm'){const email=$('#cb-e').value.trim(),name=$('#cb-n').value.trim()||'Patient',mob=$('#cb-m').value.trim();
+    modal('Call-back requested',`<div class="notice">Thank you, ${esc(name)}. We will call you on ${esc(mob)} during clinic hours. In an emergency call 108 or 112.</div>
+      <h3 style="font-size:15px;margin:14px 0 6px">Clinic inbox (info@) receives</h3>${mailPreview('Call-back request: '+name+' ('+$('#cb-r').value+')','<p>Name, mobile, best time, reason, message and consent, with reply-to set to the patient.</p>')}
+      ${email?`<h3 style="font-size:15px;margin:14px 0 6px">Patient (${esc(email)}) receives · new in v1.0.2</h3>${mailPreview('We have received your call-back request – Ruby Health Care Center',`<p>Dear ${esc(name)},</p><p>Thank you for contacting Ruby Health Care Center. We have received your request and will call you on <b>${esc(mob)}</b> during clinic hours.</p><p><b>In a medical emergency, please do not wait for our call: dial 108 or 112.</b></p><p>2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032</p><p class="small muted">Never repeats the reason or message, so no health details sit in the inbox.</p>`)}`:'<p class="small muted" style="margin-top:12px">No email given, so only the clinic is emailed.</p>'}`)}
   if(f.id==='walkForm'){const fn=$('#w-f').value.trim()||'Walk-in',ln=$('#w-l').value.trim();const p={token:'RHC'+pad(S.next++).padStart(3,'0'),name:(fn+' '+ln).trim(),age:30,sex:'F',status:'Squeeze-in',visit:$('#w-v').value};S.queue.push(p);dlg.close();renderQueues();toast(p.token+' added at the end of the queue')}
   if(f.id==='f-manual'){addPartner({id:'p'+Date.now(),kind:$('#m-t').value,name:$('#m-n').value.trim(),address:$('#m-a').value.trim(),area:$('#m-ar').value.trim(),km:+$('#m-k').value||1,phone:$('#m-p').value.trim(),whatsapp:$('#m-w').value.trim(),email:$('#m-e').value.trim(),channel:$('#m-c').value,licence:$('#m-l').value.trim()},$('#m-t').value)}
 });
+document.addEventListener('change',e=>{if(e.target.name==='who'){const b=$('#bk-codebox');if(b)b.hidden=e.target.value!=='email'}});
 document.addEventListener('input',e=>{const t=e.target,d=S.draft;
   if(t.dataset.rx!==undefined){d.rx[+t.dataset.rx][t.dataset.k]=t.value}
   else if(t.dataset.d==='dx'||t.dataset.d==='notes'){d[t.dataset.d]=t.value}

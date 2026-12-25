@@ -2,7 +2,7 @@
 
 > End-to-end plan for taking Ruby Health Care Center (OPD clinic, Gachibowli, Hyderabad) from a launch website to a patient portal, a mobile app and a marketing engine for online bookings.
 >
-> **Owner:** Shahnawaz · **Last updated:** 24 Dec 2026 · **Status:** Phase 0 nearly complete, Phase 1 starting
+> **Owner:** Shahnawaz · **Last updated:** 25 Dec 2026 · **Status:** Phase 1 live (`v1.0.1`), Phase 2 starting with reception and the live queue
 
 ---
 
@@ -44,9 +44,9 @@
 ## 3. Roadmap at a glance
 
 ```
-Phase 0  Foundations ............. ✅ nearly done
-Phase 1  Launch website (v1.x) ... Drupal 11, ~3–4 weeks   → before opening day
-Phase 2  Patient portal (v2.x) ... booking, payments, staff screens, ~8–12 weeks
+Phase 0  Foundations ............. ✅ nearly done (real content still to come)
+Phase 1  Launch website (v1.x) ... ✅ live on 25 Dec 2026 (v1.0.1); v1.0.2 adds the patient confirmation email
+Phase 2  Patient portal (v2.x) ... reception + queue first, then monitor, doctor desk, booking, payments, ~10–14 weeks
 Phase 3  Mobile app (v3.x) ....... PWA first, then Android/iOS, ~8–10 weeks
 Phase 4  Growth (ongoing) ........ social campaigns, promo codes, reviews, referrals
 ```
@@ -97,14 +97,14 @@ The hired physician provides General Medicine and Pediatric OPD services. Market
 
 ### 4.4 Go-live checklist
 - [ ] Real content: phone, hours, doctors, services, opening date
-- [ ] SSL active; `http://` and `www.` redirect to `https://rubyhealthcarecenter.com`
-- [ ] Forms deliver to Zoho inboxes (test from Gmail and Outlook)
+- [x] SSL active; `http://` and `www.` redirect to `https://rubyhealthcarecenter.com`
+- [x] Forms deliver to Zoho inboxes (clinic copy verified 25 Dec 2026; patient confirmation in v1.0.2)
 - [ ] Privacy policy, terms and disclaimer published
 - [ ] Tested on Android and iPhone, at slow 3G
 - [ ] Google Business Profile created and verified (the biggest source of local patients)
 - [ ] Sitemap submitted in Google Search Console
 - [ ] Analytics and UTM tracking checked
-- [ ] Backups confirmed (Hostinger + our own DB dump)
+- [x] Backups confirmed (Hostinger + our own nightly DB and files dump, 14 days, `scripts/backup-remote.sh`)
 - [ ] QR codes on banner and cards open the live site
 
 **Definition of done:** v1.0.0 tagged, live on production, checklist complete.
@@ -117,19 +117,22 @@ The hired physician provides General Medicine and Pediatric OPD services. Market
 
 ### 5.1 Scope by release
 
+Order agreed on 25 Dec 2026: run the clinic day from the portal first (reception, queue, monitor, doctor), then open online booking and payments.
+
 | Release | Features |
 |---------|----------|
-| **v2.0 Booking and live queue** | Doctor and configurable shift availability, 10-patient-per-hour starter capacity per configured doctor pool, online booking, mobile + OTP login, confirmation by SMS/WhatsApp/email, reschedule/cancel, token numbers (`RHC001`) and live queue updates |
-| **v2.1 Reception and check-in** | Day queue, check-in with vitals (BP, pulse, temperature °C, weight, SpO₂), walk-in registration, ID-assisted patient matching, squeeze-in support, no-shows, payment collection and daily collection report |
-| **v2.2 Waiting-room monitor** | Full-screen live monitor for clinic TV/tablet: first name + surname/initial + token number, now serving, next and waiting sections, reconnection state and privacy-safe display |
-| **v2.3 Payments** | Online payment (UPI, card) via an Indian payment gateway, receipts, refunds |
-| **v2.4 Doctor desk** | Doctor queue with "call next", patient history, digital prescription on the clinic letterhead, follow-up dates |
-| **v2.5 Patient records** | Patient profile, prescriptions, lab report uploads, receipts, family members |
-| **v2.6 Digital orders** | Doctor issues structured prescriptions, lab test orders and X-ray requests; digitally signed document on the letterhead with registration number and verification QR; patient chooses a pharmacy, lab or X-ray centre and consents per share; partners work orders through a secure expiring link; labs and imaging centres upload results back; doctor results inbox; consent and sharing log |
-| **v2.7 Clinic assistant ("Ask Ruby")** | Chat on the website and patient app for timings, fees, booking, test preparation and reading a prescription; no diagnosis or doses; emergency words answered with 108/112 |
+| **v1.0.2 Patient confirmation** | Call-back form also emails the patient when they give an email address: receipt, the number we will call, clinic address and the 108/112 emergency line. Never repeats the reason or message. |
+| **v2.0 Reception and live queue** | Day queue with daily tokens (`RHC001`), walk-in registration, patient search and matching by name + phone (ID-assisted scan later), check-in with vitals (BP, pulse, temperature °C, weight, SpO₂), status flow (`Arrived → Waiting → Called → With doctor → Completed`, plus `No-show`, `Cancelled`, `Squeeze-in`), squeeze-ins when the hourly pool is full, audit log of every change, cash/UPI payment recording at the desk and the daily collection report |
+| **v2.1 Waiting-room monitor** | Full-screen live monitor for the clinic TV/tablet: token + first name and surname initial only, now serving, next and waiting; reconnects by itself; no phone, vitals or diagnosis ever shown |
+| **v2.2 Doctor desk** | Doctor queue with "call next", visit history, vitals from reception, digital prescription on the letterhead with registration number and verification QR, follow-up dates |
+| **v2.3 Online booking** | Doctor/shift availability with 10 patients per doctor-hour (configurable), **guest booking** (name + mobile, no account) or **sign-in with an email code** to see bookings; confirmation by email (SMS/WhatsApp once DLT is done); reschedule/cancel; online bookings join the same server-side queue |
+| **v2.4 Payments** | Gateway-neutral payment layer: pay at clinic (cash/UPI recorded at reception) from day one; **Razorpay, Cashfree and PhonePe PG** as switchable adapters, each enabled after its KYC; receipts, refunds, webhook verification, reconciliation into the daily collection report |
+| **v2.5 Patient records** | Patient profile, prescriptions, lab report uploads (private files), receipts, family members; patient access and deletion requests (DPDP) |
+| **v2.6 Digital orders** | Structured prescriptions, lab and X-ray orders; patient-consented sharing with a chosen pharmacy, lab or X-ray centre through a secure expiring link; results uploaded back; doctor results inbox; consent and sharing log |
+| **v2.7 Clinic assistant ("Ask Ruby")** | **Scripted FAQ** answering only from clinic-approved text (timings, fees, booking, test preparation, reading a prescription); emergency words answered with 108/112; AI model optional later |
 | **v2.8 Promotions** | Promo codes and first-visit discounts (see section 7), referral tracking |
-| **v2.9 Telecaller** | Phone booking console, UPI payment links, call log, follow-up reminders |
-| **v2.10 ABDM** | Register as a Health Information Provider so prescriptions and reports also reach the patient's ABHA app; exchange reports with ABDM-connected labs |
+| **v2.9 Telecaller** | Phone booking console, payment links, call log, follow-up reminders |
+| **v2.10 ABDM** | Register as a Health Information Provider so prescriptions and reports also reach the patient's ABHA app |
 
 #### Digital orders rules (v2.6)
 
@@ -168,12 +171,14 @@ The hired physician provides General Medicine and Pediatric OPD services. Market
 - Identity must never affect queue priority. Matching is used only to identify the right patient record.
 
 ### 5.2 Technical approach
-- Built as **custom Drupal modules** (`ruby_booking`, `ruby_queue`, `ruby_identity`, `ruby_payments`, `ruby_prescription`, `ruby_orders`, `ruby_assistant`, `ruby_promo`), with roles for Patient, Receptionist, Telecaller, Doctor and Admin
+- Built as **custom Drupal modules** (`ruby_queue` first, then `ruby_monitor`, `ruby_prescription`, `ruby_booking`, `ruby_payments`, `ruby_records`, `ruby_orders`, `ruby_assistant`, `ruby_promo`), with roles for Patient, Receptionist, Nurse, Telecaller, Doctor, Auditor and Admin
+- Patients can act without an account (guest booking with name + mobile); an optional account signs in with a one-time code sent by email, with SMS/WhatsApp codes added after DLT registration
+- `ruby_payments` defines one gateway interface with adapters for Razorpay, Cashfree and PhonePe PG plus a manual "paid at clinic" method; the active gateways are chosen in admin, keys live only in `settings.local.php`
 - **API-first:** every booking and queue action is exposed through server-validated Drupal controllers/JSON:API or REST, so the monitor and future mobile app use the same backend
 - Queue entities and events are the source of truth. Reception and doctor actions append auditable state changes instead of overwriting history silently.
 - The waiting-room monitor uses live queue snapshots through a WebSocket/SSE bridge or low-latency server polling for the MVP; the monitor is read-only and never exposes medical details.
 - Identity scanning is HTTPS-only, OCR-assisted and receptionist-confirmed. It is not used for Aadhaar authentication or stored as a substitute for consent/legal identity processes.
-- Payment gateway: compare Razorpay, PhonePe PG and Cashfree on fees, UPI support and settlement time
+- Payment gateways: Razorpay, Cashfree and PhonePe PG are all supported through adapters; each is switched on after its KYC, and the clinic can keep one or several
 - SMS: India requires **DLT registration** of the sender ID and message templates before transactional SMS can be sent; WhatsApp Business API is an alternative for confirmations
 - Optional later: ABHA / ABDM integration for digital health records
 
@@ -288,13 +293,15 @@ feature       ●──●     ●──●
 
 | Period | Focus |
 |--------|-------|
-| Weeks 1–4 | Phase 1 website → `v1.0.0` before opening day |
-| Weeks 5–8 | v2.0 booking + v2.1 reception |
-| Weeks 9–12 | v2.2 waiting-room monitor, v2.3 payments, v2.4 doctor desk |
-| Weeks 13–16 | v2.5 patient records, v2.6 digital orders (pharmacy, lab, X-ray); hosting review |
-| Weeks 17–20 | v2.7 clinic assistant, v2.8 promotions, v2.9 telecaller |
-| Weeks 21–24 | v2.10 ABDM certification and integration; v3.0 PWA |
-| Weeks 25–32 | v3.1 Android, then iOS |
+| Weeks 1–4 | Phase 1 website → ✅ `v1.0.0`/`v1.0.1` live on 25 Dec 2026 |
+| Week 5 | `v1.0.2` patient confirmation email; real clinic content |
+| Weeks 5–8 | v2.0 reception and live queue (tokens, vitals, squeeze-ins, collection report) |
+| Weeks 9–10 | v2.1 waiting-room monitor, v2.2 doctor desk |
+| Weeks 11–14 | v2.3 online booking (guest + email code), v2.4 payments (clinic + gateways as KYC completes); hosting review |
+| Weeks 15–18 | v2.5 patient records, v2.6 digital orders (pharmacy, lab, X-ray) |
+| Weeks 19–22 | v2.7 Ask Ruby (scripted), v2.8 promotions, v2.9 telecaller |
+| Weeks 23–26 | v2.10 ABDM certification and integration; v3.0 PWA |
+| Weeks 27–34 | v3.1 Android, then iOS |
 | Ongoing | Phase 4 campaigns from opening day |
 
 Dates move with the opening date and how much time is available each week; review the plan monthly.
@@ -338,6 +345,11 @@ Dates move with the opening date and how much time is available each week; revie
 | 16 Dec 2026 | Drupal 11 for website and portal | Team's core expertise; runs on Premium; JSON:API ready for the app |
 | 16 Dec 2026 | Git Flow-style branching, semver per phase | Clear separation of staging and production |
 | 16 Dec 2026 | PWA before native app | Faster and cheaper; native follows once the API is stable |
+| 25 Dec 2026 | Production live on Hostinger: per-item links into `public_html`, Shield on staging only, CSP + security headers, nightly backups, hourly cron | See `docs/PRODUCTION.md` |
+| 25 Dec 2026 | Phase 2 order: reception + queue first, then monitor, doctor desk, booking, payments | Run the clinic day from the portal before taking online bookings |
+| 25 Dec 2026 | Guest booking plus optional email-code sign-in; SMS/WhatsApp codes after DLT | Ship booking without waiting 1–3 weeks for DLT |
+| 25 Dec 2026 | Payments through one gateway-neutral layer: clinic (cash/UPI), Razorpay, Cashfree, PhonePe PG | Keep options open; switch on each gateway as its KYC completes |
+| 25 Dec 2026 | Ask Ruby starts as a scripted FAQ | No AI cost or medical-advice risk; AI can be added later |
 
 ---
 
@@ -349,7 +361,8 @@ Dates move with the opening date and how much time is available each week; revie
 - [ ] Verify and approve the exact 15+ years clinical-experience claim before publishing it
 - [ ] Final list of services
 - [ ] Spelling of the name: "Ruby Health Care Center" (letterhead) vs `rubyhealthcarecenter.com` (domain); pick one for all materials
-- [ ] Start payment gateway KYC and SMS DLT registration
+- [ ] Start KYC with Razorpay, Cashfree and PhonePe PG, and SMS DLT registration (sender ID + templates)
+- [ ] Approve the Ask Ruby FAQ answers (timings, fees, test preparation)
 - [ ] Legal review: offer letter / stamp-paper agreement, privacy policy, discount wording
 
 For a complete clickable review of the public website and Phase 2 operational roles, open `prototype/index.html` or follow [prototype/README.md](prototype/README.md). The prototype uses sample data and does not perform real identity verification or store patient information.
