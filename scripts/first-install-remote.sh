@@ -21,7 +21,22 @@ if drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
 fi
 [ -f web/sites/default/settings.local.php ] || { echo "Create web/sites/default/settings.local.php first (see README)." >&2; exit 1; }
 
-drush site:install --existing-config -y --account-name=admin --account-mail=accounts@rubyhealthcarecenter.com
+# `site:install --existing-config` refuses the standard profile (it has a
+# hook_install), so install standard, adopt the exported site UUID, then import
+# the exported configuration on top.
+drush site:install standard -y --account-name=admin --account-mail=accounts@rubyhealthcarecenter.com \
+  --site-name="Ruby Health Care Center"
+SITE_UUID=$(sed -n 's/^uuid: *//p' config/sync/system.site.yml)
+[ -n "$SITE_UUID" ] || { echo "No uuid in config/sync/system.site.yml" >&2; exit 1; }
+drush config:set system.site uuid "$SITE_UUID" -y
+# Shortcut links are content; they block uninstalling the shortcut module if
+# the exported configuration doesn't use it.
+if drush pm:list --status=enabled --field=name | grep -qx shortcut \
+   && ! grep -q '^  shortcut:' config/sync/core.extension.yml; then
+  drush entity:delete shortcut -y || true
+fi
+drush config:import -y
+drush config:import -y   # second pass settles config that depends on newly enabled modules
 drush deploy:hook -y
 drush cr
 echo
