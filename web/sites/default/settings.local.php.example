@@ -42,3 +42,11 @@ $config['system.performance']['js']['preprocess'] = FALSE;
 // and mark the site so it isn't mistaken for production.
 // $config['system.site']['name'] = 'Ruby Health Care Center (STAGING)';
 // $config['webform.webform.callback_request']['handlers']['email_clinic']['settings']['to_mail'] = 'accounts@rubyhealthcarecenter.com';
+//
+// Staging only: browser password in front of the whole site (Shield module).
+// Set the user and password on the server with scripts/staging-shield-remote.sh,
+// never in git. Production leaves Shield off.
+// $config['shield.settings']['shield_enable'] = TRUE;
+// $config['shield.settings']['credentials']['shield']['user'] = 'STAGING_USER';
+// $config['shield.settings']['credentials']['shield']['pass'] = 'STAGING_PASS';
+// $config['shield.settings']['print'] = 'Ruby Health Care Center staging';
