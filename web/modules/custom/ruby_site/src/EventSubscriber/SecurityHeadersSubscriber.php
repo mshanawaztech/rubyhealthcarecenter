@@ -18,14 +18,29 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final class SecurityHeadersSubscriber implements EventSubscriberInterface {
 
+  /**
+   * Constructs a SecurityHeadersSubscriber.
+   *
+   * @param \Drupal\Core\Routing\AdminContext $adminContext
+   *   Tells admin routes apart from public pages.
+   */
   public function __construct(private readonly AdminContext $adminContext) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function getSubscribedEvents(): array {
     // After core's FinishResponseSubscriber (priority 0), so X-Generator can be
     // removed once core has added it.
     return [KernelEvents::RESPONSE => ['onResponse', -100]];
   }
 
+  /**
+   * Adds the headers to the main response.
+   *
+   * @param \Symfony\Component\HttpKernel\Event\ResponseEvent $event
+   *   The response event.
+   */
   public function onResponse(ResponseEvent $event): void {
     if (!$event->isMainRequest()) {
       return;
