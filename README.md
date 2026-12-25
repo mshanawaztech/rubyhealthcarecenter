@@ -25,6 +25,9 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 
 ## Phase 2 — Live OPD booking and check-in
 
+**Build order** (agreed 25 Dec 2026; details in [PLAN.md](PLAN.md#51-scope-by-release)):
+`v1.0.2` patient confirmation email → `v2.0` reception and live queue → `v2.1` waiting-room monitor → `v2.2` doctor desk → `v2.3` online booking (guest or email-code sign-in) → `v2.4` payments (clinic, Razorpay, Cashfree, PhonePe PG) → `v2.5` patient records → `v2.6` digital orders → `v2.7` Ask Ruby (scripted FAQ) → `v2.8` promotions → `v2.9` telecaller → `v2.10` ABDM.
+
 The patient portal is planned as a clinic operations system rather than a public queue board only:
 
 - Online and walk-in patients share a server-managed live queue.
@@ -37,6 +40,8 @@ The patient portal is planned as a clinic operations system rather than a public
 - The clinic monitor is read-only and displays only a token and first name plus surname/initial; it does not expose phone, diagnosis, vitals or full identity numbers.
 - Queue changes update immediately using live server events or the MVP's short-poll fallback.
 - Role permissions, consent, audit history, masked identity references and private patient records are mandatory before real patient data is used.
+- Patients can book as a guest (name + mobile) or sign in with a one-time code sent by email; SMS/WhatsApp codes follow DLT registration.
+- Payments go through one gateway-neutral layer: cash/UPI recorded at the desk, plus Razorpay, Cashfree and PhonePe PG adapters switched on as each KYC completes.
 
 See [docs/QUEUE_AND_CHECKIN.md](docs/QUEUE_AND_CHECKIN.md) for the initial queue, monitor and identity-verification design.
 
@@ -227,9 +232,9 @@ Do this once for **production** and once for **staging** (as a subdomain `stagin
 
 ### How it works
 
-1. A merge into `main` deploys to **staging**. Pushing a tag `v*` deploys to **production**. First-time server setup: see [docs/STAGING.md](docs/STAGING.md).
+1. A merge into `main` deploys to **staging**. Pushing a tag `v*` deploys to **production**. The Actions tab also has a **Run workflow** button for either. First-time server setup: [docs/STAGING.md](docs/STAGING.md) and [docs/PRODUCTION.md](docs/PRODUCTION.md).
 2. GitHub Actions checks out the code, runs `composer install --no-dev --optimize-autoloader`, and builds the theme assets if any.
-3. The build is rsynced over SSH to `~/domains/<domain>/app/`, excluding `web/sites/default/files`, `settings.local.php` and `private/`.
+3. The build is rsynced over SSH to `~/rhc-staging/app` or `~/rhc-prod/app`, excluding `web/sites/default/files`, `settings.local.php` and `private/`. Staging's subdomain folder is a symlink to `web/`; production links each item of `web/` into `public_html`.
 4. `scripts/deploy-remote.sh` runs on the server: maintenance mode on, `drush deploy` (database updates, config import, cache rebuild), maintenance mode off.
 
 Composer runs on GitHub's machines, not on the shared host, which avoids memory limits on Hostinger.
@@ -242,10 +247,10 @@ Composer runs on GitHub's machines, not on the shared host, which avoids memory 
 | `SSH_PORT` | hPanel → SSH Access |
 | `SSH_USER` | hPanel → SSH Access |
 | `SSH_PRIVATE_KEY` | contents of `ruby_deploy_key` |
-| `PROD_PATH` | `/home/USER/domains/rubyhealthcarecenter.com/app` |
-| `STAGING_PATH` | `/home/USER/domains/staging.rubyhealthcarecenter.com/app` |
+| `PROD_PATH` | `/home/u180152952/rhc-prod/app` (production environment) |
+| `STAGING_PATH` | `/home/u180152952/rhc-staging/app` (staging environment) |
 
-Use GitHub **Environments** (`staging`, `production`) and require manual approval for production.
+Secrets live in GitHub **Environments** (`staging`, `production`). Environment variables: `SSH_KNOWN_HOSTS` (pinned server key, both), `PUBLIC_HTML` (production), optional `PHP_BIN`.
 
 ### Sketch of `.github/workflows/deploy.yml`
 
@@ -299,14 +304,14 @@ vendor/bin/drush cr
 ### Rollback
 
 1. Redeploy the previous tag: re-run the **Deploy** workflow for the earlier `v*` tag from the Actions tab.
-2. If a database change caused the problem, restore the latest backup from `~/domains/<domain>/backups/` (or from hPanel backups), then run `drush cr`.
+2. If a database change caused the problem, restore the latest backup from `~/rhc-prod/backups/` (or from hPanel backups); see [docs/PRODUCTION.md](docs/PRODUCTION.md#restore-a-backup).
 
 ---
 
 ## Backups
 
 - **Hostinger:** automatic backups included in the plan (hPanel → Files → Backups).
-- **Our own:** nightly cron runs `scripts/backup-db.sh` (`drush sql-dump --gzip`, keeps 14 days in `backups/`). Download a copy off the server weekly.
+- **Our own:** a nightly hPanel cron runs `scripts/backup-remote.sh` (database dump + uploaded and private files, 14 days in `~/rhc-prod/backups/`). Download a copy off the server weekly. Drupal cron runs hourly through `scripts/cron-remote.sh`.
 - **Before every production release:** take a manual DB dump.
 - **Test a restore** on staging once a month.
 
@@ -315,12 +320,13 @@ vendor/bin/drush cr
 ## Security checklist
 
 - [ ] Admin accounts use strong passwords and two-factor authentication (TFA module)
-- [ ] `trusted_host_patterns` set; `settings.local.php` permissions `444`
+- [x] `trusted_host_patterns` set; `settings.local.php` permissions `444`
+- [x] Security headers and a strict Content-Security-Policy on public pages; version files and the web installer blocked
 - [ ] Drupal core and contrib security updates applied within a week of release
 - [ ] Private file system for prescriptions and lab reports (Phase 2)
-- [ ] Staging is password-protected and uses no real patient data
+- [x] Staging is password-protected (Shield) and uses no real patient data
 - [ ] Only the GitHub deploy key and named admins have SSH access
-- [ ] Forms protected from spam (Honeypot / CAPTCHA)
+- [x] Forms protected from spam (Honeypot, per-user and total rate limits)
 - [ ] Queue monitor exposes only token and display name, never phone or identity numbers
 - [ ] Identity images are not retained unless explicitly approved and consented; stored ID references are masked
 - [ ] Squeeze-in and manual queue overrides require a named staff account and audit entry

@@ -12,13 +12,14 @@ Then visit `http://localhost:8080/prototype/`.
 ## Included views
 
 - Public website with General Medicine and Pediatric OPD services
-- Patient booking for general medicine, pediatric and chronic-care follow-up
+- Patient booking for general medicine, pediatric and chronic-care follow-up: book as a guest or sign in with an email code, then pay at the clinic or online (Razorpay, Cashfree or PhonePe), with the confirmation email shown
+- Website call-back form showing both emails: the clinic copy and the patient's confirmation (v1.0.2)
 - Reception check-in and live queue
 - Walk-in / squeeze-in registration
 - Aadhaar, DL, Voter ID, PAN or other photo-ID scanner flow
 - Doctor queue and visit desk
 - Telecaller booking console
-- Admin capacity and collection dashboard
+- Admin capacity and collection dashboard, with the daily collection split by cash, desk UPI and each online gateway
 - Full-screen waiting-room monitor
 
 ## Prototype behavior
