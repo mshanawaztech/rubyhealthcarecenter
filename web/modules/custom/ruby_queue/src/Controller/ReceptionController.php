@@ -318,7 +318,7 @@ final class ReceptionController extends ControllerBase {
   }
 
   /**
-   * "Waiting → Called", or a dash when the status didn't change.
+   * Shows a change as "Waiting → Called", or a dash when nothing changed.
    */
   private function changeLabel(string $from, string $to): string {
     if ($from === $to) {
