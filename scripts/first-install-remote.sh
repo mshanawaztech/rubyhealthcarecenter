@@ -7,7 +7,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PHP_BIN="${PHP_BIN:-php}"
-drush() { "$PHP_BIN" vendor/bin/drush "$@"; }
+# vendor/bin/drush is a bash wrapper in Drush 13, so call the PHP entry point
+# directly; otherwise PHP_BIN would just print the wrapper and "succeed".
+drush() { "$PHP_BIN" vendor/drush/drush/drush.php "$@"; }
 
 if drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
   echo "Drupal is already installed here. Nothing done." >&2
