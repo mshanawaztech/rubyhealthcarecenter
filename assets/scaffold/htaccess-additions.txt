@@ -1,0 +1,18 @@
+
+# ---- Ruby Health Care Center additions (appended by composer drupal:scaffold) ----
+# Hide files that reveal the exact Drupal version.
+<FilesMatch "^(CHANGELOG|COPYRIGHT|INSTALL.*|LICENSE|MAINTAINERS|UPDATE|README|USAGE)\.(txt|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+# The site is installed with Drush; the web installer is never needed.
+<Files "install.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</Files>
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>

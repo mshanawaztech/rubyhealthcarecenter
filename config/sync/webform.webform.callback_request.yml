@@ -68,8 +68,6 @@ elements: |-
     '#description': 'Please do not share detailed medical information here. The doctor will discuss it with you in person.'
     '#rows': 3
     '#maxlength': 500
-    '#counter_type': character
-    '#counter_maximum': 500
   consent:
     '#type': checkbox
     '#title': 'I agree that Ruby Health Care Center may call or message me on this number about my request, as described in the <a href="/privacy-policy">privacy policy</a>.'
@@ -96,7 +94,7 @@ settings:
   form_open_message: ''
   form_close_message: ''
   form_exception_message: ''
-  form_previous_submissions: true
+  form_previous_submissions: false
   form_confidential: false
   form_confidential_message: ''
   form_disable_remote_addr: true
@@ -195,9 +193,9 @@ settings:
   confirmation_exclude_query: false
   confirmation_exclude_token: false
   confirmation_update: false
-  limit_total: null
-  limit_total_interval: null
-  limit_total_message: ''
+  limit_total: 30
+  limit_total_interval: 3600
+  limit_total_message: 'We are receiving a lot of requests right now. Please try again in a little while or call the clinic.'
   limit_total_unique: false
   limit_user: 5
   limit_user_interval: 3600

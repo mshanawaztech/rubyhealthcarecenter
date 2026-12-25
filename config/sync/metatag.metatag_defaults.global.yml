@@ -8,11 +8,15 @@ id: global
 label: Global
 tags:
   title: '[current-page:title] | [site:name]'
-  description: 'Ruby Health Care Center is an OPD clinic in Gachibowli, Hyderabad, offering general medicine, pediatric OPD, diabetes and blood pressure care, and health check-ups.'
+  description: 'OPD clinic in Gachibowli, Hyderabad: general medicine, pediatric OPD, diabetes and blood pressure care, and health check-ups. Morning and evening shifts.'
   canonical_url: '[current-page:url]'
   og_site_name: '[site:name]'
   og_type: website
   og_url: '[current-page:url]'
   og_title: '[current-page:title]'
-  og_description: 'Ruby Health Care Center is an OPD clinic in Gachibowli, Hyderabad, offering general medicine, pediatric OPD, diabetes and blood pressure care, and health check-ups.'
+  og_description: 'OPD clinic in Gachibowli, Hyderabad: general medicine, pediatric OPD, diabetes and blood pressure care, and health check-ups. Morning and evening shifts.'
   og_locale: en_IN
+  og_image: '[site:url]themes/custom/ruby/images/share.png'
+  og_image_width: '1200'
+  og_image_height: '630'
+  og_image_alt: 'Ruby Health Care Center, OPD clinic in Gachibowli, Hyderabad'

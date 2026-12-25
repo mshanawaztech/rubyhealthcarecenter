@@ -14,7 +14,6 @@ dependencies:
     - path
     - ruby_site
     - system
-    - toolbar
 id: receptionist
 label: Receptionist
 weight: 5
@@ -23,7 +22,6 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access navigation'
-  - 'access toolbar'
   - 'create event content'
   - 'create service content'
   - 'create url aliases'

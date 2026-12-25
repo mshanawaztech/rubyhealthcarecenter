@@ -1,0 +1,6 @@
+services:
+  ruby_site.security_headers:
+    class: Drupal\ruby_site\EventSubscriber\SecurityHeadersSubscriber
+    arguments: ['@router.admin_context']
+    tags:
+      - { name: event_subscriber }
