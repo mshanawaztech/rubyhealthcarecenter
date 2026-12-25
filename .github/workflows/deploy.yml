@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  # "Run workflow" button: re-deploy without a new commit. Run it on main for
+  # staging, or on a v* tag for production.
+  workflow_dispatch:
 
 # One deploy per environment at a time; a newer push waits for the running one.
 concurrency:
@@ -13,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Only main (staging) and version tags (production) may deploy, also by hand.
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: ${{ startsWith(github.ref, 'refs/tags/') && 'production' || 'staging' }}
     steps:
@@ -27,7 +32,18 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          # Prefer the pinned host key (environment variable SSH_KNOWN_HOSTS);
+          # otherwise ask the server, retrying, since a single scan can time out.
+          if [ -n "${{ vars.SSH_KNOWN_HOSTS }}" ]; then
+            printf '%s\n' "${{ vars.SSH_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
+          else
+            for i in 1 2 3 4 5; do
+              ssh-keyscan -T 15 -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} > /tmp/kh 2>/dev/null && [ -s /tmp/kh ] && break
+              echo "ssh-keyscan attempt $i failed; retrying"; sleep 10
+            done
+            [ -s /tmp/kh ] || { echo "Could not read the server's SSH host key." >&2; exit 1; }
+            cat /tmp/kh >> ~/.ssh/known_hosts
+          fi
       - name: Sync files
         env:
           TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}
@@ -40,4 +56,4 @@ jobs:
       - name: Run Drupal deploy
         env:
           TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}
-        run: ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd $TARGET && PHP_BIN='${{ vars.PHP_BIN || 'php' }}' bash scripts/deploy-remote.sh"
+        run: ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd $TARGET && PHP_BIN='${{ vars.PHP_BIN || 'php' }}' PUBLIC_HTML='${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLIC_HTML || '' }}' bash scripts/deploy-remote.sh"

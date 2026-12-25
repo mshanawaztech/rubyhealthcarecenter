@@ -22,6 +22,12 @@ if ! drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
   exit 1
 fi
 
+# Production only: serve web/ from public_html (PUBLIC_HTML is set by the
+# workflow for version tags; staging uses a folder symlink instead). Done only
+# once Drupal is installed, so the public never sees the web installer.
+if [ -n "${PUBLIC_HTML:-}" ]; then
+  bash scripts/link-docroot-remote.sh "$PUBLIC_HTML"
+fi
 drush state:set system.maintenance_mode 1 --input-format=integer
 # If the deploy fails, the site stays in maintenance mode on purpose: a half-applied
 # update is worse than a short outage. Fix the problem, then redeploy.

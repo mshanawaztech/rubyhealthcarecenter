@@ -24,7 +24,7 @@ fi
 # `site:install --existing-config` refuses the standard profile (it has a
 # hook_install), so install standard, adopt the exported site UUID, then import
 # the exported configuration on top.
-drush site:install standard -y --account-name=admin --account-mail=accounts@rubyhealthcarecenter.com \
+drush site:install standard -y --account-name="${ADMIN_NAME:-admin}" --account-mail="${ADMIN_MAIL:-accounts@rubyhealthcarecenter.com}" \
   --site-name="Ruby Health Care Center"
 SITE_UUID=$(sed -n 's/^uuid: *//p' config/sync/system.site.yml)
 [ -n "$SITE_UUID" ] || { echo "No uuid in config/sync/system.site.yml" >&2; exit 1; }
