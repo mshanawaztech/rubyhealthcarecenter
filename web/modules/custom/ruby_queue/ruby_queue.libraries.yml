@@ -1,0 +1,9 @@
+reception:
+  css:
+    theme:
+      css/reception.css: {}
+  js:
+    js/reception.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

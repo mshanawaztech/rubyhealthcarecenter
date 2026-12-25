@@ -1,0 +1,21 @@
+access reception desk:
+  title: 'Use the reception desk'
+  description: 'See today''s queue, add walk-ins and move patients through the queue.'
+  restrict access: true
+record vitals:
+  title: 'Record vitals at check-in'
+  restrict access: true
+record desk payments:
+  title: 'Record cash and UPI payments at the desk'
+  restrict access: true
+view collection report:
+  title: 'View the daily collection report'
+  restrict access: true
+view queue audit log:
+  title: 'View the queue audit log'
+  description: 'Who changed which visit, when.'
+  restrict access: true
+administer ruby queue:
+  title: 'Administer the queue'
+  description: 'Edit or correct any patient or visit record.'
+  restrict access: true

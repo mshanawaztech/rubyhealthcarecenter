@@ -1,0 +1,4 @@
+services:
+  ruby_queue.manager:
+    class: Drupal\ruby_queue\QueueManager
+    arguments: ['@entity_type.manager', '@database', '@lock', '@current_user', '@datetime.time', '@date.formatter']
