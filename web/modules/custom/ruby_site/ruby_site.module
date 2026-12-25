@@ -94,7 +94,7 @@ function ruby_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefin
  */
 function _ruby_site_page_descriptions() {
   return [
-    'ruby_site.services' => 'General OPD, pediatric OPD, diabetes and blood pressure care, health check-ups, minor procedures and follow-up visits at Ruby Health Care Center, Gachibowli, Hyderabad.',
+    'ruby_site.services' => 'General and pediatric OPD, diabetes and blood pressure care, health check-ups, minor procedures and follow-ups at Ruby Health Care Center, Gachibowli.',
     'ruby_site.doctors' => 'Meet the doctors at Ruby Health Care Center, Gachibowli: general medicine and pediatric OPD, with qualifications and medical council registration numbers.',
     'ruby_site.health_camp' => 'Free sugar, blood pressure and basic health check-up camp on the opening day of Ruby Health Care Center, Gachibowli, Hyderabad.',
     'ruby_site.contact' => 'Address, timings and a call-back request form for Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032.',
@@ -132,7 +132,8 @@ function ruby_site_page_attachments(array &$attachments) {
     '@type' => 'MedicalClinic',
     'name' => 'Ruby Health Care Center',
     'url' => $base,
-    'logo' => $base . 'themes/custom/ruby/logo.svg',
+    'logo' => $base . 'themes/custom/ruby/images/logo-512.png',
+    'image' => $base . 'themes/custom/ruby/images/share.png',
     'email' => 'info@rubyhealthcarecenter.com',
     'address' => [
       '@type' => 'PostalAddress',
@@ -161,7 +162,7 @@ function ruby_site_page_attachments(array &$attachments) {
       '#type' => 'html_tag',
       '#tag' => 'script',
       '#attributes' => ['type' => 'application/ld+json'],
-      '#value' => json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+      '#value' => json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP),
     ],
     'ruby_site_clinic_schema',
   ];

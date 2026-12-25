@@ -23,6 +23,8 @@ $settings['file_private_path'] = '../private';
 $config['system.logging']['error_level'] = 'verbose';
 $config['system.performance']['css']['preprocess'] = FALSE;
 $config['system.performance']['js']['preprocess'] = FALSE;
+// Local mail goes straight to DDEV's Mailpit over SMTP (https://ruby.ddev.site:8026).
+$config['system.mail']['mailer_dsn'] = ['scheme' => 'smtp', 'host' => 'localhost', 'port' => 1025, 'user' => NULL, 'password' => NULL, 'options' => []];
 
 // ---------------------------------------------------------------------------
 // Staging / production only (leave out locally: DDEV sends mail to Mailpit).

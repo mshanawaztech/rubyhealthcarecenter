@@ -245,8 +245,10 @@ form input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--tea
 @media (max-width: 760px) {
   .site-header { position: static; }
   .site-header nav { width: 100%; margin-left: 0; }
-  .region-primary-menu ul.menu { overflow-x: auto; flex-wrap: nowrap; }
-  .region-primary-menu ul.menu li { flex: none; }
+  /* Wrap into rows so every item stays visible; no hidden sideways scroll. */
+  .region-primary-menu ul.menu { flex-wrap: wrap; justify-content: center; }
+  .region-primary-menu ul.menu li { flex: 1 1 auto; }
+  .region-primary-menu ul.menu a { padding: 0.55rem 0.7rem; text-align: center; white-space: nowrap; }
 }
 
 /* ---------- Footer ---------- */

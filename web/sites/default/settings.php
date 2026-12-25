@@ -8,6 +8,9 @@
 $settings['config_sync_directory'] = '../config/sync';
 $settings['file_public_path'] = 'sites/default/files';
 
+// Keep browser (HTML5) form validation on; Drupal 12 changes the default.
+$settings['enable_html5_validation'] = TRUE;
+
 if (file_exists(__DIR__ . '/settings.local.php')) {
   include __DIR__ . '/settings.local.php';
 }
