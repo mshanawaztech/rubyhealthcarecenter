@@ -7,6 +7,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PHP_BIN="${PHP_BIN:-php}"
+# Shared hosts (Hostinger) disable proc_open, which Drush needs for its
+# sub-commands. Load scripts/php-cli/*.ini for CLI PHP only; the leading ":"
+# keeps the host's own ini files. Sub-processes inherit this variable.
+export PHP_INI_SCAN_DIR=":$(pwd)/scripts/php-cli"
 # vendor/bin/drush is a bash wrapper in Drush 13, so call the PHP entry point
 # directly; otherwise PHP_BIN would just print the wrapper and "succeed".
 drush() { "$PHP_BIN" vendor/drush/drush/drush.php "$@"; }
