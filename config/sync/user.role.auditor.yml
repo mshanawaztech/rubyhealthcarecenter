@@ -5,6 +5,7 @@ dependencies:
   module:
     - navigation
     - node
+    - ruby_queue
     - system
 id: auditor
 label: Auditor
@@ -15,4 +16,6 @@ permissions:
   - 'access navigation'
   - 'access site reports'
   - 'view all revisions'
+  - 'view collection report'
+  - 'view queue audit log'
   - 'view the administration theme'

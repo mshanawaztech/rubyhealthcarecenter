@@ -1,0 +1,9 @@
+name: Ruby Queue
+type: module
+description: 'Reception desk and live OPD queue: patients, daily tokens, check-in vitals, desk payments, collection report and audit log.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:user
+  - drupal:datetime
+  - drupal:options

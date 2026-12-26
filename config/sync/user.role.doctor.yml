@@ -13,6 +13,7 @@ dependencies:
     - navigation
     - node
     - path
+    - ruby_queue
     - system
 id: doctor
 label: Doctor
@@ -22,6 +23,7 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access navigation'
+  - 'access reception desk'
   - 'create event content'
   - 'create service content'
   - 'create url aliases'

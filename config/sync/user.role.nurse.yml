@@ -5,6 +5,7 @@ dependencies:
   module:
     - navigation
     - node
+    - ruby_queue
     - system
 id: nurse
 label: Nurse
@@ -13,4 +14,6 @@ is_admin: false
 permissions:
   - 'access content overview'
   - 'access navigation'
+  - 'access reception desk'
+  - 'record vitals'
   - 'view the administration theme'

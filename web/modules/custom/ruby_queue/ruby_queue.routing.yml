@@ -1,0 +1,83 @@
+ruby_queue.reception:
+  path: '/reception'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ReceptionController::desk'
+    _title: 'Reception desk'
+  requirements:
+    _permission: 'access reception desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.queue_json:
+  path: '/reception/queue.json'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ReceptionController::queueJson'
+  requirements:
+    _permission: 'access reception desk'
+  options:
+    no_cache: TRUE
+ruby_queue.walkin:
+  path: '/reception/walk-in'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\WalkInForm'
+    _title: 'Add a patient to today''s queue'
+  requirements:
+    _permission: 'access reception desk'
+  options:
+    _admin_route: TRUE
+ruby_queue.status:
+  path: '/reception/visit/{ruby_visit}/status/{status}'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ReceptionController::setStatus'
+  requirements:
+    _permission: 'access reception desk'
+    _csrf_token: 'TRUE'
+    status: 'arrived|waiting|called|with_doctor|completed|no_show|cancelled'
+  options:
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_queue.vitals:
+  path: '/reception/visit/{ruby_visit}/vitals'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\VitalsForm'
+    _title: 'Vitals'
+  requirements:
+    _permission: 'record vitals'
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_queue.payment:
+  path: '/reception/visit/{ruby_visit}/payment'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\PaymentForm'
+    _title: 'Payment'
+  requirements:
+    _permission: 'record desk payments'
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_queue.collection:
+  path: '/reception/collection'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ReceptionController::collection'
+    _title: 'Daily collection'
+  requirements:
+    _permission: 'view collection report'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.audit:
+  path: '/reception/audit'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ReceptionController::audit'
+    _title: 'Queue audit log'
+  requirements:
+    _permission: 'view queue audit log'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

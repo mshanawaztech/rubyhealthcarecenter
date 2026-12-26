@@ -1,0 +1,14 @@
+ruby_queue.reception:
+  title: 'Reception desk'
+  description: 'Today''s queue, walk-ins, vitals and payments.'
+  route_name: ruby_queue.reception
+  parent: system.admin
+  weight: -20
+ruby_queue.collection:
+  title: 'Daily collection'
+  route_name: ruby_queue.collection
+  parent: ruby_queue.reception
+ruby_queue.audit:
+  title: 'Queue audit log'
+  route_name: ruby_queue.audit
+  parent: ruby_queue.reception

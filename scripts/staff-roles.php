@@ -19,7 +19,6 @@ use Drupal\webform\Entity\Webform;
 // Everyone on the staff can open the admin area and see the content list.
 $staff = [
   'access navigation',
-  'access toolbar',
   'view the administration theme',
   'access content overview',
 ];
@@ -42,6 +41,8 @@ $roles = [
       // Their own profile only; the admin creates it and sets the doctor as
       // its author. "Details verified" stays locked (admin only).
       'edit own doctor content',
+      // v2.0: sees today's queue.
+      'access reception desk',
     ]),
     'callbacks' => ['view_any'],
   ],
@@ -49,12 +50,17 @@ $roles = [
     'label' => 'Receptionist',
     'permissions' => array_merge($staff, $editor, [
       'edit ruby clinic details',
+      // v2.0 reception desk.
+      'access reception desk',
+      'record vitals',
+      'record desk payments',
+      'view collection report',
     ]),
     'callbacks' => ['view_any', 'update_any'],
   ],
   'nurse' => [
     'label' => 'Nurse',
-    'permissions' => $staff,
+    'permissions' => array_merge($staff, ['access reception desk', 'record vitals']),
     'callbacks' => ['view_any'],
   ],
   'auditor' => [
@@ -63,6 +69,8 @@ $roles = [
     'permissions' => array_merge($staff, [
       'view all revisions',
       'access site reports',
+      'view collection report',
+      'view queue audit log',
     ]),
     'callbacks' => ['view_any'],
   ],
