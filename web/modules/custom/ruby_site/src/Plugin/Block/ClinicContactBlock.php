@@ -4,6 +4,8 @@ namespace Drupal\ruby_site\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides an editable Ruby clinic contact block.
@@ -14,7 +16,23 @@ use Drupal\Core\Form\FormStateInterface;
  *   category = @Translation("Ruby Health Care")
  * )
  */
-class ClinicContactBlock extends BlockBase {
+class ClinicContactBlock extends BlockBase implements ContainerFactoryPluginInterface {
+
+  /**
+   * The config factory, for the clinic details.
+   *
+   * @var \Drupal\Core\Config\ConfigFactoryInterface
+   */
+  protected $configFactory;
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+    $instance = new static($configuration, $plugin_id, $plugin_definition);
+    $instance->configFactory = $container->get('config.factory');
+    return $instance;
+  }
 
   /**
    * {@inheritdoc}
@@ -85,7 +103,7 @@ class ClinicContactBlock extends BlockBase {
   public function build() {
     // Contact details come from the "Clinic details" page so staff edit them
     // in one place; the block's own settings are used only as a fallback.
-    $clinic = \Drupal::config('ruby_site.settings');
+    $clinic = $this->configFactory->get('ruby_site.settings');
     $value = fn(string $key) => $clinic->get($key) ?: ($this->configuration[$key] ?? '');
     return [
       '#theme' => 'ruby_clinic_contact',
@@ -99,4 +117,5 @@ class ClinicContactBlock extends BlockBase {
       '#cache' => ['tags' => $clinic->getCacheTags()],
     ];
   }
+
 }

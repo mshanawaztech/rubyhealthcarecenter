@@ -74,7 +74,7 @@ final class PaymentForm extends FormBase {
     $form['#attached']['library'][] = 'ruby_queue/reception';
     $form['who'] = [
       '#markup' => '<p class="rq-lead"><strong>' . Html::escape((string) $ruby_visit->get('token')->value) . '</strong> · '
-      . Html::escape($ruby_visit->patient()?->label() ?? '') . '</p>',
+        . Html::escape($ruby_visit->patient()?->label() ?? '') . '</p>',
     ];
     if ($ruby_visit->get('payment_method')->value) {
       $note = $this->t('Already recorded: ₹@a by @m. Saving again replaces it and is logged.', [

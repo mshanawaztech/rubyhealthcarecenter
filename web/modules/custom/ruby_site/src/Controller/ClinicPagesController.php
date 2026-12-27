@@ -9,7 +9,9 @@ use Drupal\Core\Controller\ControllerBase;
  */
 class ClinicPagesController extends ControllerBase {
 
-  /** Build render arrays for public pages. */
+  /**
+   * Builds the render array for a public page template.
+   */
   private function page($template, array $variables = []) {
     $clinic = $this->config('ruby_site.settings');
     $build = [
@@ -24,6 +26,9 @@ class ClinicPagesController extends ControllerBase {
     return $build;
   }
 
+  /**
+   * The home page.
+   */
   public function home() {
     $clinic = $this->config('ruby_site.settings');
     return $this->page('ruby_home', [
@@ -33,14 +38,23 @@ class ClinicPagesController extends ControllerBase {
     ]);
   }
 
+  /**
+   * The services page.
+   */
   public function services() {
     return $this->page('ruby_services', ['listing' => $this->listing('ruby_services')]);
   }
 
+  /**
+   * The doctors page.
+   */
   public function doctors() {
     return $this->page('ruby_doctors', ['listing' => $this->listing('ruby_doctors')]);
   }
 
+  /**
+   * The free health camp page.
+   */
   public function healthCamp() {
     return $this->page('ruby_health_camp', [
       'listing' => $this->listing('ruby_health_camp'),
@@ -55,6 +69,9 @@ class ClinicPagesController extends ControllerBase {
     return views_embed_view($view_id, 'default');
   }
 
+  /**
+   * The contact page, with the call-back form.
+   */
   public function contact() {
     $clinic = $this->config('ruby_site.settings');
     return $this->page('ruby_contact', [
@@ -69,15 +86,25 @@ class ClinicPagesController extends ControllerBase {
     ]);
   }
 
+  /**
+   * The privacy policy.
+   */
   public function privacy() {
     return $this->page('ruby_privacy');
   }
 
+  /**
+   * The terms of use.
+   */
   public function terms() {
     return $this->page('ruby_terms');
   }
 
+  /**
+   * The medical disclaimer.
+   */
   public function disclaimer() {
     return $this->page('ruby_disclaimer');
   }
+
 }

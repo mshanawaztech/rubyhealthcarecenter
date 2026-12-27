@@ -81,7 +81,7 @@ final class VitalsForm extends FormBase {
     $form['#attached']['library'][] = 'ruby_queue/reception';
     $form['who'] = [
       '#markup' => '<p class="rq-lead"><strong>' . Html::escape((string) $ruby_visit->get('token')->value) . '</strong> · '
-      . Html::escape($ruby_visit->patient()?->label() ?? '') . '</p>',
+        . Html::escape($ruby_visit->patient()?->label() ?? '') . '</p>',
     ];
     $form['grid'] = ['#type' => 'container', '#attributes' => ['class' => ['rq-vitals']]];
     foreach (self::RANGES as $key => [$label, $min, $max, $step]) {
