@@ -2,8 +2,10 @@
 
 /**
  * @file
- * Deploy hooks for Ruby Site. Each runs once per environment, during
- * `drush deploy` (staging/production) or `drush deploy:hook` (local).
+ * Deploy hooks for Ruby Site.
+ *
+ * Each runs once per environment, during `drush deploy` (staging and
+ * production) or `drush deploy:hook` (local).
  */
 
 use Drupal\node\Entity\Node;

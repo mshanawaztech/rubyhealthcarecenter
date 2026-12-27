@@ -95,8 +95,8 @@ final class ReceptionController extends ControllerBase {
       $sex = strtoupper((string) $patient?->get('sex')->value);
       $name = [
         '#markup' => '<strong>' . Html::escape($patient?->label() ?? '?') . '</strong>'
-        . ($visit->get('squeeze_in')->value ? ' <span class="rq-tag rq-tag--warn">' . $this->t('Squeeze-in') . '</span>' : '')
-        . '<br><small>' . trim($age . ' ' . $sex) . ' · ' . Html::escape((string) $patient?->maskedMobile()) . '</small>',
+          . ($visit->get('squeeze_in')->value ? ' <span class="rq-tag rq-tag--warn">' . $this->t('Squeeze-in') . '</span>' : '')
+          . '<br><small>' . trim($age . ' ' . $sex) . ' · ' . Html::escape((string) $patient?->maskedMobile()) . '</small>',
       ];
 
       $links = [];
