@@ -59,6 +59,10 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}button,i
       <button data-v="doctor"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M6 3h2M14 3h2"/><circle cx="18" cy="16" r="2"/><path d="M11 14v1a6 6 0 0 0 7 1"/></svg>Doctor desk<span class="new">New</span></button>
       <button data-v="partner"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM9 7V4h6v3M12 11v5M9.5 13.5h5"/></svg>Partners<span class="new">New</span></button>
       <button data-v="telecaller"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Telecaller</button>
+      <button data-v="staff"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Staff app<span class="new">New</span></button>
+      <button data-v="hr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7.5-3.4"/></svg>HR and payroll<span class="new">New</span></button>
+      <button data-v="careers"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg>Careers<span class="new">New</span></button>
+      <button data-v="messages"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Messages<span class="new">New</span></button>
       <button data-v="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Admin</button>
     </nav>
     <div class="sidebar-foot">Prototype · sample data only · nothing is really sent</div>
@@ -200,6 +204,73 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}button,i
     <article class="card"><div class="card-head"><h2>Daily collection</h2><span class="tag done">Matches</span></div><div class="card-body"><table><tbody><tr><td>Cash at desk</td><td><b>₹18,400</b></td></tr><tr><td>UPI at desk</td><td><b>₹24,350</b></td></tr><tr><td>Online · Razorpay</td><td><b>₹4,800</b></td></tr><tr><td>Online · Cashfree</td><td><b>₹2,100</b></td></tr><tr><td>Online · PhonePe</td><td><b>₹1,400</b></td></tr><tr><td>Refunds</td><td><b>−₹500</b></td></tr><tr><td>Net total</td><td><b>₹50,550</b></td></tr></tbody></table></div></article>
   </div>
 </section>
+
+<!-- ================= STAFF / HR / CAREERS / MESSAGES ================= -->
+<style>
+.kb{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px;overflow-x:auto}.kb-col{background:var(--bg);border-radius:14px;padding:10px;min-height:160px}.kb-col h3{font-size:13px;color:var(--muted);margin:0 0 8px}
+.kb-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px;font-size:13px}.kb-card b{display:block}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:132px;height:132px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px}.qr i{background:var(--ink);border-radius:1px}.qr i.o{background:transparent}
+.punch{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.big{font:800 34px Manrope,sans-serif;color:var(--teal)}
+.mailrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.mailrow:hover{background:var(--bg)}.mailrow small{color:var(--muted);overflow-wrap:anywhere}
+.mailrow.in b::before{content:"↙ ";color:var(--blue)}.mailrow.out b::before{content:"↗ ";color:var(--teal)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:var(--bg)}
+.pill.ap{background:#e7f1ff;color:#1d4f91}.pill.in{background:var(--mint);color:var(--deep)}.pill.ac{background:#fff4e0;color:#8a5300}.pill.ca{background:#efe8fb;color:#5b3c8f}
+@media(max-width:800px){.mailrow{grid-template-columns:1fr}.kb{grid-template-columns:repeat(5,200px)}}
+</style>
+<section class="view" id="v-staff" hidden>
+  <div class="grid g3">
+    <article class="card span2"><div class="card-head"><h2>Good morning, Priya</h2><span class="tag">Staff nurse · Morning shift 8:00–14:00</span></div><div class="card-body">
+      <div class="punch"><div class="qr" aria-label="Clinic QR code (changes every minute)" id="qr"></div>
+      <div><div class="small muted">Today</div><div class="big" id="punch-state">Not checked in</div><p class="small muted" style="max-width:360px">Scan the QR code on the reception screen while signed in. It changes every minute, so it only works inside the clinic. No fingerprints or face scans.</p>
+      <div class="actions"><button class="btn" data-a="punch">Scan clinic QR</button><button class="btn outline" data-a="missed">Forgot to punch?</button></div></div></div>
+    </div></article>
+    <article class="card"><div class="card-head"><h3>Leave balance</h3></div><div class="card-body"><table><tbody><tr><td>Casual</td><td><b id="lb-cl">8</b></td></tr><tr><td>Sick</td><td><b>6</b></td></tr><tr><td>Earned</td><td><b>12</b></td></tr></tbody></table><div class="actions" style="margin-top:10px"><button class="btn small" data-a="leave">Request leave</button></div></div></article>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <article class="card"><div class="card-head"><h3>My week</h3></div><div class="card-body"><table><tbody id="my-roster"></tbody></table></div></article>
+    <article class="card"><div class="card-head"><h3>Payslips</h3><span class="tag">From Zoho Payroll</span></div><div class="card-body"><table><tbody><tr><td>November 2026</td><td><button class="btn outline small" data-a="payslip" data-v="Nov 2026">View</button></td></tr><tr><td>October 2026</td><td><button class="btn outline small" data-a="payslip" data-v="Oct 2026">View</button></td></tr></tbody></table></div></article>
+    <article class="card"><div class="card-head"><h3>My registrations</h3></div><div class="card-body"><table><tbody><tr><td>Telangana Nursing Council</td><td><span class="tag done">Valid · Mar 2028</span></td></tr><tr><td>BLS certificate</td><td><span class="tag wait">Expires in 41 days</span></td></tr></tbody></table><p class="small muted" style="margin-top:8px">Reminders at 60 and 30 days, from accounts@.</p></div></article>
+  </div>
+</section>
+<section class="view" id="v-hr" hidden>
+  <div class="grid g4"><div class="card stat hi"><small>Present now</small><strong id="hr-present">0</strong></div><div class="card stat"><small>On leave today</small><strong>1</strong></div><div class="card stat"><small>Pending approvals</small><strong id="hr-pending">0</strong></div><div class="card stat"><small>Licences expiring (60 days)</small><strong>2</strong></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card"><div class="card-head"><h2>Today's attendance</h2><span class="tag">QR check-in</span></div><div class="card-body scroll"><table><thead><tr><th>Staff</th><th>Shift</th><th>In</th><th>Out</th><th>Status</th></tr></thead><tbody id="hr-att"></tbody></table></div></article>
+    <article class="card"><div class="card-head"><h2>Approvals</h2></div><div class="card-body" id="hr-appr"></div></article>
+  </div>
+  <article class="card" style="margin-top:16px"><div class="card-head"><h2>Roster · this week</h2><span class="tag">Doctor shifts set online booking capacity (10 per doctor-hour)</span></div><div class="card-body scroll"><table><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody id="hr-roster"></tbody></table></div></article>
+  <div class="grid g2" style="margin-top:16px">
+    <article class="card"><div class="card-head"><h2>Payroll · December 2026</h2><span class="tag">Calculated in Zoho Payroll</span></div><div class="card-body scroll"><table><thead><tr><th>Staff</th><th>Pay model</th><th>Days / visits</th><th>Gross (₹)</th></tr></thead><tbody id="hr-pay"></tbody></table>
+      <div class="actions" style="margin-top:12px"><button class="btn" data-a="toast" data-v="Attendance, leave and doctor visit counts sent to Zoho Payroll (simulated). Payslips come back to each staff app.">Send to Zoho Payroll</button><button class="btn outline" data-a="toast" data-v="Bank bulk-payment file prepared for approval (simulated). Account numbers are never stored in the portal.">Bank payment file</button></div>
+      <p class="small muted" style="margin-top:8px">Per-consultation pay uses completed visits from the queue, so there's nothing to count by hand.</p></div></article>
+    <article class="card"><div class="card-head"><h2>Compliance</h2></div><div class="card-body"><table><tbody>
+      <tr><td>Clinic registration (Telangana)</td><td><span class="tag done">Valid</span></td></tr>
+      <tr><td>Biomedical waste authorisation</td><td><span class="tag wait">Renew in 52 days</span></td></tr>
+      <tr><td>Fire safety check</td><td><span class="tag done">Done Nov 2026</span></td></tr>
+      <tr><td>Dr. A. Rao · NMC / TSMC registration</td><td><span class="tag done">Verified</span></td></tr>
+      <tr><td>Headcount 8 · ESI applies from 10 employees</td><td><span class="tag">Watch</span></td></tr>
+      <tr><td>Appointment letters issued</td><td><span class="tag done">8 of 8</span></td></tr></tbody></table>
+      <p class="small muted" style="margin-top:8px">Thresholds and state rules: confirm with the clinic's CA.</p></div></article>
+  </div>
+  <article class="card" style="margin-top:16px"><div class="card-head"><h2>Joining and exit</h2></div><div class="card-body grid g2">
+    <div><h3 style="font-size:15px">Joining · Kavya (Front desk), starts 2 Jan</h3><ul class="items"><li>✓ Offer accepted</li><li>✓ ID and address proof</li><li>◻ Appointment letter (due within 3 months)</li><li>◻ Bank details entered in Zoho Payroll (not stored here)</li><li>◻ Reception desk login created on first day</li></ul></div>
+    <div><h3 style="font-size:15px">Exit · Ramesh (Attendant), last day 31 Dec</h3><ul class="items"><li>✓ Handover done</li><li>◻ Final settlement in Zoho Payroll</li></ul><div class="actions"><button class="btn ruby small" data-a="revoke">Remove all access now</button></div></div>
+  </div></article>
+</section>
+<section class="view" id="v-careers" hidden>
+  <div class="grid g3">
+    <div class="span2"><article class="card"><div class="card-head"><h2>Work with us</h2><span class="tag">Public page · listed in Google job search</span></div><div class="card-body" id="jobs"></div></article></div>
+    <aside class="card" style="align-self:start"><div class="card-head"><h3>How we handle applications</h3></div><div class="card-body small">CVs are stored privately, seen only by the hiring team, and deleted automatically after 6 months unless you join us. Doctors' and nurses' registrations are verified before an offer.</div></aside>
+  </div>
+  <article class="card" style="margin-top:16px"><div class="card-head"><h2>Hiring pipeline</h2><span class="tag">Staff view</span></div><div class="card-body"><div class="kb" id="kb"></div></div></article>
+</section>
+<section class="view" id="v-messages" hidden>
+  <div class="grid g3">
+    <aside class="card" style="align-self:start"><div class="card-head"><h3>Mailboxes</h3></div><div class="card-body" id="mb"></div>
+      <div class="card-body small muted" style="border-top:1px solid var(--line)">All addresses are one Zoho mailbox. The portal sends as the right address and files each reply against the patient, booking, applicant or staff member.</div></aside>
+    <div class="span2"><article class="card"><div class="card-head"><h2 id="mb-title">All mail</h2><button class="btn small" data-a="compose">Compose</button></div><div id="mails"></div></article></div>
+  </div>
+</section>
   </main>
 </div>
 
@@ -330,8 +401,44 @@ const qr=seed=>{let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let s='
 const steps=o=>`<div class="steps">${(o.partner===null&&o.self?['Issued','Patient copy']:KIND[o.kind].steps).map((s,i)=>`<div class="${i<=o.step?'ok':''}">${s}</div>`).join('')}</div>`;
 
 /* ---------- navigation ---------- */
-const TITLES={public:'Public website',patient:'Patient app',reception:'Reception and check-in',doctor:'Doctor desk',partner:'Partner view: pharmacy, lab, X-ray',telecaller:'Telecaller console',admin:'Clinic admin'};
-const R={public(){},patient:renderPatient,reception:renderQueues,doctor(){renderQueues();renderConsult();renderInbox()},partner:renderPartner,telecaller(){},admin:renderAdmin};
+const H={punch:null,out:null,staff:[
+ {n:'Dr. A. Rao',r:'Doctor (General & Pediatric)',shift:'Morning',in:'08:52',out:'',st:'Present',pay:'Per consultation · ₹180',qty:'412 visits',gross:74160},
+ {n:'Dr. S. Khan',r:'Doctor (visiting, evening)',shift:'Evening',in:'',out:'',st:'Due 17:00',pay:'Revenue share · 40%',qty:'₹1,36,500 billed',gross:54600},
+ {n:'Priya',r:'Staff nurse',shift:'Morning',in:'',out:'',st:'Not in',pay:'Fixed',qty:'24 / 26 days',gross:22000},
+ {n:'Meena',r:'Receptionist',shift:'Morning',in:'08:41',out:'',st:'Present',pay:'Fixed',qty:'26 / 26 days',gross:18000},
+ {n:'Ramesh',r:'Attendant',shift:'Morning',in:'09:14',out:'',st:'Late 14 min',pay:'Fixed',qty:'25 / 26 days',gross:14000},
+ {n:'Anil',r:'Pharmacist',shift:'Evening',in:'',out:'',st:'On leave',pay:'Fixed',qty:'22 / 26 days',gross:20000}],
+ appr:[{id:1,who:'Dr. S. Khan',what:'Leave · Fri 2 Jan (evening)',doctor:true},{id:2,who:'Ramesh',what:'Missed punch-out · 24 Dec, 14:05'}],
+ jobs:[{t:'Staff nurse (GNM / B.Sc Nursing)',d:'Morning shift · Gachibowli · full time',k:'nurse'},{t:'Front desk executive',d:'Evening shift · Telugu, Hindi, English',k:'front'},{t:'Visiting pediatrician',d:'2 evenings a week · per-session pay',k:'doctor'}],
+ cand:[{n:'Divya S.',j:'Staff nurse',s:0},{n:'Harish K.',j:'Front desk executive',s:1},{n:'Dr. Neha P.',j:'Visiting pediatrician',s:2},{n:'Sana M.',j:'Staff nurse',s:3}],
+ box:'all',mails:[
+ {dir:'in',box:'appointments',from:'lakshmi.iyer@example.com',subj:'Re: Your appointment RHC031 is confirmed',snip:'Can I come at 11 instead of 10?',link:'Booking RHC031 · Lakshmi Iyer',t:'09:12'},
+ {dir:'out',box:'appointments',from:'appointments@',subj:'Reminder: your appointment tomorrow at 10:00',snip:'Token RHC044 · Diabetes follow-up · please bring your sugar log',link:'Booking RHC044',t:'08:00'},
+ {dir:'out',box:'info',from:'info@',subj:'We have received your call-back request',snip:'We will call you on ••••••3210 during clinic hours…',link:'Call-back #118',t:'07:55'},
+ {dir:'in',box:'info',from:'ravi.k@example.com',subj:'Parking near the clinic?',snip:'Is there two-wheeler parking?',link:'Enquiry · unlinked',t:'Yesterday'},
+ {dir:'out',box:'accounts',from:'accounts@',subj:'Receipt RHC-R-2291 · ₹300',snip:'Thank you for your payment by UPI.',link:'Visit RHC031',t:'Yesterday'},
+ {dir:'out',box:'accounts',from:'accounts@',subj:'Your payslip for November 2026',snip:'Your payslip is ready in the staff app.',link:'Staff · Priya',t:'1 Dec'},
+ {dir:'in',box:'careers',from:'divya.s@example.com',subj:'Application: Staff nurse',snip:'Please find my CV attached.',link:'Applicant · Divya S.',t:'2 days ago'},
+ {dir:'out',box:'careers',from:'careers@',subj:'Interview invitation · Front desk executive',snip:'Monday 29 Dec at 11:00 at the clinic…',link:'Applicant · Harish K.',t:'3 days ago'}]};
+const STAGES=['Applied','Shortlisted','Interview','Offer','Joined'];
+const BOX={all:['All mail',''],appointments:['appointments@','ap'],info:['info@','in'],accounts:['accounts@','ac'],careers:['careers@ (optional alias)','ca']};
+function qrDraw(){const seed=Math.floor(Date.now()/60000);let h='';for(let i=0;i<81;i++){const r=Math.floor(i/9),c=i%9;const fixed=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);const on=fixed?!(r%2&&c%2&&(r===1||r===7)&&(c===1||c===7)):((i*7919+seed*31)%5)>1;h+=`<i class="${on?'':'o'}"></i>`}$('#qr').innerHTML=h}
+function renderStaff(){qrDraw();$('#punch-state').textContent=H.out?`Checked out ${H.out}`:H.punch?`Checked in ${H.punch}`:'Not checked in';
+ $('#my-roster').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>`<tr><td>${d}</td><td>${i===4?'<span class="tag wait">Leave requested</span>':'Morning 8:00–14:00'}</td></tr>`).join('')}
+function renderHR(){const n=H.staff.find(x=>x.n==='Priya');if(H.punch){n.in=H.punch;n.st='Present'}if(H.out){n.out=H.out;n.st='Checked out'}
+ $('#hr-present').textContent=H.staff.filter(x=>/Present|Late/.test(x.st)).length;$('#hr-pending').textContent=H.appr.length;
+ $('#hr-att').innerHTML=H.staff.map(x=>`<tr><td><b>${esc(x.n)}</b><br><span class="small muted">${esc(x.r)}</span></td><td>${x.shift}</td><td>${x.in||'—'}</td><td>${x.out||'—'}</td><td><span class="tag ${/Late|leave/.test(x.st)?'wait':/Present|Checked/.test(x.st)?'done':''}">${esc(x.st)}</span></td></tr>`).join('');
+ $('#hr-appr').innerHTML=H.appr.length?H.appr.map(a=>`<div class="notice" style="margin-bottom:8px"><b>${esc(a.who)}</b> · ${esc(a.what)}${a.doctor?'<br><span class="small">Approving closes this doctor\'s online slots, shows a notice on the website and emails affected patients from appointments@.</span>':''}<div class="actions" style="margin-top:6px"><button class="btn small" data-a="approve" data-v="${a.id}">Approve</button><button class="btn outline small" data-a="reject" data-v="${a.id}">Decline</button></div></div>`).join(''):'<p class="muted">Nothing waiting.</p>';
+ const R=H.staff.map(x=>`<tr><td>${esc(x.n)}</td>${['Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<td>${x.n==='Dr. S. Khan'&&d==='Fri'&&H.khanOff?'<span class="tag wait">Leave</span>':x.n==='Anil'&&d==='Mon'?'<span class="tag wait">Leave</span>':x.shift}</td>`).join('')}</tr>`);$('#hr-roster').innerHTML=R.join('');
+ $('#hr-pay').innerHTML=H.staff.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.pay)}</td><td>${esc(x.qty)}</td><td><b>${x.gross.toLocaleString('en-IN')}</b></td></tr>`).join('')+`<tr><td colspan="3"><b>Total</b></td><td><b>${H.staff.reduce((s,x)=>s+x.gross,0).toLocaleString('en-IN')}</b></td></tr>`}
+function renderCareers(){$('#jobs').innerHTML=H.jobs.map((j,i)=>`<div class="order"><div class="order-top"><div><h3>${esc(j.t)}</h3><span class="small muted">${esc(j.d)}</span></div><button class="btn small" data-a="apply" data-v="${i}">Apply</button></div></div>`).join('');
+ $('#kb').innerHTML=STAGES.map((st,i)=>`<div class="kb-col"><h3>${st} · ${H.cand.filter(c=>c.s===i).length}</h3>${H.cand.filter(c=>c.s===i).map(c=>`<div class="kb-card"><b>${esc(c.n)}</b>${esc(c.j)}<div class="actions" style="margin-top:6px">${i<4?`<button class="btn outline small" data-a="advance" data-v="${H.cand.indexOf(c)}">${i===2?'Make offer':i===3?'Mark joined':'Move on'}</button>`:''}${i===1?`<button class="btn outline small" data-a="interview" data-v="${H.cand.indexOf(c)}">Invite</button>`:''}</div></div>`).join('')}</div>`).join('')}
+function renderMessages(){$('#mb').innerHTML=Object.entries(BOX).map(([k,[l]])=>`<button class="btn ${H.box===k?'':'outline'} small" style="width:100%;justify-content:space-between;margin-bottom:6px" data-a="box" data-v="${k}">${esc(l)} <span>${k==='all'?H.mails.length:H.mails.filter(m=>m.box===k).length}</span></button>`).join('');
+ $('#mb-title').textContent=BOX[H.box][0];const list=H.mails.filter(m=>H.box==='all'||m.box===H.box);
+ $('#mails').innerHTML=list.map(m=>`<div class="mailrow ${m.dir}" data-a="openmail" data-v="${H.mails.indexOf(m)}"><div><span class="pill ${BOX[m.box][1]}">${esc(BOX[m.box][0].split(' ')[0])}</span><br><small>${esc(m.dir==='in'?m.from:'to patient / staff')}</small></div><div><b>${esc(m.subj)}</b><br><small>${esc(m.snip)}</small><br><span class="tag" style="margin-top:4px">${esc(m.link)}</span></div><small>${esc(m.t)}</small></div>`).join('')||'<p class="muted" style="padding:14px">No mail here.</p>'}
+const nowT=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
+const TITLES={public:'Public website',patient:'Patient app',reception:'Reception and check-in',doctor:'Doctor desk',partner:'Partner view: pharmacy, lab, X-ray',telecaller:'Telecaller console',admin:'Clinic admin',staff:'Staff app',hr:'HR, attendance and payroll',careers:'Careers and hiring',messages:'Messages: all clinic email in one place'};
+const R={public(){},patient:renderPatient,reception:renderQueues,doctor(){renderQueues();renderConsult();renderInbox()},partner:renderPartner,telecaller(){},admin:renderAdmin,staff:()=>typeof renderStaff==='function'&&renderStaff(),hr:()=>typeof renderHR==='function'&&renderHR(),careers:()=>typeof renderCareers==='function'&&renderCareers(),messages:()=>typeof renderMessages==='function'&&renderMessages()};
 function go(v){if(!TITLES[v])v='public';document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));$('#title').textContent=TITLES[v];R[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -548,7 +655,35 @@ $('#chatForm').addEventListener('submit',e=>{e.preventDefault();e.stopPropagatio
 $('#bk-date').value=today();
 const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
 go(location.hash.slice(1)||'public');
+
+Object.assign(A,{
+ punch:()=>{if(!H.punch){H.punch=nowT();toast('Checked in at '+H.punch+' · QR verified at the clinic')}else if(!H.out){H.out=nowT();toast('Checked out at '+H.out)}else toast('Already checked out today');renderStaff()},
+ missed:()=>modal('Forgot to punch?',`<form id="missForm"><div class="field"><label for="ms-d">Date and time</label><input id="ms-d" value="24 Dec, 14:05"></div><div class="field"><label for="ms-r">Reason</label><input id="ms-r" value="Phone battery died"></div><div class="actions"><button class="btn">Send for approval</button></div></form>`),
+ leave:()=>modal('Request leave',`<form id="leaveForm"><div class="grid g2"><div class="field"><label for="lv-t">Type</label><select id="lv-t"><option>Casual</option><option>Sick</option><option>Earned</option></select></div><div class="field"><label for="lv-d">Dates</label><input id="lv-d" value="Fri 2 Jan"></div></div><div class="field"><label for="lv-r">Reason (optional)</label><input id="lv-r"></div><div class="actions"><button class="btn">Send to HR</button></div></form>`),
+ payslip:v=>modal('Payslip · '+v,`<div class="notice">Payslips are produced by Zoho Payroll and shown here. Download as PDF from the staff app.</div><table style="margin-top:10px"><tbody><tr><td>Basic + allowances</td><td>₹22,000</td></tr><tr><td>Deductions (as computed by payroll)</td><td>— ₹0</td></tr><tr><td><b>Net pay</b></td><td><b>₹22,000</b></td></tr></tbody></table>`),
+ approve:v=>{const a=H.appr.find(x=>x.id==+v);H.appr=H.appr.filter(x=>x.id!=+v);if(a.doctor){H.khanOff=true;H.mails.unshift({dir:'out',box:'appointments',from:'appointments@',subj:'Change to your appointment on Fri 2 Jan',snip:'Dr. S. Khan is unavailable that evening. Choose a new time or see Dr. A. Rao.',link:'3 bookings affected',t:'now'});toast('Approved. Evening slots on 2 Jan closed, website notice added, 3 patients emailed from appointments@ (simulated)')}else toast('Approved');renderHR()},
+ reject:v=>{H.appr=H.appr.filter(x=>x.id!=+v);toast('Declined. The staff member is notified in the app');renderHR()},
+ revoke:()=>{const r=H.staff.find(x=>x.n==='Ramesh');if(r)r.st='Access removed';toast('Logins disabled: staff app, reception desk, email alias forwarding. Recorded in the audit log.');renderHR()},
+ apply:v=>modal('Apply · '+H.jobs[+v].t,`<form id="applyForm" data-v="${v}"><div class="grid g2"><div class="field"><label for="ap-n">Full name</label><input id="ap-n" value="Rekha T." required></div><div class="field"><label for="ap-m">Mobile</label><input id="ap-m" value="98490 11223" required></div><div class="field"><label for="ap-e">Email</label><input id="ap-e" type="email" value="rekha.t@example.com" required></div><div class="field"><label for="ap-r">${H.jobs[+v].k==='doctor'?'Medical council registration no.':H.jobs[+v].k==='nurse'?'Nursing council registration no.':'Languages'}</label><input id="ap-r"></div></div><div class="field"><label for="ap-cv">CV (PDF)</label><input id="ap-cv" type="file" accept="application/pdf"></div><label class="opt"><input type="checkbox" required> <span class="small">I agree that the clinic stores my application for 6 months to consider me for this role.</span></label><div class="actions"><button class="btn">Send application</button></div></form>`),
+ advance:v=>{const c=H.cand[+v];c.s=Math.min(4,c.s+1);if(c.s===3){modal('Offer letter · '+c.n,mailPreview('Offer of employment · '+c.j+' – Ruby Health Care Center',`<p>Dear ${esc(c.n)},</p><p>We are pleased to offer you the role of <b>${esc(c.j)}</b>. Your offer letter is attached, generated from the clinic's template.</p><p>Please reply to accept by 5 January.</p>`).replace('info@rubyhealthcarecenter.com','careers@rubyhealthcarecenter.com'))}else toast(c.n+' moved to '+STAGES[c.s]);renderCareers()},
+ interview:v=>{const c=H.cand[+v];c.s=2;H.mails.unshift({dir:'out',box:'careers',from:'careers@',subj:'Interview invitation · '+c.j,snip:'Monday 29 Dec at 11:00 at the clinic.',link:'Applicant · '+c.n,t:'now'});toast('Interview invitation sent from careers@ (simulated)');renderCareers()},
+ box:v=>{H.box=v;renderMessages()},
+ openmail:v=>{const m=H.mails[+v];modal(m.subj,`<p class="small muted">${m.dir==='in'?'From '+esc(m.from):'Sent from '+esc(BOX[m.box][0])} · ${esc(m.t)} · Filed under <b>${esc(m.link)}</b></p><div class="notice">${esc(m.snip)}</div>${m.dir==='in'?`<form id="replyForm"><div class="field" style="margin-top:12px"><label for="rp">Reply as ${esc(BOX[m.box][0].split(' ')[0])}</label><textarea id="rp">${m.box==='appointments'?'Yes, 11:00 works. Your token stays the same.':'Thank you for writing to us.'}</textarea></div><div class="actions"><button class="btn">Send reply</button></div></form>`:''}`)},
+ compose:()=>modal('New message',`<form id="composeForm"><div class="grid g2"><div class="field"><label for="cp-f">From</label><select id="cp-f"><option>appointments@rubyhealthcarecenter.com</option><option>info@rubyhealthcarecenter.com</option><option>accounts@rubyhealthcarecenter.com</option><option>careers@rubyhealthcarecenter.com</option></select></div><div class="field"><label for="cp-t">To</label><input id="cp-t" value="Patient: Lakshmi Iyer (RHC031)"></div></div><div class="field"><label for="cp-s">Subject</label><input id="cp-s" value="Your test results are ready"></div><div class="field"><label for="cp-b">Message</label><textarea id="cp-b">Please visit the clinic or log in to see your report.</textarea></div><p class="small muted">Keep medical details out of email; point patients to the secure portal.</p><div class="actions"><button class="btn">Send</button></div></form>`)
+});
+document.addEventListener('submit',e=>{const f=e.target;const ids=['missForm','leaveForm','applyForm','replyForm','composeForm'];if(!ids.includes(f.id))return;e.preventDefault();e.stopImmediatePropagation();
+ if(f.id==='missForm'){H.appr.push({id:Date.now(),who:'Priya',what:'Missed punch · '+$('#ms-d').value});toast('Sent to HR for approval')}
+ if(f.id==='leaveForm'){H.appr.push({id:Date.now(),who:'Priya',what:$('#lv-t').value+' leave · '+$('#lv-d').value});toast('Leave request sent to HR')}
+ if(f.id==='applyForm'){const j=H.jobs[+f.dataset.v];H.cand.push({n:$('#ap-n').value,j:j.t.split(' (')[0],s:0});H.mails.unshift({dir:'in',box:'careers',from:$('#ap-e').value,subj:'Application: '+j.t,snip:'Applied through the careers page.',link:'Applicant · '+$('#ap-n').value,t:'now'});toast('Application received. An acknowledgement goes from careers@ (simulated)');renderCareers()}
+ if(f.id==='replyForm'){toast('Reply sent and filed with the record (simulated)')}
+ if(f.id==='composeForm'){const from=$('#cp-f').value.split('@')[0];H.mails.unshift({dir:'out',box:from,from:from+'@',subj:$('#cp-s').value,snip:$('#cp-b').value,link:$('#cp-t').value,t:'now'});toast('Sent from '+from+'@ (simulated)');renderMessages()}
+ dlg.close()},true);
+setInterval(()=>{if(!$('#v-staff').hidden)qrDraw()},60000);
+if(['staff','hr','careers','messages'].includes(location.hash.slice(1)))go(location.hash.slice(1));
+
 }
 </script>
+
+
 </body>
 </html>

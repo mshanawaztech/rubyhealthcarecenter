@@ -133,6 +133,15 @@ Order agreed on 25 Dec 2026: run the clinic day from the portal first (reception
 | **v2.8 Promotions** | Promo codes and first-visit discounts (see section 7), referral tracking |
 | **v2.9 Telecaller** | Phone booking console, payment links, call log, follow-up reminders |
 | **v2.10 ABDM** | Register as a Health Information Provider so prescriptions and reports also reach the patient's ABHA app |
+| **v2.11 Messages hub** | All clinic email in the portal: the app sends from the right address (`appointments@` bookings and reminders, `info@` call-backs and enquiries, `accounts@` receipts, payslips and HR, optional `careers@`), reads the shared Zoho inbox in the background and files each reply against the patient, booking, applicant or staff member; compose with a chosen sender; no medical details in email |
+| **v2.12 Staff attendance, roster and leave** | QR check-in/out at the clinic (no biometrics), shift roster (doctor rosters set online booking capacity), missed-punch and leave requests with approval, holiday calendar; approved doctor leave closes slots, shows a website notice and emails affected patients |
+| **v2.13 Careers and onboarding** | Public job posts (Google job search markup), applications with private CV storage deleted after 6 months, hiring pipeline, interview invitations, offer letters from the clinic template, registration checks (medical / nursing council), joining checklist, same-day access removal on exit |
+| **v2.14 Payroll handoff and compliance** | Pay models (fixed, per consultation from completed visits, revenue share); monthly export to Zoho Payroll (or the CA), payslips back to the staff app; bank bulk-payment file; licence and certificate expiry reminders; headcount thresholds (e.g. ESI) flagged for the CA; HR data restricted to an HR-admin role with view logging |
+
+**Quick wins alongside the releases:** call-back inbox with status, nightly summary email to the owner, uptime alerts, weekly off-server backup copy, deploy retry on SSH timeouts, live wait time on the website (with v2.1).
+
+**Build order:** finish v2.0 → v2.1 monitor (+ live wait time) → v2.2 doctor desk → v2.12 roster and doctor leave (booking needs it) → v2.3 online booking → v2.11 messages hub → v2.4 payments → v2.13 careers → v2.14 payroll → v2.5–v2.10.
+
 
 #### Digital orders rules (v2.6)
 
@@ -363,6 +372,8 @@ Dates move with the opening date and how much time is available each week; revie
 - [ ] Spelling of the name: "Ruby Health Care Center" (letterhead) vs `rubyhealthcarecenter.com` (domain); pick one for all materials
 - [ ] Start KYC with Razorpay, Cashfree and PhonePe PG, and SMS DLT registration (sender ID + templates)
 - [ ] Approve the Ask Ruby FAQ answers (timings, fees, test preparation)
+- [ ] Staff count for year one, and how doctors are paid (fixed, per consultation, revenue share)
+- [ ] Check whether `careers@` / `hr@` aliases fit the Zoho plan; decide Zoho Payroll or the CA for salaries
 - [ ] Legal review: offer letter / stamp-paper agreement, privacy policy, discount wording
 
 For a complete clickable review of the public website and Phase 2 operational roles, open `prototype/index.html` or follow [prototype/README.md](prototype/README.md). The prototype uses sample data and does not perform real identity verification or store patient information.

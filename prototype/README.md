@@ -32,3 +32,7 @@ The monitor intentionally displays only a token and the patient's first name plu
 - Partner view: what a pharmacy, lab or X-ray centre sees through its secure link; mark received and ready, upload results
 - Admin: partner directory and the consent and sharing log
 - "Ask Ruby" clinic assistant (scripted in the prototype): timings, fees, booking, test preparation, reading a prescription, emergency guidance; no diagnosis or doses
+- Staff app: QR check-in and check-out, my roster, leave requests, payslips, registrations and certificate expiry
+- HR and payroll: today's attendance, approvals (doctor leave closes booking slots and emails patients), weekly roster, payroll handoff to Zoho Payroll with three doctor pay models, compliance tracker, joining and exit with one-click access removal
+- Careers: public job board, application with CV and retention consent, hiring pipeline, interview invitations and offer letters from careers@
+- Messages: every clinic address (appointments@, info@, accounts@, careers@) in one inbox and outbox, each message filed against its patient, booking, applicant or staff member
