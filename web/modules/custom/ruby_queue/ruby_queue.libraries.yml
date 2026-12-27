@@ -6,4 +6,12 @@ reception:
     js/reception.js: {}
   dependencies:
     - core/drupal
+    - core/drupalSettings
+    - core/once
+idle:
+  js:
+    js/idle.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
     - core/once

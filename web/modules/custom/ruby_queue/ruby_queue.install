@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for Ruby Queue.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Field\BaseFieldDefinition;
+
+/**
+ * Adds the privacy-notice consent date to patient records.
+ */
+function ruby_queue_update_11001(): string {
+  $field = BaseFieldDefinition::create('timestamp')
+    ->setLabel(t('Privacy notice accepted'))
+    ->setDescription(t('When the patient was shown the privacy notice and agreed to their details being kept for their care.'));
+  \Drupal::entityDefinitionUpdateManager()
+    ->installFieldStorageDefinition('privacy_consent', 'ruby_patient', 'ruby_queue', $field);
+  return 'Added the privacy consent date to patient records.';
+}

@@ -1,0 +1,31 @@
+ruby_queue.settings:
+  type: config_object
+  label: 'Reception queue settings'
+  mapping:
+    idle_logout_minutes:
+      type: integer
+      label: 'Sign staff out after this many minutes without activity (0 turns it off)'
+    patients_per_doctor_hour:
+      type: integer
+      label: 'Patients per doctor per hour'
+    shifts:
+      type: mapping
+      label: 'OPD shifts'
+      mapping:
+        morning:
+          type: ruby_queue.shift
+          label: 'Morning OPD'
+        evening:
+          type: ruby_queue.shift
+          label: 'Evening OPD'
+
+ruby_queue.shift:
+  type: mapping
+  label: 'Shift'
+  mapping:
+    hours:
+      type: float
+      label: 'Consulting hours'
+    doctors:
+      type: integer
+      label: 'Doctors on duty'

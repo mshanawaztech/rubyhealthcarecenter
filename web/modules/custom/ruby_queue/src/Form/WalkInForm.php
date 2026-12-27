@@ -121,12 +121,26 @@ final class WalkInForm extends FormBase {
       '#options' => ['f' => $this->t('Female'), 'm' => $this->t('Male'), 'o' => $this->t('Other')],
     ];
 
+    $form['privacy_consent'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('The patient has been shown the <a href=":url" target="_blank">privacy notice</a> and agrees to their details being kept for their care.', [
+        ':url' => Url::fromUserInput('/privacy-policy')->toString(),
+      ]),
+      '#description' => $this->t('Needed once for each patient. Returning patients who already agreed are not asked again.'),
+    ];
+
     $form['visit'] = ['#type' => 'fieldset', '#title' => $this->t('3. Visit')];
     $form['visit']['shift'] = [
       '#type' => 'select',
       '#title' => $this->t('Shift'),
       '#options' => ['morning' => $this->t('Morning OPD'), 'evening' => $this->t('Evening OPD')],
       '#default_value' => $this->queue->currentShift(),
+      '#description' => $this->t('Booked so far: morning @m of @mc, evening @e of @ec.', [
+        '@m' => $this->queue->shiftCount($this->queue->today(), 'morning'),
+        '@mc' => $this->queue->capacity('morning'),
+        '@e' => $this->queue->shiftCount($this->queue->today(), 'evening'),
+        '@ec' => $this->queue->capacity('evening'),
+      ]),
     ];
     $form['visit']['visit_type'] = [
       '#type' => 'select',
@@ -148,8 +162,8 @@ final class WalkInForm extends FormBase {
     ];
     $form['visit']['squeeze_in'] = [
       '#type' => 'checkbox',
-      '#title' => $this->t('Squeeze-in: the hour is already full'),
-      '#description' => $this->t('The patient goes to the end of the queue. Recorded under your name.'),
+      '#title' => $this->t('Squeeze-in: add beyond the normal pool'),
+      '#description' => $this->t('The patient goes to the end of the queue. Recorded under your name. Once a shift is full this is set automatically.'),
     ];
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [
@@ -193,8 +207,16 @@ final class WalkInForm extends FormBase {
     if (($form_state->getTriggeringElement()['#submit'] ?? NULL) === ['::find']) {
       return;
     }
-    if ((string) ($form_state->getValue('patient_choice') ?? 'new') !== 'new') {
+    $choice = (string) ($form_state->getValue('patient_choice') ?? 'new');
+    if ($choice !== 'new') {
+      $patient = $this->entityTypeManager->getStorage('ruby_patient')->load($choice);
+      if ($patient instanceof Patient && !$patient->get('privacy_consent')->value && !$form_state->getValue('privacy_consent')) {
+        $form_state->setErrorByName('privacy_consent', $this->t('This patient has not agreed to the privacy notice yet. Show it to them and tick the box.'));
+      }
       return;
+    }
+    if (!$form_state->getValue('privacy_consent')) {
+      $form_state->setErrorByName('privacy_consent', $this->t('Show the patient the privacy notice and tick the box before registering them.'));
     }
     if (trim((string) $form_state->getValue('first_name')) === '') {
       $form_state->setErrorByName('first_name', $this->t("Enter the patient's first name."));
@@ -212,7 +234,11 @@ final class WalkInForm extends FormBase {
     $choice = (string) ($form_state->getValue('patient_choice') ?? 'new');
     $storage = $this->entityTypeManager->getStorage('ruby_patient');
     if ($choice !== 'new' && ($patient = $storage->load($choice)) instanceof Patient) {
-      // Returning patient: nothing to change on their record.
+      // Returning patient: only record consent if it was missing.
+      if (!$patient->get('privacy_consent')->value && $form_state->getValue('privacy_consent')) {
+        $patient->set('privacy_consent', $this->getRequest()->server->get('REQUEST_TIME'));
+        $patient->save();
+      }
     }
     else {
       $age = $form_state->getValue('age');
@@ -222,6 +248,7 @@ final class WalkInForm extends FormBase {
         'mobile' => Patient::normaliseMobile((string) $form_state->getValue('mobile')),
         'birth_year' => $age === '' || $age === NULL ? NULL : (int) date('Y') - (int) $age,
         'sex' => $form_state->getValue('sex') ?: NULL,
+        'privacy_consent' => $this->getRequest()->server->get('REQUEST_TIME'),
       ]);
     }
     try {
@@ -235,6 +262,12 @@ final class WalkInForm extends FormBase {
         '@name' => $patient->label(),
         '@token' => $visit->get('token')->value,
       ]));
+      if ($visit->get('squeeze_in')->value && !$form_state->getValue('squeeze_in')) {
+        $this->messenger()->addWarning($this->t('The @shift shift is full, so @token was added as a squeeze-in at the end of the queue.', [
+          '@shift' => $visit->get('shift')->value,
+          '@token' => $visit->get('token')->value,
+        ]));
+      }
       $form_state->setRedirect('ruby_queue.reception');
     }
     catch (\RuntimeException $e) {

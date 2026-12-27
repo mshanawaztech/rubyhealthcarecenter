@@ -75,6 +75,7 @@ final class ReceptionController extends ControllerBase {
         $this->stat($this->t('Called / with doctor'), $count(['called', 'with_doctor'])),
         $this->stat($this->t('Completed'), $count(['completed'])),
         $this->stat($this->t('No-show / cancelled'), $count(['no_show', 'cancelled'])),
+        $this->capacityStat($date, $this->queue->currentShift()),
       ],
     ];
 
@@ -333,6 +334,17 @@ final class ReceptionController extends ControllerBase {
    */
   private function stat($label, int $value): array {
     return ['#markup' => '<small>' . $label . '</small><strong>' . $value . '</strong>'];
+  }
+
+  /**
+   * Shows how full the current shift is, for example "Morning booked 12 / 40".
+   */
+  private function capacityStat(string $date, string $shift): array {
+    $label = $shift === 'morning' ? $this->t('Morning booked') : $this->t('Evening booked');
+    $used = $this->queue->shiftCount($date, $shift);
+    $cap = $this->queue->capacity($shift);
+    $class = $used >= $cap ? ' class="rq-full"' : '';
+    return ['#markup' => '<small>' . $label . '</small><strong' . $class . '>' . $used . ' / ' . $cap . '</strong>'];
   }
 
   /**

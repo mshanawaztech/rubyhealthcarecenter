@@ -81,3 +81,10 @@ ruby_queue.audit:
   options:
     _admin_route: TRUE
     no_cache: TRUE
+ruby_queue.settings:
+  path: '/admin/config/system/ruby-queue'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\SettingsForm'
+    _title: 'Reception queue settings'
+  requirements:
+    _permission: 'administer ruby queue'

@@ -12,3 +12,8 @@ ruby_queue.audit:
   title: 'Queue audit log'
   route_name: ruby_queue.audit
   parent: ruby_queue.reception
+ruby_queue.settings:
+  title: 'Reception queue settings'
+  description: 'Patients per doctor-hour, shift hours and the staff idle sign-out.'
+  route_name: ruby_queue.settings
+  parent: system.admin_config_system

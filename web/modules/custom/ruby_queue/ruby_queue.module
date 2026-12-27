@@ -1,0 +1,41 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Ruby Queue.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Staff browsers reload after the idle limit, so the server signs them out
+ * and an unattended screen stops showing patient details.
+ */
+function ruby_queue_page_attachments(array &$attachments): void {
+  $config = \Drupal::config('ruby_queue.settings');
+  $attachments['#cache']['contexts'][] = 'user.roles:authenticated';
+  $attachments['#cache']['tags'][] = 'config:ruby_queue.settings';
+  $minutes = (int) ($config->get('idle_logout_minutes') ?? 15);
+  if (\Drupal::currentUser()->isAnonymous() || $minutes <= 0) {
+    return;
+  }
+  $attachments['#attached']['library'][] = 'ruby_queue/idle';
+  $attachments['#attached']['drupalSettings']['rubyIdle'] = ['minutes' => $minutes];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function ruby_queue_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['#cache']['contexts'][] = 'url.query_args:idle';
+  if (\Drupal::request()->query->get('idle')) {
+    $form['ruby_idle'] = [
+      '#markup' => '<div class="messages messages--status" role="status">' . t('You were signed out after a period without activity, to keep patient details private. Please sign in again.') . '</div>',
+      '#weight' => -100,
+    ];
+  }
+}

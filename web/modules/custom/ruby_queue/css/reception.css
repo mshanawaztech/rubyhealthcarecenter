@@ -22,3 +22,8 @@
 .rq-vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 16px; }
 .rq-date { margin-bottom: 12px; }
 .rq-stats li::marker { content: none; }
+
+/* Shift at or over capacity: new patients become squeeze-ins. */
+.rq-stats .rq-full {
+  color: #b45309;
+}

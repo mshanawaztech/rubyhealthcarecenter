@@ -6,12 +6,14 @@ namespace Drupal\Tests\ruby_queue\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\ruby_queue\Entity\Patient;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Tokens, status rules, patient search and the audit trail.
- *
- * @group ruby_queue
+ * Tokens, status rules, capacity, patient search and the audit trail.
  */
+#[Group('ruby_queue')]
+#[RunTestsInSeparateProcesses]
 final class QueueManagerTest extends KernelTestBase {
 
   /**
@@ -35,7 +37,36 @@ final class QueueManagerTest extends KernelTestBase {
     $this->installEntitySchema('ruby_patient');
     $this->installEntitySchema('ruby_visit');
     $this->installEntitySchema('ruby_visit_log');
+    $this->installConfig(['ruby_queue']);
     $this->queue = $this->container->get('ruby_queue.manager');
+  }
+
+  /**
+   * A full shift turns new patients into squeeze-ins and says so in the log.
+   */
+  public function testFullShiftAddsSqueezeIns(): void {
+    $this->config('ruby_queue.settings')
+      ->set('patients_per_doctor_hour', 2)
+      ->set('shifts.morning.hours', 1)
+      ->set('shifts.morning.doctors', 1)
+      ->save();
+    $this->assertSame(2, $this->queue->capacity('morning'));
+    $first = $this->queue->addToQueue($this->patient('Asha', '9876543210'), ['shift' => 'morning']);
+    $second = $this->queue->addToQueue($this->patient('Ravi', '9876500000'), ['shift' => 'morning']);
+    $third = $this->queue->addToQueue($this->patient('Sita', '9876511111'), ['shift' => 'morning']);
+    $this->assertFalse((bool) $first->get('squeeze_in')->value);
+    $this->assertFalse((bool) $second->get('squeeze_in')->value);
+    $this->assertTrue((bool) $third->get('squeeze_in')->value);
+    $this->assertSame(3, $this->queue->shiftCount($this->queue->today(), 'morning'));
+
+    // A cancellation frees a place again.
+    $this->queue->moveTo($first, 'cancelled');
+    $fourth = $this->queue->addToQueue($this->patient('Gita', '9876522222'), ['shift' => 'morning']);
+    $this->assertTrue((bool) $fourth->get('squeeze_in')->value, 'Still full: two places, two visits that are not cancelled.');
+
+    $logs = $this->container->get('entity_type.manager')->getStorage('ruby_visit_log')
+      ->loadByProperties(['visit' => $third->id(), 'action' => 'added']);
+    $this->assertSame('squeeze-in (shift full)', reset($logs)->get('details')->value);
   }
 
   /**
