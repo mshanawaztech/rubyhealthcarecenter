@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\ruby_queue;
 
 use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -43,6 +44,8 @@ final class QueueManager {
    *   The time service.
    * @param \Drupal\Core\Datetime\DateFormatterInterface $dateFormatter
    *   The date formatter.
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $configFactory
+   *   The config factory, for shift capacity.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -51,7 +54,32 @@ final class QueueManager {
     private readonly AccountProxyInterface $currentUser,
     private readonly TimeInterface $time,
     private readonly DateFormatterInterface $dateFormatter,
+    private readonly ConfigFactoryInterface $configFactory,
   ) {}
+
+  /**
+   * How many patients a shift can see: per doctor-hour x hours x doctors.
+   */
+  public function capacity(string $shift): int {
+    $config = $this->configFactory->get('ruby_queue.settings');
+    $per_hour = (int) ($config->get('patients_per_doctor_hour') ?? 10);
+    $hours = (float) ($config->get("shifts.$shift.hours") ?? 4);
+    $doctors = (int) ($config->get("shifts.$shift.doctors") ?? 1);
+    return (int) floor($per_hour * $hours * $doctors);
+  }
+
+  /**
+   * Visits already given to a shift on a day, not counting cancellations.
+   */
+  public function shiftCount(string $date, string $shift): int {
+    return (int) $this->entityTypeManager->getStorage('ruby_visit')->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('visit_date', $date)
+      ->condition('shift', $shift)
+      ->condition('status', 'cancelled', '<>')
+      ->count()
+      ->execute();
+  }
 
   /**
    * Today's clinic date as Y-m-d.
@@ -93,7 +121,8 @@ final class QueueManager {
    * @param \Drupal\ruby_queue\Entity\Patient $patient
    *   The patient, saved or new.
    * @param array $values
-   *   Visit values: shift, visit_type, source, squeeze_in.
+   *   Visit values: shift, visit_type, source, squeeze_in. When the shift is
+   *   already at capacity the visit becomes a squeeze-in automatically.
    *
    * @throws \RuntimeException
    *   When the token lock can't be taken (another desk is adding a patient).
@@ -111,6 +140,9 @@ final class QueueManager {
       if (!$patient->isNew() && ($existing = $this->activeVisitToday($patient))) {
         throw new \RuntimeException(sprintf('%s is already in today\'s queue as %s.', $patient->label(), $existing->get('token')->value));
       }
+      $shift = $values['shift'] ?? $this->currentShift();
+      $squeeze = !empty($values['squeeze_in']);
+      $auto = !$squeeze && $this->shiftCount($date, $shift) >= $this->capacity($shift);
       if ($patient->isNew()) {
         $patient->set('created_by', $this->currentUser->id());
         $patient->save();
@@ -129,11 +161,11 @@ final class QueueManager {
         'visit_date' => $date,
         'token_number' => $next,
         'token' => self::TOKEN_PREFIX . str_pad((string) $next, 3, '0', STR_PAD_LEFT),
-        'shift' => $values['shift'] ?? $this->currentShift(),
+        'shift' => $shift,
         'visit_type' => $values['visit_type'] ?? 'general',
         'source' => $values['source'] ?? 'walk_in',
         'status' => $values['status'] ?? 'arrived',
-        'squeeze_in' => !empty($values['squeeze_in']),
+        'squeeze_in' => $squeeze || $auto,
         'created_by' => $this->currentUser->id(),
       ]);
       $visit->save();
@@ -141,7 +173,14 @@ final class QueueManager {
     finally {
       $this->lock->release($lockName);
     }
-    $this->log($visit, 'added', '', $visit->status(), $visit->get('squeeze_in')->value ? 'squeeze-in' : (string) $visit->get('source')->value);
+    $details = (string) $visit->get('source')->value;
+    if ($auto) {
+      $details = 'squeeze-in (shift full)';
+    }
+    elseif ($squeeze) {
+      $details = 'squeeze-in';
+    }
+    $this->log($visit, 'added', '', $visit->status(), $details);
     return $visit;
   }
 

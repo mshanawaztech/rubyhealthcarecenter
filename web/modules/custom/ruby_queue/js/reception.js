@@ -26,6 +26,12 @@
             credentials: 'same-origin',
             cache: 'no-store',
           });
+          if (response.status === 401) {
+            // Signed out for inactivity: go to the sign-in page.
+            const out = await response.json();
+            window.location.assign(out.login || window.location.href);
+            return;
+          }
           if (!response.ok) {
             return;
           }

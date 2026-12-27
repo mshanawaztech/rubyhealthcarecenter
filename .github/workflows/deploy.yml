@@ -48,11 +48,20 @@ jobs:
         env:
           TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}
         run: |
-          rsync -az --delete \
-            --exclude '.git' --exclude '.github' --exclude '.ddev' --exclude 'private/' \
-            --exclude 'web/sites/default/files/' \
-            --exclude 'web/sites/default/settings.local.php' \
-            -e "ssh -p ${{ secrets.SSH_PORT }}" ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$TARGET/
+          # Hostinger's SSH sometimes times out; rsync is safe to repeat.
+          for attempt in 1 2 3; do
+            if rsync -az --delete --timeout=60 \
+              --exclude '.git' --exclude '.github' --exclude '.ddev' --exclude 'private/' \
+              --exclude 'web/sites/default/files/' \
+              --exclude 'web/sites/default/settings.local.php' \
+              -e "ssh -p ${{ secrets.SSH_PORT }} -o ConnectTimeout=20 -o ServerAliveInterval=15" \
+              ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$TARGET/; then
+              exit 0
+            fi
+            echo "rsync attempt $attempt failed; retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
+          exit 1
       - name: Run Drupal deploy
         env:
           TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}

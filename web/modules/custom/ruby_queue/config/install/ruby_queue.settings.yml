@@ -1,0 +1,9 @@
+idle_logout_minutes: 15
+patients_per_doctor_hour: 10
+shifts:
+  morning:
+    hours: 4.0
+    doctors: 1
+  evening:
+    hours: 4.0
+    doctors: 1

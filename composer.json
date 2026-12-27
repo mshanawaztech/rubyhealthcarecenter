@@ -23,8 +23,9 @@
     "drush/drush": "^13"
   },
   "require-dev": {
-    "drupal/coder": "^8.3.25",
-    "dealerdirect/phpcodesniffer-composer-installer": "^1.1"
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.1",
+    "drupal/coder": "^9.0",
+    "drupal/core-dev": "^11.5"
   },
   "minimum-stability": "stable",
   "prefer-stable": true,
@@ -34,7 +35,10 @@
       "dealerdirect/phpcodesniffer-composer-installer": true,
       "drupal/core-composer-scaffold": true,
       "drupal/core-project-message": true,
-      "symfony/runtime": true
+      "php-http/discovery": true,
+      "phpstan/extension-installer": true,
+      "symfony/runtime": true,
+      "tbachert/spi": true
     },
     "sort-packages": true
   },
