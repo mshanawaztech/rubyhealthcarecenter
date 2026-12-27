@@ -12,11 +12,15 @@ declare(strict_types=1);
 
 use Drupal\Core\Session\UserSession;
 
+// Pages for one visit need a real visit; a missing one reads as "no access".
+$visit_ids = \Drupal::entityQuery('ruby_visit')->accessCheck(FALSE)->range(0, 1)->execute();
+$visit = $visit_ids ? (int) reset($visit_ids) : NULL;
+
 $routes = [
   'ruby_queue.reception' => [],
   'ruby_queue.walkin' => [],
-  'ruby_queue.vitals' => ['ruby_visit' => 1],
-  'ruby_queue.payment' => ['ruby_visit' => 1],
+  'ruby_queue.vitals' => ['ruby_visit' => $visit],
+  'ruby_queue.payment' => ['ruby_visit' => $visit],
   'ruby_queue.collection' => [],
   'ruby_queue.audit' => [],
   'ruby_queue.settings' => [],
@@ -46,6 +50,9 @@ foreach ($expected as $role => $want) {
   $i = 0;
   foreach ($routes as $name => $params) {
     try {
+      if (array_key_exists('ruby_visit', $params) && $params['ruby_visit'] === NULL) {
+        throw new \RuntimeException('No visit to test with.');
+      }
       $router->getRouteByName($name);
       $ok = $access->checkNamedRoute($name, $params, $account);
     }
@@ -68,4 +75,4 @@ foreach (array_keys($routes) as $i => $name) {
   printf("%d = %s\n", $i + 1, $name);
 }
 print $failures ? "\n$failures UNEXPECTED (marked !)\n" : "\nAll roles match what they should see.\n";
-print "? = page not found on this site (or no visit with id 1 yet).\n";
+print $visit ? "Visit pages checked with visit $visit.\n" : "? = no visits on this site yet, so the vitals and payment pages were not checked.\n";
