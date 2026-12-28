@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\ruby_clinic\Kernel;
 
+use Drupal\Core\Test\AssertMailTrait;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\ruby_clinic\Entity\Consultation;
 use Drupal\ruby_queue\Entity\Patient;
@@ -19,6 +20,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[RunTestsInSeparateProcesses]
 final class ClinicalRecordsTest extends KernelTestBase {
 
+  use AssertMailTrait;
   use UserCreationTrait;
 
   /**
@@ -62,6 +64,8 @@ final class ClinicalRecordsTest extends KernelTestBase {
       $this->installEntitySchema($type);
     }
     $this->installConfig(['ruby_queue', 'ruby_clinic']);
+    // Patient links are real URLs, so the routes must exist.
+    $this->container->get('router.builder')->rebuild();
     // User 1 is created first, so the doctor is an ordinary account.
     $this->createUser();
     $this->setCurrentUser($this->createUser(['access doctor desk', 'record consultations', 'view clinical records']));
@@ -143,6 +147,64 @@ final class ClinicalRecordsTest extends KernelTestBase {
     $this->records->save($consultation, ['diagnosis' => 'Viral fever'], TRUE);
     $this->container->get('entity_type.manager')->getAccessControlHandler('ruby_consultation')->resetCache();
     $this->assertFalse($consultation->access('update', $doctor), 'Finished records are locked.');
+  }
+
+  /**
+   * Finishing creates a link and code; only the right code opens it.
+   */
+  public function testPatientLink(): void {
+    $consultation = $this->records->forVisit($this->visitWithDoctor(), TRUE);
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], FALSE);
+    $this->assertSame('', $this->records->linkUrl($consultation), 'Drafts have no patient link.');
+
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], TRUE);
+    $consultation = Consultation::load($consultation->id());
+    $token = (string) $consultation->get('link_token')->value;
+    $code = (string) $consultation->get('link_code')->value;
+    $this->assertGreaterThanOrEqual(40, strlen($token));
+    $this->assertMatchesRegularExpression('/^\d{6}$/', $code);
+    $this->assertSame($consultation->id(), $this->records->findByToken($token)?->id());
+    $this->assertNull($this->records->findByToken($token . 'x'));
+
+    $wrong = $code === '000000' ? '111111' : '000000';
+    $this->assertFalse($this->records->checkLinkCode($consultation, $wrong, '10.0.0.1'));
+    $this->assertTrue($this->records->checkLinkCode($consultation, $code, '10.0.0.1'));
+    $this->assertTrue($this->records->checkLinkCode($consultation, substr($code, 0, 3) . ' ' . substr($code, 3), '10.0.0.1'), 'Spaces are ignored.');
+
+    // Five wrong codes from one address lock that address out for an hour.
+    for ($i = 0; $i < 4; $i++) {
+      $this->records->checkLinkCode($consultation, $wrong, '10.0.0.1');
+    }
+    $this->assertFalse($this->records->linkAttemptAllowed($consultation, '10.0.0.1'));
+    $this->assertTrue($this->records->linkAttemptAllowed($consultation, '10.0.0.2'));
+
+    // An expired link no longer opens.
+    $consultation->set('link_until', $this->container->get('datetime.time')->getRequestTime() - 1)->save();
+    $this->assertNull($this->records->findByToken($token));
+  }
+
+  /**
+   * The email has the link only: no code, no medical details.
+   */
+  public function testLinkEmailHasNoMedicalDetails(): void {
+    $visit = $this->visitWithDoctor();
+    $visit->patient()->set('email', 'asha@example.com')->save();
+    $consultation = $this->records->forVisit($visit, TRUE);
+    $this->records->save($consultation, [
+      'diagnosis' => 'Hypertension stage 1',
+      'medicines' => [['name' => 'Amlodipine 5 mg', 'dose' => '1-0-0', 'when' => '', 'days' => '30', 'note' => '']],
+    ], TRUE);
+    $consultation = Consultation::load($consultation->id());
+
+    $mails = $this->getMails(['id' => 'ruby_clinic_prescription_link']);
+    $this->assertCount(1, $mails);
+    $mail = reset($mails);
+    $this->assertSame('asha@example.com', $mail['to']);
+    $this->assertStringContainsString('appointments@rubyhealthcarecenter.com', $mail['headers']['From']);
+    $this->assertStringContainsString((string) $consultation->get('link_token')->value, $mail['body']);
+    $this->assertStringNotContainsString((string) $consultation->get('link_code')->value, $mail['body']);
+    $this->assertStringNotContainsString('Hypertension', $mail['body']);
+    $this->assertStringNotContainsString('Amlodipine', $mail['body']);
   }
 
   /**

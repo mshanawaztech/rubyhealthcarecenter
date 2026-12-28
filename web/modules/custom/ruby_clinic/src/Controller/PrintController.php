@@ -76,31 +76,10 @@ final class PrintController extends ControllerBase {
       return new Response('This consultation is not finished yet.', 404, ['Cache-Control' => 'no-store, private']);
     }
     $this->records->logView($ruby_consultation, 'printed');
-    $body = '';
-    foreach (['complaint' => 'Complaint', 'findings' => 'Findings', 'diagnosis' => 'Diagnosis'] as $field => $label) {
-      $value = trim((string) $ruby_consultation->get($field)->value);
-      if ($value !== '') {
-        $body .= '<p><b>' . $label . ':</b> ' . nl2br(Html::escape($value)) . '</p>';
-      }
-    }
-    $rows = '';
-    foreach ($ruby_consultation->medicines() as $i => $item) {
-      $rows .= '<tr><td>' . ($i + 1) . '</td><td><b>' . Html::escape($item['name']) . '</b>'
-        . ($item['note'] !== '' ? '<br><small>' . Html::escape($item['note']) . '</small>' : '')
-        . '</td><td>' . Html::escape($item['dose']) . '</td><td>' . Html::escape($item['when']) . '</td><td>'
-        . Html::escape($item['days'] !== '' ? $item['days'] . ' days' : '') . '</td></tr>';
-    }
-    if ($rows !== '') {
-      $body .= '<h2>℞</h2><table class="rx"><thead><tr><th>#</th><th>Medicine</th><th>Dose</th><th>When</th><th>For</th></tr></thead><tbody>' . $rows . '</tbody></table>';
-    }
-    if ($advice = trim((string) $ruby_consultation->get('advice')->value)) {
-      $body .= '<p><b>Advice:</b> ' . nl2br(Html::escape($advice)) . '</p>';
-    }
-    if ($date = $ruby_consultation->get('follow_up')->value) {
-      $body .= '<p><b>Follow-up:</b> ' . Html::escape(date('l, j F Y', strtotime($date))) . '</p>';
-    }
-    if ($corrections = trim((string) $ruby_consultation->get('corrections')->value)) {
-      $body .= '<p class="corr"><b>Corrections:</b><br>' . nl2br(Html::escape($corrections)) . '</p>';
+    $body = $this->records->prescriptionBody($ruby_consultation);
+    $link = $this->records->linkUrl($ruby_consultation);
+    if ($link !== '') {
+      $body .= '<p class="link">View online: <b>' . Html::escape($link) . '</b><br>Code: <b>' . Html::escape((string) $ruby_consultation->get('link_code')->value) . '</b> (keep this slip; the link needs the code)</p>';
     }
     $when = (int) ($ruby_consultation->get('finished')->value ?: $ruby_consultation->get('created')->value);
     return $this->page($visit, (int) $ruby_consultation->get('doctor')->target_id, $when, $body, 'Prescription');

@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Ruby Clinic.
+ */
+
+declare(strict_types=1);
+
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_mail().
+ *
+ * The prescription email carries only the link. The 6-digit code is on the
+ * printed slip, and no medical details are ever put in an email.
+ */
+function ruby_clinic_mail(string $key, array &$message, array $params): void {
+  if ($key !== 'prescription_link') {
+    return;
+  }
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $sender = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['from'] = $from;
+    $message['headers']['From'] = $sender;
+    $message['headers']['Sender'] = $from;
+    $message['headers']['Reply-to'] = $from;
+  }
+  $name = trim((string) ($params['name'] ?? ''));
+  $message['subject'] = t('Your prescription from Ruby Health Care Center');
+  $message['body'][] = t('Hello @name,', ['@name' => $name !== '' ? $name : 'there']);
+  $message['body'][] = t('Your prescription from today\'s visit is ready to view online:');
+  $message['body'][] = (string) ($params['url'] ?? '');
+  $message['body'][] = t('Open it with the 6-digit code printed on the prescription slip you received at the clinic. The link works until @date.', ['@date' => $params['until'] ?? '']);
+  $message['body'][] = t('For your privacy this email contains no medical details. If you did not visit Ruby Health Care Center, please ignore it.');
+  $message['body'][] = t('Ruby Health Care Center, Gachibowli');
+}

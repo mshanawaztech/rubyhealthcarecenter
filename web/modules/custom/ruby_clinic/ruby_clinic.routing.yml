@@ -67,3 +67,15 @@ ruby_clinic.settings:
     _title: 'Medicine list and prescriptions'
   requirements:
     _permission: 'administer ruby clinic'
+ruby_clinic.patient_link:
+  path: '/rx/{token}'
+  defaults:
+    _form: '\Drupal\ruby_clinic\Form\PatientLinkForm'
+    _title: 'Your prescription'
+  requirements:
+    # Public on purpose: the patient has no account. Nothing is shown without
+    # the 6-digit code, and wrong codes are limited (PatientLinkForm).
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{20,64}'
+  options:
+    no_cache: TRUE

@@ -109,6 +109,12 @@ final class WalkInForm extends FormBase {
       '#description' => $this->t('10 digits, for example 98765 43210.'),
       '#default_value' => $form_state->get('search_mobile') ?? '',
     ];
+    $form['new']['email'] = [
+      '#type' => 'email',
+      '#title' => $this->t('Email (optional)'),
+      '#description' => $this->t('Only for sending the prescription link. No medical details are ever emailed.'),
+      '#maxlength' => 254,
+    ];
     $form['new']['age'] = [
       '#type' => 'number',
       '#title' => $this->t('Age (years)'),
@@ -248,6 +254,7 @@ final class WalkInForm extends FormBase {
         'mobile' => Patient::normaliseMobile((string) $form_state->getValue('mobile')),
         'birth_year' => $age === '' || $age === NULL ? NULL : (int) date('Y') - (int) $age,
         'sex' => $form_state->getValue('sex') ?: NULL,
+        'email' => trim((string) $form_state->getValue('email')) ?: NULL,
         'privacy_consent' => $this->getRequest()->server->get('REQUEST_TIME'),
       ]);
     }

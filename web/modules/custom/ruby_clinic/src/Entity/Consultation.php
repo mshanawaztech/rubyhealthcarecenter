@@ -83,6 +83,28 @@ final class Consultation extends ContentEntityBase {
   }
 
   /**
+   * The patient's prescription link: token, 6-digit code and expiry.
+   *
+   * Kept in one place so the update hook installs exactly these fields.
+   *
+   * @return \Drupal\Core\Field\BaseFieldDefinition[]
+   *   Keyed by field name.
+   */
+  public static function linkFields(): array {
+    return [
+      'link_token' => BaseFieldDefinition::create('string')
+        ->setLabel(t('Patient link token'))
+        ->setSetting('max_length', 64),
+      'link_code' => BaseFieldDefinition::create('string')
+        ->setLabel(t('Patient link code'))
+        ->setDescription(t('6 digits, printed on the prescription; needed with the link.'))
+        ->setSetting('max_length', 6),
+      'link_until' => BaseFieldDefinition::create('timestamp')
+        ->setLabel(t('Patient link expires')),
+    ];
+  }
+
+  /**
    * {@inheritdoc}
    */
   public static function baseFieldDefinitions(EntityTypeInterface $entity_type): array {
@@ -122,6 +144,7 @@ final class Consultation extends ContentEntityBase {
     $fields['corrections'] = BaseFieldDefinition::create('string_long')
       ->setLabel(t('Correction notes'))
       ->setDescription(t('Dated notes added after the consultation was finished. Never edited.'));
+    $fields += self::linkFields();
     $fields['created'] = BaseFieldDefinition::create('created')->setLabel(t('Started'));
     $fields['changed'] = BaseFieldDefinition::create('changed')->setLabel(t('Changed'));
     return $fields;

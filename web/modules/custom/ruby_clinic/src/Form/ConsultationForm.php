@@ -205,6 +205,7 @@ final class ConsultationForm extends FormBase {
     $form['record'] = $this->records->summary($consultation, 'doctor desk, finished consultation');
     $form['record']['#open'] = TRUE;
     $form['record']['#title'] = $this->t('This consultation (finished)');
+    $form['link'] = $this->linkSection($consultation);
     $form['correction'] = [
       '#type' => 'textarea',
       '#title' => $this->t('Add a correction note'),
@@ -229,6 +230,55 @@ final class ConsultationForm extends FormBase {
       '#url' => Url::fromRoute('ruby_clinic.desk'),
     ];
     return $form;
+  }
+
+  /**
+   * The patient's online copy: link, code, and sending it by email.
+   */
+  private function linkSection(Consultation $consultation): array {
+    $section = [
+      '#type' => 'details',
+      '#title' => $this->t("Patient's online copy"),
+      '#open' => TRUE,
+    ];
+    $url = $this->records->linkUrl($consultation);
+    if ($url === '') {
+      $section['create'] = [
+        '#type' => 'submit',
+        '#value' => $this->t('Create a patient link'),
+        '#name' => 'create_link',
+        '#limit_validation_errors' => [],
+        '#submit' => ['::submitForm'],
+      ];
+      return $section;
+    }
+    $section['url'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Link (copy it into WhatsApp or SMS from the clinic phone)'),
+      '#value' => $url,
+      '#attributes' => ['readonly' => 'readonly'],
+      '#size' => 70,
+    ];
+    $section['code'] = [
+      '#markup' => '<p>' . $this->t('Code: <strong>@code</strong> (printed on the slip). Works until @date.', [
+        '@code' => (string) $consultation->get('link_code')->value,
+        '@date' => date('j M Y', (int) $consultation->get('link_until')->value),
+      ]) . '</p>',
+    ];
+    $section['email'] = [
+      '#type' => 'email',
+      '#title' => $this->t("Patient's email"),
+      '#default_value' => (string) $consultation->patient()?->get('email')->value,
+      '#description' => $this->t('The email has the link only, never the code or medical details. A new address is saved on the patient record.'),
+    ];
+    $section['send'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Email the link'),
+      '#name' => 'email_link',
+      '#limit_validation_errors' => [['email']],
+      '#submit' => ['::submitForm'],
+    ];
+    return $section;
   }
 
   /**
@@ -274,6 +324,9 @@ final class ConsultationForm extends FormBase {
     if ($button === 'correct' && trim((string) $form_state->getValue('correction')) === '') {
       $form_state->setErrorByName('correction', $this->t('Write the correction first.'));
     }
+    if ($button === 'email_link' && trim((string) $form_state->getValue('email')) === '') {
+      $form_state->setErrorByName('email', $this->t("Enter the patient's email first."));
+    }
   }
 
   /**
@@ -289,6 +342,26 @@ final class ConsultationForm extends FormBase {
     if ($button === 'correct') {
       $this->records->addCorrection($consultation, (string) $form_state->getValue('correction'));
       $this->messenger()->addStatus($this->t('Correction added.'));
+      return;
+    }
+    if ($button === 'create_link' && $consultation->isFinal()) {
+      $this->records->prepareLink($consultation);
+      $consultation->save();
+      $this->messenger()->addStatus($this->t('Patient link created. Print again to give the patient the code.'));
+      return;
+    }
+    if ($button === 'email_link' && $consultation->isFinal()) {
+      $email = trim((string) $form_state->getValue('email'));
+      $patient = $consultation->patient();
+      if ($patient && $patient->get('email')->value !== $email) {
+        $patient->set('email', $email)->save();
+      }
+      if ($this->records->sendLink($consultation, $email)) {
+        $this->messenger()->addStatus($this->t('Link emailed to @email.', ['@email' => $email]));
+      }
+      else {
+        $this->messenger()->addError($this->t('The email could not be sent. Copy the link and send it by WhatsApp instead.'));
+      }
       return;
     }
     if ($consultation->isFinal()) {

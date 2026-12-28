@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for Ruby Clinic.
+ */
+
+declare(strict_types=1);
+
+use Drupal\ruby_clinic\Entity\Consultation;
+
+/**
+ * Adds the patient prescription link (token, code, expiry) to consultations.
+ */
+function ruby_clinic_update_11001(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $added = [];
+  foreach (Consultation::linkFields() as $name => $field) {
+    if (!$manager->getFieldStorageDefinition($name, 'ruby_consultation')) {
+      $manager->installFieldStorageDefinition($name, 'ruby_consultation', 'ruby_clinic', $field);
+      $added[] = $name;
+    }
+  }
+  return $added ? 'Added: ' . implode(', ', $added) . '.' : 'Link fields already present.';
+}
+
+/**
+ * Adds the sender address and link lifetime to the clinical settings.
+ */
+function ruby_clinic_update_11002(): string {
+  $config = \Drupal::configFactory()->getEditable('ruby_clinic.settings');
+  if ($config->get('mail_from') === NULL) {
+    $config->set('mail_from', 'appointments@rubyhealthcarecenter.com');
+  }
+  if ($config->get('link_days') === NULL) {
+    $config->set('link_days', 90);
+  }
+  $config->save();
+  return 'Prescription link settings added.';
+}

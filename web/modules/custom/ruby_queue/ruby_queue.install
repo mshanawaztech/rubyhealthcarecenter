@@ -114,3 +114,18 @@ function ruby_queue_update_11007(): string {
   $manager->installEntityType($entity_type);
   return 'Installed attendance correction request storage.';
 }
+
+/**
+ * Adds an optional email address to patient records.
+ */
+function ruby_queue_update_11008(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  if ($manager->getFieldStorageDefinition('email', 'ruby_patient')) {
+    return 'Patient email already present.';
+  }
+  $field = BaseFieldDefinition::create('email')
+    ->setLabel(t('Email'))
+    ->setDescription(t('Optional. Used only to send links to the patient, never medical details.'));
+  $manager->installFieldStorageDefinition('email', 'ruby_patient', 'ruby_queue', $field);
+  return 'Added an optional email to patient records.';
+}
