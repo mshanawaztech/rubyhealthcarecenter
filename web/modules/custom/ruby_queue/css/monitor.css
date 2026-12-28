@@ -1,0 +1,122 @@
+/* Waiting-room screen: large type, readable from across the room. */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b3b3d;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.m {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 2vh;
+  height: 100%;
+  padding: 3vh 4vw;
+}
+.m-head {
+  display: flex;
+  align-items: baseline;
+  gap: 2vw;
+  font-size: 3vh;
+}
+.m-brand {
+  font-weight: 700;
+  flex: 1;
+}
+.m-shift {
+  opacity: 0.8;
+}
+.m-clock {
+  font-variant-numeric: tabular-nums;
+}
+.m-now h1,
+.m-next h2 {
+  margin: 0 0 1.5vh;
+  font-size: 3vh;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+.m-serving {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3vw;
+  align-items: center;
+}
+.m-token {
+  padding: 2vh 4vw;
+  border-radius: 3vh;
+  background: #0f5c5f;
+  font-size: 16vh;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.m-token.is-called {
+  background: #f4c430;
+  color: #1d1d1d;
+  animation: m-pulse 1.6s ease-in-out 4;
+}
+@keyframes m-pulse {
+  50% {
+    transform: scale(1.04);
+  }
+}
+.m-idle {
+  font-size: 6vh;
+  opacity: 0.7;
+}
+.m-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.m-list li {
+  padding: 1.2vh 2.5vw;
+  border-radius: 2vh;
+  background: rgb(255 255 255 / 12%);
+  font-size: 6vh;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.m-foot {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+  font-size: 3vh;
+}
+.m-foot span:first-child {
+  font-weight: 700;
+}
+.m-sound {
+  margin-left: auto;
+  padding: 1vh 2vw;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 1vh;
+  background: transparent;
+  color: #fff;
+  font-size: 2vh;
+  cursor: pointer;
+}
+.m-offline {
+  position: fixed;
+  right: 2vw;
+  bottom: 2vh;
+  padding: 1vh 2vw;
+  border-radius: 1vh;
+  background: #b45309;
+  font-size: 2.2vh;
+}
+.m-gone {
+  font-size: 4vh;
+  text-align: center;
+  align-self: center;
+}

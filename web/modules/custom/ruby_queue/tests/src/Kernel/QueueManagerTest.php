@@ -47,7 +47,8 @@ final class QueueManagerTest extends KernelTestBase {
   public function testFullShiftAddsSqueezeIns(): void {
     $this->config('ruby_queue.settings')
       ->set('patients_per_doctor_hour', 2)
-      ->set('shifts.morning.hours', 1)
+      ->set('shifts.morning.start', '09:00')
+      ->set('shifts.morning.end', '10:00')
       ->set('shifts.morning.doctors', 1)
       ->save();
     $this->assertSame(2, $this->queue->capacity('morning'));
@@ -67,6 +68,69 @@ final class QueueManagerTest extends KernelTestBase {
     $logs = $this->container->get('entity_type.manager')->getStorage('ruby_visit_log')
       ->loadByProperties(['visit' => $third->id(), 'action' => 'added']);
     $this->assertSame('squeeze-in (shift full)', reset($logs)->get('details')->value);
+  }
+
+  /**
+   * Capacity follows the shift's times and doctors.
+   */
+  public function testCapacityFromShiftTimes(): void {
+    // Defaults: 09:00 to 13:00, one doctor, 10 per doctor-hour.
+    $this->assertSame(40, $this->queue->capacity('morning'));
+    $this->config('ruby_queue.settings')
+      ->set('shifts.evening.start', '17:30')
+      ->set('shifts.evening.end', '20:00')
+      ->set('shifts.evening.doctors', 2)
+      ->save();
+    $this->assertSame(50, $this->queue->capacity('evening'));
+  }
+
+  /**
+   * The wait grows with the queue and shrinks with more doctors.
+   */
+  public function testWaitEstimate(): void {
+    $this->assertSame(8, $this->queue->averageConsultMinutes(), 'Uses the setting until 20 consultations are timed.');
+    foreach (['9876500011', '9876500012', '9876500013'] as $i => $mobile) {
+      $this->queue->addToQueue($this->patient('P' . $i, $mobile), ['shift' => 'morning']);
+    }
+    $today = $this->queue->today();
+    $this->assertSame(3, $this->queue->waitingCount($today, 'morning'));
+    $this->assertSame(24, $this->queue->waitMinutes($today, 'morning'));
+    $this->config('ruby_queue.settings')->set('shifts.morning.doctors', 2)->save();
+    $this->assertSame(16, $this->queue->waitMinutes($today, 'morning'));
+  }
+
+  /**
+   * The waiting-room screen gets token numbers only.
+   */
+  public function testMonitorShowsNoPersonalData(): void {
+    $patient = $this->patient('Lakshmi', '9876543210');
+    $visit = $this->queue->addToQueue($patient, []);
+    $json = json_encode($this->queue->monitorState());
+    $this->assertStringContainsString($visit->get('token')->value, $json);
+    $this->assertStringNotContainsString('Lakshmi', $json);
+    $this->assertStringNotContainsString('Rao', $json);
+    $this->assertStringNotContainsString('3210', $json);
+  }
+
+  /**
+   * The website line is off by default and shows only during a shift.
+   */
+  public function testPublicStatus(): void {
+    $this->assertFalse($this->queue->publicStatus()['show']);
+
+    $this->config('ruby_queue.settings')->set('show_public_wait', TRUE)->save();
+    $this->queue->addToQueue($this->patient('Asha', '9876543210'), ['shift' => 'morning']);
+    $at = fn(string $time) => (new \DateTimeImmutable($this->queue->today() . ' ' . $time, new \DateTimeZone('Asia/Kolkata')))->getTimestamp();
+
+    $during = $this->queue->publicStatus($at('10:00'));
+    $this->assertTrue($during['show']);
+    $this->assertSame('morning', $during['shift']);
+    $this->assertSame(1, $during['waiting']);
+    $this->assertSame(8, $during['wait_minutes']);
+    $this->assertStringNotContainsString('Asha', json_encode($during));
+
+    $this->assertFalse($this->queue->publicStatus($at('14:00'))['show'], 'Hidden between shifts.');
+    $this->assertFalse($this->queue->publicStatus($at('07:00'))['show'], 'Hidden before opening.');
   }
 
   /**

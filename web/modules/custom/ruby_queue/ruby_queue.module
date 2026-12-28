@@ -12,11 +12,18 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Implements hook_page_attachments().
  *
- * Staff browsers reload after the idle limit, so the server signs them out
- * and an unattended screen stops showing patient details.
+ * Adds the live wait line to the home and contact pages, and makes staff
+ * browsers reload after the idle limit, so the server signs them out and an
+ * unattended screen stops showing patient details.
  */
 function ruby_queue_page_attachments(array &$attachments): void {
   $config = \Drupal::config('ruby_queue.settings');
+  $attachments['#cache']['contexts'][] = 'route';
+  // The live wait line: the script asks /queue/status.json, so cached pages
+  // still show a current figure, and shows nothing when switched off.
+  if (in_array(\Drupal::routeMatch()->getRouteName(), ['ruby_site.home', 'ruby_site.contact'], TRUE)) {
+    $attachments['#attached']['library'][] = 'ruby_queue/public-wait';
+  }
   $attachments['#cache']['contexts'][] = 'user.roles:authenticated';
   $attachments['#cache']['tags'][] = 'config:ruby_queue.settings';
   $minutes = (int) ($config->get('idle_logout_minutes') ?? 15);

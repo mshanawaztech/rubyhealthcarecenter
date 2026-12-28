@@ -88,3 +88,30 @@ ruby_queue.settings:
     _title: 'Reception queue settings'
   requirements:
     _permission: 'administer ruby queue'
+ruby_queue.monitor:
+  path: '/monitor/{key}'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\MonitorController::page'
+  requirements:
+    _custom_access: '\Drupal\ruby_queue\Controller\MonitorController::access'
+    key: '[A-Za-z0-9_-]{20,64}'
+  options:
+    no_cache: TRUE
+ruby_queue.monitor_state:
+  path: '/monitor/{key}/state.json'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\MonitorController::stateJson'
+  requirements:
+    _custom_access: '\Drupal\ruby_queue\Controller\MonitorController::access'
+    key: '[A-Za-z0-9_-]{20,64}'
+  options:
+    no_cache: TRUE
+ruby_queue.public_status:
+  path: '/queue/status.json'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\MonitorController::publicStatus'
+  requirements:
+    # Public on purpose: counts only, no patient details (see QueueManager::publicStatus).
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

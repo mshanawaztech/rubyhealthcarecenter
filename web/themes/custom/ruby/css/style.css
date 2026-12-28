@@ -281,3 +281,18 @@ form input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--tea
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Live wait line (ruby_queue), shown only while an OPD is running. */
+.ruby-live-wait {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #e6f4f1;
+  color: #0b5d5f;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ruby-live-wait[hidden] {
+  display: none;
+}

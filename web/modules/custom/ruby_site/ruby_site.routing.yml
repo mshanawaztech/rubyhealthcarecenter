@@ -4,6 +4,7 @@ ruby_site.home:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::home'
     _title: 'Ruby Health Care Center'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.services:
@@ -12,6 +13,7 @@ ruby_site.services:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::services'
     _title: 'Our Services'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.doctors:
@@ -20,6 +22,7 @@ ruby_site.doctors:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::doctors'
     _title: 'Our Doctors'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.health_camp:
@@ -28,6 +31,7 @@ ruby_site.health_camp:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::healthCamp'
     _title: 'Opening-day Health Camp'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.contact:
@@ -36,6 +40,7 @@ ruby_site.contact:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::contact'
     _title: 'Contact Us'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.privacy:
@@ -44,6 +49,7 @@ ruby_site.privacy:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::privacy'
     _title: 'Privacy Policy'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.terms:
@@ -52,6 +58,7 @@ ruby_site.terms:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::terms'
     _title: 'Terms of Use'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.disclaimer:
@@ -60,6 +67,7 @@ ruby_site.disclaimer:
     _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::disclaimer'
     _title: 'Medical Disclaimer'
   requirements:
+    # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
 ruby_site.clinic_details:
