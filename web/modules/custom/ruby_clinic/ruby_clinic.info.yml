@@ -1,0 +1,11 @@
+name: Ruby Clinic
+type: module
+description: 'Doctor desk and clinical records: consultations, prescriptions, printed prescriptions and blank slips. Every view of a record is logged.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:datetime
+  - drupal:node
+  - drupal:options
+  - drupal:user
+  - ruby_queue:ruby_queue

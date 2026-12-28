@@ -43,6 +43,10 @@ $roles = [
       'edit own doctor content',
       // v2.0: sees today's queue.
       'access reception desk',
+      // v2.2: consultations, prescriptions and past records.
+      'access doctor desk',
+      'record consultations',
+      'view clinical records',
     ]),
     'callbacks' => ['view_any'],
   ],
@@ -60,7 +64,8 @@ $roles = [
   ],
   'nurse' => [
     'label' => 'Nurse',
-    'permissions' => array_merge($staff, ['access reception desk', 'record vitals']),
+    // v2.2: nurses read past records (every view is logged) but never write.
+    'permissions' => array_merge($staff, ['access reception desk', 'record vitals', 'view clinical records']),
     'callbacks' => ['view_any'],
   ],
   'auditor' => [

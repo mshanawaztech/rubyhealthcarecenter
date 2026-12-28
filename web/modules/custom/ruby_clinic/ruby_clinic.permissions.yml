@@ -1,0 +1,16 @@
+access doctor desk:
+  title: 'Use the doctor desk'
+  description: 'See the shift queue from the consulting room and call the next patient.'
+  restrict access: true
+record consultations:
+  title: 'Write consultations and prescriptions'
+  description: 'Doctors only. A finished consultation is locked; later changes are added as dated correction notes.'
+  restrict access: true
+view clinical records:
+  title: 'Read clinical records'
+  description: 'Complaints, findings, diagnoses and prescriptions. Every view is recorded in the audit log.'
+  restrict access: true
+administer ruby clinic:
+  title: 'Administer clinical settings'
+  description: 'Edit the clinic medicine list and prescription print settings.'
+  restrict access: true

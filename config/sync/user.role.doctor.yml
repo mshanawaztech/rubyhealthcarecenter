@@ -13,6 +13,7 @@ dependencies:
     - navigation
     - node
     - path
+    - ruby_clinic
     - ruby_queue
     - system
 id: doctor
@@ -22,6 +23,7 @@ is_admin: false
 permissions:
   - 'access content overview'
   - 'access contextual links'
+  - 'access doctor desk'
   - 'access navigation'
   - 'access reception desk'
   - 'create event content'
@@ -30,6 +32,8 @@ permissions:
   - 'edit any event content'
   - 'edit any service content'
   - 'edit own doctor content'
+  - 'record consultations'
   - 'use text format basic_html'
+  - 'view clinical records'
   - 'view own unpublished content'
   - 'view the administration theme'

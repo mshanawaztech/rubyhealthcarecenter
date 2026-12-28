@@ -124,6 +124,15 @@ final class ReceptionController extends ControllerBase {
           '#attributes' => ['class' => ['button', 'button--small']],
         ];
       }
+      // Clinical records live in ruby_clinic; link to them when it is on.
+      if ($patient && $account->hasPermission('view clinical records') && $this->moduleHandler()->moduleExists('ruby_clinic')) {
+        $links[] = [
+          '#type' => 'link',
+          '#title' => $this->t('Records'),
+          '#url' => Url::fromRoute('ruby_clinic.records', ['ruby_patient' => $patient->id()]),
+          '#attributes' => ['class' => ['button', 'button--small']],
+        ];
+      }
       if ($account->hasPermission('record desk payments') && $visit->status() !== 'cancelled') {
         $links[] = [
           '#type' => 'link',

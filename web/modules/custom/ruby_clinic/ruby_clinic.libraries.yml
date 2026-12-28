@@ -1,0 +1,10 @@
+doctor:
+  css:
+    theme:
+      css/doctor.css: {}
+  js:
+    js/rx.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

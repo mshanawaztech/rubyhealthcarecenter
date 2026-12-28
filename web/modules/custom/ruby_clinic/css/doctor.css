@@ -1,0 +1,55 @@
+/* Doctor desk and consultation. */
+.rc-top {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.rc-lead {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.rc-tag {
+  padding: 0 0.4rem;
+  border-radius: 0.25rem;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.8rem;
+}
+.rc-status {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #eef2f2;
+  font-size: 0.85rem;
+}
+.rc-status--called,
+.rc-status--with_doctor {
+  background: #fde68a;
+}
+.rc-status--completed {
+  background: #d1fae5;
+}
+.rc-row--completed {
+  opacity: 0.7;
+}
+.rc-who {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #eef7f6;
+}
+.rc-token {
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.3rem;
+  background: #0b6f72;
+  color: #fff;
+  font-weight: 700;
+}
+.rc-rx input {
+  width: 100%;
+}
+.rc-corrections {
+  color: #555;
+}

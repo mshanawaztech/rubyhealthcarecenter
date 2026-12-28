@@ -1,0 +1,169 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\Tests\ruby_clinic\Kernel;
+
+use Drupal\KernelTests\KernelTestBase;
+use Drupal\ruby_clinic\Entity\Consultation;
+use Drupal\ruby_queue\Entity\Patient;
+use Drupal\ruby_queue\Entity\Visit;
+use Drupal\Tests\user\Traits\UserCreationTrait;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+
+/**
+ * Consultations lock when finished, only gain corrections, and log reads.
+ */
+#[Group('ruby_clinic')]
+#[RunTestsInSeparateProcesses]
+final class ClinicalRecordsTest extends KernelTestBase {
+
+  use UserCreationTrait;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected static $modules = [
+    'system',
+    'user',
+    'field',
+    'text',
+    'filter',
+    'node',
+    'options',
+    'datetime',
+    'ruby_queue',
+    'ruby_clinic',
+  ];
+
+  /**
+   * The clinical records service.
+   *
+   * @var \Drupal\ruby_clinic\ClinicalRecords
+   */
+  private $records;
+
+  /**
+   * The queue service.
+   *
+   * @var \Drupal\ruby_queue\QueueManager
+   */
+  private $queue;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    parent::setUp();
+    $this->installEntitySchema('user');
+    $this->installEntitySchema('node');
+    foreach (['ruby_patient', 'ruby_visit', 'ruby_visit_log', 'ruby_consultation'] as $type) {
+      $this->installEntitySchema($type);
+    }
+    $this->installConfig(['ruby_queue', 'ruby_clinic']);
+    // User 1 is created first, so the doctor is an ordinary account.
+    $this->createUser();
+    $this->setCurrentUser($this->createUser(['access doctor desk', 'record consultations', 'view clinical records']));
+    $this->records = $this->container->get('ruby_clinic.records');
+    $this->queue = $this->container->get('ruby_queue.manager');
+  }
+
+  /**
+   * A patient who is with the doctor now.
+   */
+  private function visitWithDoctor(string $mobile = '9876543210'): Visit {
+    $visit = $this->queue->addToQueue(Patient::create(['first_name' => 'Asha', 'last_name' => 'Rao', 'mobile' => $mobile]), []);
+    $this->queue->moveTo($visit, 'called');
+    $this->queue->moveTo($visit, 'with_doctor');
+    return $visit;
+  }
+
+  /**
+   * Finishing locks the record and completes the visit.
+   */
+  public function testFinishLocksAndCompletes(): void {
+    $visit = $this->visitWithDoctor();
+    $consultation = $this->records->forVisit($visit, TRUE);
+    $this->records->save($consultation, [
+      'complaint' => 'Fever for 2 days',
+      'diagnosis' => 'Viral fever',
+      'follow_up' => '2027-01-05',
+      'medicines' => [
+        ['name' => 'Paracetamol 650 mg', 'dose' => '1-1-1', 'when' => 'After food', 'days' => '3', 'note' => ''],
+        ['name' => '', 'dose' => '1-0-1'],
+      ],
+    ], FALSE);
+    $this->assertFalse($consultation->isFinal());
+    $this->assertCount(1, $consultation->medicines(), 'Rows without a medicine name are dropped.');
+    $this->assertSame('with_doctor', $visit->status());
+
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever', 'medicines' => $consultation->medicines()], TRUE);
+    $consultation = Consultation::load($consultation->id());
+    $this->assertTrue($consultation->isFinal());
+    $this->assertNotEmpty($consultation->get('finished')->value);
+    $this->assertSame('completed', Visit::load($visit->id())->status());
+    $this->assertSame((string) $this->container->get('current_user')->id(), (string) $consultation->get('doctor')->target_id);
+
+    $this->expectException(\LogicException::class);
+    $this->records->save($consultation, ['diagnosis' => 'Changed'], FALSE);
+  }
+
+  /**
+   * Corrections are appended with a date and name; the original stays.
+   */
+  public function testCorrectionsOnlyAppend(): void {
+    $consultation = $this->records->forVisit($this->visitWithDoctor(), TRUE);
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], TRUE);
+    $this->records->addCorrection($consultation, 'Weight was 62 kg, not 26 kg.');
+    $this->records->addCorrection($consultation, 'Second note.');
+    $consultation = Consultation::load($consultation->id());
+    $this->assertSame('Viral fever', $consultation->get('diagnosis')->value);
+    $lines = explode("\n", (string) $consultation->get('corrections')->value);
+    $this->assertCount(2, $lines);
+    $this->assertStringContainsString('Weight was 62 kg, not 26 kg.', $lines[0]);
+  }
+
+  /**
+   * Nobody can delete a record or edit a finished one; nurses only read.
+   */
+  public function testAccess(): void {
+    $consultation = $this->records->forVisit($this->visitWithDoctor(), TRUE);
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], FALSE);
+    $doctor = $this->container->get('current_user')->getAccount();
+    $nurse = $this->createUser(['view clinical records']);
+    $receptionist = $this->createUser(['access reception desk']);
+
+    $this->assertTrue($consultation->access('update', $doctor));
+    $this->assertFalse($consultation->access('update', $nurse));
+    $this->assertTrue($consultation->access('view', $nurse));
+    $this->assertFalse($consultation->access('view', $receptionist));
+    $this->assertFalse($consultation->access('delete', $doctor));
+
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], TRUE);
+    $this->container->get('entity_type.manager')->getAccessControlHandler('ruby_consultation')->resetCache();
+    $this->assertFalse($consultation->access('update', $doctor), 'Finished records are locked.');
+  }
+
+  /**
+   * History shows earlier finished visits only, and reading them is logged.
+   */
+  public function testHistoryAndViewLog(): void {
+    $first = $this->visitWithDoctor();
+    $this->records->save($this->records->forVisit($first, TRUE), ['diagnosis' => 'Hypertension'], TRUE);
+    $patient = $first->patient();
+
+    // Same patient comes back another time (yesterday's visit is completed).
+    $second = $this->queue->addToQueue($patient, []);
+    $this->assertCount(1, $this->records->history($patient, $second));
+    $this->assertCount(0, $this->records->history($patient, $first));
+
+    $past = $this->records->history($patient, $second);
+    $this->records->summary(reset($past), 'doctor desk, test');
+    $logs = $this->container->get('entity_type.manager')->getStorage('ruby_visit_log')
+      ->loadByProperties(['visit' => $first->id(), 'action' => 'record viewed']);
+    $this->assertCount(1, $logs);
+    $this->assertSame('doctor desk, test', reset($logs)->get('details')->value);
+  }
+
+}

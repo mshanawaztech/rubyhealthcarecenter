@@ -1,0 +1,69 @@
+ruby_clinic.desk:
+  path: '/doctor'
+  defaults:
+    _controller: '\Drupal\ruby_clinic\Controller\DoctorDeskController::desk'
+    _title: 'Doctor desk'
+  requirements:
+    _permission: 'access doctor desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_clinic.consult:
+  path: '/doctor/visit/{ruby_visit}'
+  defaults:
+    _controller: '\Drupal\ruby_clinic\Controller\DoctorDeskController::consult'
+    _title: 'Consultation'
+  requirements:
+    _permission: 'record consultations'
+    ruby_visit: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_clinic.records:
+  path: '/patient/{ruby_patient}/records'
+  defaults:
+    _controller: '\Drupal\ruby_clinic\Controller\DoctorDeskController::records'
+    _title: 'Clinical records'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_patient: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_patient:
+        type: entity:ruby_patient
+ruby_clinic.print:
+  path: '/doctor/consultation/{ruby_consultation}/print'
+  defaults:
+    _controller: '\Drupal\ruby_clinic\Controller\PrintController::prescription'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_consultation: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      ruby_consultation:
+        type: entity:ruby_consultation
+ruby_clinic.slip:
+  path: '/doctor/visit/{ruby_visit}/slip'
+  defaults:
+    _controller: '\Drupal\ruby_clinic\Controller\PrintController::slip'
+  requirements:
+    _permission: 'access doctor desk'
+    ruby_visit: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_clinic.settings:
+  path: '/admin/config/system/ruby-clinic'
+  defaults:
+    _form: '\Drupal\ruby_clinic\Form\ClinicSettingsForm'
+    _title: 'Medicine list and prescriptions'
+  requirements:
+    _permission: 'administer ruby clinic'
