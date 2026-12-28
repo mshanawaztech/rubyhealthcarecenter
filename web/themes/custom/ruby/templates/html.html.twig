@@ -7,6 +7,7 @@
     <link rel="icon" href="{{ base_path ~ directory }}/images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ base_path ~ directory }}/images/apple-touch-icon.png">
     <meta name="theme-color" content="#0b6f72">
+    <link rel="manifest" href="/manifest.webmanifest">
     <css-placeholder token="{{ placeholder_token }}">
     <js-placeholder token="{{ placeholder_token }}">
   </head>
@@ -16,5 +17,12 @@
     {{ page }}
     {{ page_bottom }}
     <js-bottom-placeholder token="{{ placeholder_token }}">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>
