@@ -38,3 +38,18 @@ ruby_queue.clinic_holidays:
   route_name: ruby_queue.clinic_holidays
   parent: system.admin_config_system
   weight: 10
+ruby_queue.attendance_kiosk:
+  title: 'Staff attendance QR'
+  route_name: ruby_queue.attendance_kiosk
+  parent: system.admin_people
+  weight: 21
+ruby_queue.attendance_corrections:
+  title: 'Attendance corrections'
+  route_name: ruby_queue.attendance_corrections
+  parent: system.admin_people
+  weight: 22
+ruby_queue.attendance_correction:
+  title: 'Request attendance correction'
+  route_name: ruby_queue.attendance_correction
+  parent: system.admin
+  weight: -17

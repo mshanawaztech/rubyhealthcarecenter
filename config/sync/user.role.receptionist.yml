@@ -32,6 +32,8 @@ permissions:
   - 'edit ruby clinic details'
   - 'record desk payments'
   - 'request own staff leave'
+  - 'record own attendance'
+  - 'request attendance correction'
   - 'record vitals'
   - 'use text format basic_html'
   - 'view collection report'

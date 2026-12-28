@@ -31,3 +31,11 @@ manage staff roster:
   title: 'Manage staff roster and leave'
   description: 'Configure doctor rosters and approve or reject leave requests.'
   restrict access: true
+record own attendance:
+  title: 'Record own attendance'
+  description: 'Check in or out using the clinic QR code.'
+  restrict access: true
+request attendance correction:
+  title: 'Request attendance correction'
+  description: 'Submit a missed-punch request for manager review.'
+  restrict access: true

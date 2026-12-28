@@ -88,6 +88,13 @@ Do not use identity data to decide queue priority. Queue priority is based on bo
 
 The current roster and leave implementation does not yet close existing online bookings or notify affected patients; those depend on the booking workflow being introduced in a later release.
 
+## Staff attendance
+
+- Staff check in and out using an authenticated account and a rotating clinic QR code. Tokens are signed with Drupal's hash salt, expire after a short window, and contain no patient or staff data.
+- The kiosk refreshes the QR code every 2½ minutes. A check-out cannot be recorded until at least 15 minutes after check-in.
+- Staff may request a correction for a previous clinic date; a manager must approve or reject it. The system retains the original punch values and reviewer for audit.
+- Attendance timestamps use the clinic timezone. Staff should not include patient details in correction reasons.
+
 ## Additional MVP safeguards
 
 - OTP or mobile verification for online booking.

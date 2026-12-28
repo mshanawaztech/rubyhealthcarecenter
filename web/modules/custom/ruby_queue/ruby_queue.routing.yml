@@ -177,6 +177,64 @@ ruby_queue.clinic_holiday_remove:
     _permission: 'manage staff roster'
     _csrf_token: 'TRUE'
     ruby_clinic_holiday: '\d+'
+ruby_queue.attendance_kiosk:
+  path: '/admin/people/attendance'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::kiosk'
+    _title: 'Staff attendance QR'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.attendance_qr:
+  path: '/admin/people/attendance/qr.svg'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::qr'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    no_cache: TRUE
+ruby_queue.attendance_punch:
+  path: '/staff/attendance/punch/{token}'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\AttendancePunchForm'
+    _title: 'Staff attendance'
+  requirements:
+    _permission: 'record own attendance'
+    token: '\d{7,10}\.[a-f0-9]{64}'
+  options:
+    no_cache: TRUE
+ruby_queue.attendance_correction:
+  path: '/staff/attendance/correction'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\AttendanceCorrectionForm'
+    _title: 'Request a missed-punch correction'
+  requirements:
+    _permission: 'request attendance correction'
+ruby_queue.attendance_corrections:
+  path: '/admin/people/attendance/corrections'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::corrections'
+    _title: 'Attendance corrections'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.attendance_correction_decide:
+  path: '/admin/people/attendance/corrections/{ruby_attendance_correction}/{decision}'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::decideCorrection'
+  requirements:
+    _permission: 'manage staff roster'
+    _csrf_token: 'TRUE'
+    decision: 'approve|reject'
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_attendance_correction:
+        type: entity:ruby_attendance_correction
 ruby_queue.monitor:
   path: '/monitor/{key}'
   defaults:
