@@ -16,14 +16,18 @@
         node.hidden = true;
         return;
       }
-      let line = data.waiting
-        ? Drupal.t('@shift now: about @min min wait (@count waiting).', {
+      let line = data.closed
+        ? Drupal.t('@shift is unavailable today. Please contact the clinic for another appointment time.', {
+          '@shift': shiftNames[data.shift],
+        })
+        : data.waiting
+          ? Drupal.t('@shift now: about @min min wait (@count waiting).', {
           '@shift': shiftNames[data.shift],
           '@min': data.wait_minutes,
           '@count': data.waiting,
-        })
-        : Drupal.t('@shift now: little or no wait.', { '@shift': shiftNames[data.shift] });
-      if (data.full) {
+          })
+          : Drupal.t('@shift now: little or no wait.', { '@shift': shiftNames[data.shift] });
+      if (!data.closed && data.full) {
         line += ' ' + Drupal.t('Today\'s regular slots are full; walk-ins join the end of the queue.');
       }
       node.textContent = line;

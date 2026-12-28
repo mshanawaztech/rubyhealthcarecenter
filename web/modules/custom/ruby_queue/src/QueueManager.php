@@ -105,13 +105,67 @@ final class QueueManager {
   /**
    * How many patients a shift can see: per doctor-hour x hours x doctors.
    */
-  public function capacity(string $shift): int {
+  public function capacity(string $shift, ?string $date = NULL): int {
+    $date = $date ?? $this->today();
+    if ($this->isClinicHoliday($date)) {
+      return 0;
+    }
     $config = $this->configFactory->get('ruby_queue.settings');
     $per_hour = (int) ($config->get('patients_per_doctor_hour') ?? 10);
     [$start, $end] = $this->shiftWindow($shift);
     $hours = max(0, $end - $start) / 60;
-    $doctors = (int) ($config->get("shifts.$shift.doctors") ?? 1);
+    $doctors = $this->doctorsOnDuty($date, $shift);
     return (int) floor($per_hour * $hours * $doctors);
+  }
+
+  /**
+   * Whether the clinic has a holiday on the supplied clinic date.
+   */
+  public function isClinicHoliday(string $date): bool {
+    return (bool) $this->entityTypeManager->getStorage('ruby_clinic_holiday')->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('holiday_date', $date)
+      ->range(0, 1)
+      ->execute();
+  }
+
+  /**
+   * Counts doctors rostered for a date and shift, excluding approved leave.
+   */
+  public function doctorsOnDuty(string $date, string $shift): int {
+    $config = $this->configFactory->get('ruby_queue.settings');
+    if (!$config->get('use_weekly_roster')) {
+      return max(0, (int) ($config->get("shifts.$shift.doctors") ?? 1));
+    }
+
+    $weekday = (new \DateTimeImmutable($date, new \DateTimeZone(self::TIMEZONE)))->format('N');
+    $doctor_ids = array_values(array_filter(array_map(
+      'intval',
+      $config->get("weekly_roster.$weekday.$shift") ?? [],
+    )));
+    if (!$doctor_ids) {
+      return 0;
+    }
+
+    $storage = $this->entityTypeManager->getStorage('ruby_staff_leave');
+    $leave_ids = $storage->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('staff', $doctor_ids, 'IN')
+      ->condition('status', 'approved')
+      ->condition('start_date', $date, '<=')
+      ->condition('end_date', $date, '>=')
+      ->execute();
+    $away = [];
+    foreach ($storage->loadMultiple($leave_ids) as $leave) {
+      $away[] = (int) $leave->get('staff')->target_id;
+    }
+    $active_ids = [];
+    foreach ($this->entityTypeManager->getStorage('user')->loadMultiple(array_unique($doctor_ids)) as $user) {
+      if ($user->isActive() && $user->hasRole('doctor')) {
+        $active_ids[] = (int) $user->id();
+      }
+    }
+    return count(array_diff($active_ids, $away));
   }
 
   /**
@@ -187,8 +241,12 @@ final class QueueManager {
         throw new \RuntimeException(sprintf('%s is already in today\'s queue as %s.', $patient->label(), $existing->get('token')->value));
       }
       $shift = $values['shift'] ?? $this->currentShift();
+      $capacity = $this->capacity($shift, $date);
+      if ($capacity === 0) {
+        throw new \RuntimeException('No doctors are rostered for this shift. Choose another shift or contact the clinic manager.');
+      }
       $squeeze = !empty($values['squeeze_in']);
-      $auto = !$squeeze && $this->shiftCount($date, $shift) >= $this->capacity($shift);
+      $auto = !$squeeze && $this->shiftCount($date, $shift) >= $capacity;
       if ($patient->isNew()) {
         $patient->set('created_by', $this->currentUser->id());
         $patient->save();
@@ -421,9 +479,6 @@ final class QueueManager {
    */
   public function publicStatus(?int $timestamp = NULL): array {
     $config = $this->configFactory->get('ruby_queue.settings');
-    if (!$config->get('show_public_wait')) {
-      return ['show' => FALSE];
-    }
     $shift = $this->currentShift($timestamp);
     [$start, $end] = $this->shiftWindow($shift);
     $now = $this->clinicMinutes($timestamp);
@@ -431,6 +486,16 @@ final class QueueManager {
       return ['show' => FALSE];
     }
     $date = $this->today();
+    if ($this->capacity($shift, $date) === 0) {
+      return [
+        'show' => TRUE,
+        'shift' => $shift,
+        'closed' => TRUE,
+      ];
+    }
+    if (!$config->get('show_public_wait')) {
+      return ['show' => FALSE];
+    }
     if ($this->shiftCount($date, $shift) === 0 && $now >= $start + 30) {
       // Nobody registered half an hour into the shift: the desk is not in
       // use today, so a "no wait" would be a guess.
@@ -442,7 +507,7 @@ final class QueueManager {
       'shift' => $shift,
       'waiting' => $waiting,
       'wait_minutes' => $waiting ? $this->waitMinutes($date, $shift) : 0,
-      'full' => $this->shiftCount($date, $shift) >= $this->capacity($shift),
+      'full' => $this->shiftCount($date, $shift) >= $this->capacity($shift, $date),
     ];
   }
 

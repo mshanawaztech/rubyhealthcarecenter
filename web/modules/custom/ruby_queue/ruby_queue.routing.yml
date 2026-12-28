@@ -120,6 +120,63 @@ ruby_queue.settings:
     _title: 'Reception queue settings'
   requirements:
     _permission: 'administer ruby queue'
+ruby_queue.staff_leave_request:
+  path: '/staff/leave/request'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\StaffLeaveRequestForm'
+    _title: 'Request leave'
+  requirements:
+    _permission: 'request own staff leave'
+ruby_queue.staff_leave:
+  path: '/admin/people/staff-leave'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffLeaveController::requests'
+    _title: 'Staff leave requests'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.staff_leave_decision:
+  path: '/admin/people/staff-leave/{ruby_staff_leave}/{decision}'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffLeaveController::decide'
+  requirements:
+    _permission: 'manage staff roster'
+    _csrf_token: 'TRUE'
+    decision: 'approve|reject'
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_staff_leave:
+        type: entity:ruby_staff_leave
+ruby_queue.clinic_holidays:
+  path: '/admin/config/system/clinic-holidays'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ClinicHolidayController::listing'
+    _title: 'Clinic holidays'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.clinic_holiday_add:
+  path: '/admin/config/system/clinic-holidays/add'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\ClinicHolidayForm'
+    _title: 'Add clinic holiday'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+ruby_queue.clinic_holiday_remove:
+  path: '/admin/config/system/clinic-holidays/{ruby_clinic_holiday}/remove'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ClinicHolidayController::remove'
+  requirements:
+    _permission: 'manage staff roster'
+    _csrf_token: 'TRUE'
+    ruby_clinic_holiday: '\d+'
 ruby_queue.monitor:
   path: '/monitor/{key}'
   defaults:

@@ -6,6 +6,8 @@ namespace Drupal\Tests\ruby_queue\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\ruby_queue\Entity\Patient;
+use Drupal\ruby_queue\QueueManager;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -37,6 +39,8 @@ final class QueueManagerTest extends KernelTestBase {
     $this->installEntitySchema('ruby_patient');
     $this->installEntitySchema('ruby_visit');
     $this->installEntitySchema('ruby_visit_log');
+    $this->installEntitySchema('ruby_staff_leave');
+    $this->installEntitySchema('ruby_clinic_holiday');
     $this->installConfig(['ruby_queue']);
     $this->queue = $this->container->get('ruby_queue.manager');
   }
@@ -82,6 +86,46 @@ final class QueueManagerTest extends KernelTestBase {
       ->set('shifts.evening.doctors', 2)
       ->save();
     $this->assertSame(50, $this->queue->capacity('evening'));
+  }
+
+  /**
+   * Approved leave removes the doctor from a configured weekly shift.
+   */
+  public function testApprovedLeaveClosesDoctorShift(): void {
+    Role::create(['id' => 'doctor', 'label' => 'Doctor'])->save();
+    $doctor = \Drupal\user\Entity\User::create([
+      'name' => 'Doctor User',
+      'status' => 1,
+      'roles' => ['doctor'],
+    ]);
+    $doctor->save();
+    $weekday = (int) (new \DateTimeImmutable($this->queue->today(), new \DateTimeZone(QueueManager::TIMEZONE)))->format('N');
+    $this->config('ruby_queue.settings')
+      ->set('use_weekly_roster', TRUE)
+      ->set("weekly_roster.$weekday.morning", [$doctor->id()])
+      ->save();
+    $this->container->get('entity_type.manager')->getStorage('ruby_staff_leave')->create([
+      'staff' => $doctor->id(),
+      'start_date' => $this->queue->today(),
+      'end_date' => $this->queue->today(),
+      'reason' => 'Test leave',
+      'status' => 'approved',
+    ])->save();
+
+    $this->assertSame(0, $this->queue->capacity('morning', $this->queue->today()));
+  }
+
+  /**
+   * A clinic holiday closes capacity and prevents manual queue registration.
+   */
+  public function testHolidayClosesShiftCapacity(): void {
+    $this->container->get('entity_type.manager')->getStorage('ruby_clinic_holiday')->create([
+      'holiday_date' => $this->queue->today(),
+      'label' => 'Clinic holiday',
+    ])->save();
+    $this->assertSame(0, $this->queue->capacity('morning', $this->queue->today()));
+    $this->expectException(\RuntimeException::class);
+    $this->queue->addToQueue($this->patient('Asha', '9876543210'), ['shift' => 'morning']);
   }
 
   /**

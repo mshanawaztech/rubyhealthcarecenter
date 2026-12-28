@@ -78,10 +78,15 @@ Do not use identity data to decide queue priority. Queue priority is based on bo
 ## Capacity rules
 
 - Capacity is configurable independently by doctor, date and hourly period.
+- An optional recurring weekly doctor roster can define which doctor accounts cover each shift. When enabled, only active doctor accounts assigned to that weekday and shift count toward capacity.
+- Approved staff leave removes that doctor from roster capacity for each leave date. If no doctor remains, the shift has zero capacity, reception cannot add patients to it, and the public wait line shows the shift as unavailable.
+- Clinic-wide holidays close all shifts for the configured date.
 - Default seed values may be 10, 8 or another local clinic limit.
 - Over-capacity online booking is rejected unless an authorised staff override is permitted.
 - Squeeze-in actions place the patient in the configured reception queue, not ahead of already waiting patients, unless a documented clinical or manual priority rule applies.
 - No-shows must be released from capacity and optionally offered to waiting walk-ins.
+
+The current roster and leave implementation does not yet close existing online bookings or notify affected patients; those depend on the booking workflow being introduced in a later release.
 
 ## Additional MVP safeguards
 

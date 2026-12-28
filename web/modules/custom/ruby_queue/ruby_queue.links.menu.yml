@@ -23,3 +23,18 @@ ruby_queue.doctor:
   route_name: ruby_queue.doctor
   parent: system.admin
   weight: -19
+ruby_queue.staff_leave_request:
+  title: 'Request leave'
+  route_name: ruby_queue.staff_leave_request
+  parent: system.admin
+  weight: -18
+ruby_queue.staff_leave:
+  title: 'Staff leave requests'
+  route_name: ruby_queue.staff_leave
+  parent: system.admin_people
+  weight: 20
+ruby_queue.clinic_holidays:
+  title: 'Clinic holidays'
+  route_name: ruby_queue.clinic_holidays
+  parent: system.admin_config_system
+  weight: 10

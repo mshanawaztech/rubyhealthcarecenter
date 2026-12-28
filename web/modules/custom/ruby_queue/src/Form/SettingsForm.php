@@ -6,6 +6,7 @@ namespace Drupal\ruby_queue\Form;
 
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Form\ConfigFormBase;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\ruby_queue\QueueManager;
@@ -31,12 +32,20 @@ final class SettingsForm extends ConfigFormBase {
   protected $state;
 
   /**
+   * The entity type manager.
+   *
+   * @var \Drupal\Core\Entity\EntityTypeManagerInterface
+   */
+  protected $entityTypeManager;
+
+  /**
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): static {
     $form = parent::create($container);
     $form->queue = $container->get('ruby_queue.manager');
     $form->state = $container->get('state');
+    $form->entityTypeManager = $container->get('entity_type.manager');
     return $form;
   }
 
@@ -72,11 +81,59 @@ final class SettingsForm extends ConfigFormBase {
       }
       $form[$shift][$shift . '_doctors'] = [
         '#type' => 'number',
-        '#title' => $this->t('Doctors on duty'),
+        '#title' => $this->t('Doctors on duty when weekly roster is off'),
         '#min' => 0,
         '#max' => 10,
         '#config_target' => "ruby_queue.settings:shifts.$shift.doctors",
       ];
+    }
+    $doctor_ids = $this->entityTypeManager->getStorage('user')->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('status', 1)
+      ->condition('roles', 'doctor')
+      ->sort('name')
+      ->execute();
+    $doctor_options = [];
+    foreach ($this->entityTypeManager->getStorage('user')->loadMultiple($doctor_ids) as $doctor) {
+      $doctor_options[$doctor->id()] = $doctor->getDisplayName();
+    }
+    $form['use_weekly_roster'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Use the weekly doctor roster for shift capacity'),
+      '#description' => $this->t('When enabled, a shift with no rostered doctor has zero capacity. Approved leave is excluded automatically.'),
+      '#config_target' => 'ruby_queue.settings:use_weekly_roster',
+    ];
+    $form['weekly_roster'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Weekly doctor roster'),
+      '#description' => $doctor_options
+        ? $this->t('Select which doctor accounts cover each shift. User accounts need the Doctor role.')
+        : $this->t('No active user accounts with the Doctor role were found. Add doctor accounts before enabling this roster.'),
+      '#open' => TRUE,
+    ];
+    $weekdays = [
+      1 => $this->t('Monday'),
+      2 => $this->t('Tuesday'),
+      3 => $this->t('Wednesday'),
+      4 => $this->t('Thursday'),
+      5 => $this->t('Friday'),
+      6 => $this->t('Saturday'),
+      7 => $this->t('Sunday'),
+    ];
+    foreach ($weekdays as $weekday => $day_label) {
+      $form['weekly_roster'][$weekday] = [
+        '#type' => 'details',
+        '#title' => $day_label,
+        '#open' => FALSE,
+      ];
+      foreach (['morning' => $this->t('Morning OPD'), 'evening' => $this->t('Evening OPD')] as $shift => $shift_label) {
+        $form['weekly_roster'][$weekday][$shift] = [
+          '#type' => 'checkboxes',
+          '#title' => $shift_label,
+          '#options' => $doctor_options,
+          '#config_target' => "ruby_queue.settings:weekly_roster.$weekday.$shift",
+        ];
+      }
     }
     $form['patients_per_doctor_hour'] = [
       '#type' => 'number',

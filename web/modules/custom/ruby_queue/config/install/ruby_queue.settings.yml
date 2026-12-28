@@ -2,6 +2,8 @@ idle_logout_minutes: 15
 patients_per_doctor_hour: 10
 average_consult_minutes: 8
 show_public_wait: false
+use_weekly_roster: false
+weekly_roster: { }
 shifts:
   morning:
     start: '09:00'
