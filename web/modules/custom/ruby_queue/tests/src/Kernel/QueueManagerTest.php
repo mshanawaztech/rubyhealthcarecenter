@@ -6,9 +6,10 @@ namespace Drupal\Tests\ruby_queue\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\ruby_queue\Entity\Patient;
+use Drupal\ruby_queue\QueueManager;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Drupal\user\Entity\Role;
 
 /**
  * Tokens, status rules, capacity, patient search and the audit trail.
