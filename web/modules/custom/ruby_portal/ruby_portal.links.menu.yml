@@ -1,0 +1,5 @@
+ruby_portal.dashboard:
+  title: 'Patient portal'
+  route_name: ruby_portal.dashboard
+  parent: system.admin
+  weight: -18
