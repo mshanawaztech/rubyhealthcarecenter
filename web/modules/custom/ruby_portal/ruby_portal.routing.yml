@@ -1,0 +1,87 @@
+ruby_portal.dashboard:
+  path: '/portal'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::dashboard'
+    _title: 'Patient portal'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.booking:
+  path: '/portal/booking'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Online booking'
+    feature: 'online booking'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.payments:
+  path: '/portal/payments'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Payments'
+    feature: 'payment gateways'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.records:
+  path: '/portal/records'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Patient records'
+    feature: 'patient records'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.orders:
+  path: '/portal/orders'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Digital orders'
+    feature: 'consented digital orders'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.assistant:
+  path: '/portal/ask-ruby'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Ask Ruby'
+    feature: 'approved FAQ assistant'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.promotions:
+  path: '/portal/promotions'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Promotions'
+    feature: 'promotions'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.telecaller:
+  path: '/portal/telecaller'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Telecaller'
+    feature: 'telecaller console'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.careers:
+  path: '/portal/careers'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Careers'
+    feature: 'careers and onboarding'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.payroll:
+  path: '/portal/payroll'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'Payroll'
+    feature: 'payroll handoff'
+  requirements:
+    _permission: 'ruby_portal access'
+ruby_portal.abdm:
+  path: '/portal/abdm'
+  defaults:
+    _controller: '\Drupal\ruby_portal\Controller\PortalController::placeholder'
+    _title: 'ABDM'
+    feature: 'certified ABDM integration'
+  requirements:
+    _permission: 'ruby_portal access'

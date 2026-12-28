@@ -36,6 +36,7 @@ module:
   path: 0
   path_alias: 0
   redirect: 0
+  ruby_portal: 0
   ruby_queue: 0
   ruby_site: 0
   schema_metatag: 0
