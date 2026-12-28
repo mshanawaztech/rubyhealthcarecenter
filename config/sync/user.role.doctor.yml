@@ -21,6 +21,7 @@ weight: 4
 is_admin: false
 permissions:
   - 'access doctor desk'
+  - 'request own staff leave'
   - 'access content overview'
   - 'access contextual links'
   - 'access navigation'

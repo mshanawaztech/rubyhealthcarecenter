@@ -23,3 +23,11 @@ administer ruby queue:
   title: 'Administer the queue'
   description: 'Edit or correct any patient or visit record.'
   restrict access: true
+request own staff leave:
+  title: 'Request own staff leave'
+  description: 'Submit leave dates for management review.'
+  restrict access: true
+manage staff roster:
+  title: 'Manage staff roster and leave'
+  description: 'Configure doctor rosters and approve or reject leave requests.'
+  restrict access: true

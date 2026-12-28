@@ -350,7 +350,7 @@ final class ReceptionController extends ControllerBase {
   private function capacityStat(string $date, string $shift): array {
     $label = $shift === 'morning' ? $this->t('Morning booked') : $this->t('Evening booked');
     $used = $this->queue->shiftCount($date, $shift);
-    $cap = $this->queue->capacity($shift);
+    $cap = $this->queue->capacity($shift, $date);
     $class = $used >= $cap ? ' class="rq-full"' : '';
     return ['#markup' => '<small>' . $label . '</small><strong' . $class . '>' . $used . ' / ' . $cap . '</strong>'];
   }

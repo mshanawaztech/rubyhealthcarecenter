@@ -74,3 +74,23 @@ function ruby_queue_update_11003(): string {
   }
   return 'Added doctor-desk consultation fields.';
 }
+
+/**
+ * Installs staff leave request storage.
+ */
+function ruby_queue_update_11004(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_staff_leave');
+  $manager->installEntityType($entity_type);
+  return 'Installed staff leave request storage.';
+}
+
+/**
+ * Installs clinic holiday storage.
+ */
+function ruby_queue_update_11005(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_clinic_holiday');
+  $manager->installEntityType($entity_type);
+  return 'Installed clinic holiday storage.';
+}

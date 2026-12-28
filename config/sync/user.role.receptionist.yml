@@ -31,6 +31,7 @@ permissions:
   - 'edit any service content'
   - 'edit ruby clinic details'
   - 'record desk payments'
+  - 'request own staff leave'
   - 'record vitals'
   - 'use text format basic_html'
   - 'view collection report'

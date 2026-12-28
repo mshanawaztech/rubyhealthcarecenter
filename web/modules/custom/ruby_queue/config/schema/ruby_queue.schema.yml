@@ -14,6 +14,28 @@ ruby_queue.settings:
     show_public_wait:
       type: boolean
       label: 'Show the live wait on the website'
+    use_weekly_roster:
+      type: boolean
+      label: 'Use the weekly doctor roster for shift capacity'
+    weekly_roster:
+      type: mapping
+      label: 'Weekly doctor roster'
+      mapping:
+        '*':
+          type: mapping
+          mapping:
+            morning:
+              type: sequence
+              label: 'Morning doctors'
+              sequence:
+                type: integer
+                label: 'User ID'
+            evening:
+              type: sequence
+              label: 'Evening doctors'
+              sequence:
+                type: integer
+                label: 'User ID'
     shifts:
       type: mapping
       label: 'OPD shifts'
