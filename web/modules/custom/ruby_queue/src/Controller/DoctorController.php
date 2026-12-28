@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Drupal\ruby_queue\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\Core\Access\CsrfTokenGenerator;
-use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Url;
 use Drupal\ruby_queue\Entity\Visit;
 use Drupal\ruby_queue\QueueManager;
@@ -20,8 +18,6 @@ final class DoctorController extends ControllerBase {
 
   public function __construct(
     private readonly QueueManager $queue,
-    private readonly DateFormatterInterface $dateFormatter,
-    private readonly CsrfTokenGenerator $csrfToken,
   ) {}
 
   /**
@@ -30,8 +26,6 @@ final class DoctorController extends ControllerBase {
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('ruby_queue.manager'),
-      $container->get('date.formatter'),
-      $container->get('csrf_token'),
     );
   }
 
@@ -41,24 +35,19 @@ final class DoctorController extends ControllerBase {
   public function desk(): array {
     $visits = $this->queue->visitsForDay($this->queue->today());
     $rows = [];
+    $next = NULL;
+    $shift = $this->queue->currentShift();
+    $shiftLabel = $shift === 'morning' ? $this->t('Morning OPD') : $this->t('Evening OPD');
     foreach ($visits as $visit) {
-      if (!in_array($visit->status(), ['arrived', 'waiting', 'called', 'with_doctor'], TRUE)) {
+      if ($visit->get('shift')->value !== $shift
+        || !in_array($visit->status(), ['arrived', 'waiting', 'called', 'with_doctor'], TRUE)) {
         continue;
+      }
+      if ($next === NULL && in_array($visit->status(), ['arrived', 'waiting'], TRUE)) {
+        $next = $visit;
       }
       $patient = $visit->patient();
       $actions = [];
-      if ($visit->status() === 'waiting') {
-        $callUrl = Url::fromRoute('ruby_queue.doctor_next', ['ruby_visit' => $visit->id()]);
-        $callUrl->setOption('query', [
-          'token' => $this->csrfToken->get('/doctor/visit/' . $visit->id() . '/call-next'),
-        ]);
-        $actions[] = [
-          '#type' => 'link',
-          '#title' => $this->t('Call next'),
-          '#url' => $callUrl,
-          '#attributes' => ['class' => ['button', 'button--primary', 'button--small']],
-        ];
-      }
       if (in_array($visit->status(), ['called', 'with_doctor'], TRUE)) {
         $actions[] = [
           '#type' => 'link',
@@ -78,7 +67,15 @@ final class DoctorController extends ControllerBase {
     return [
       '#attached' => ['library' => ['ruby_queue/reception']],
       'lead' => [
-        '#markup' => '<p>' . $this->t('Private doctor view. Call only patients assigned to your current shift.') . '</p>',
+        '#markup' => '<p>' . $this->t('Private doctor view. Showing the @shift shift.', ['@shift' => $shiftLabel]) . '</p>',
+      ],
+      'call_next' => $next ? [
+        '#type' => 'link',
+        '#title' => $this->t('Call next patient (@token)', ['@token' => $next->get('token')->value]),
+        '#url' => Url::fromRoute('ruby_queue.doctor_next', ['ruby_visit' => $next->id()]),
+        '#attributes' => ['class' => ['button', 'button--primary']],
+      ] : [
+        '#markup' => '<p>' . $this->t('No patients are waiting in this shift.') . '</p>',
       ],
       'queue' => [
         '#type' => 'table',
@@ -95,18 +92,17 @@ final class DoctorController extends ControllerBase {
    * Calls a patient and starts a consultation.
    */
   public function callNext(Visit $ruby_visit): RedirectResponse {
-    if ($this->queue->moveTo($ruby_visit, 'called')) {
-      $ruby_visit->set('consultation_started', $this->queueTime())->set('treated_by', $this->currentUser()->id())->save();
+    if ($ruby_visit->access('update')
+      && $ruby_visit->get('visit_date')->value === $this->queue->today()
+      && $ruby_visit->get('shift')->value === $this->queue->currentShift()
+      && in_array($ruby_visit->status(), ['arrived', 'waiting'], TRUE)
+      && $this->queue->moveTo($ruby_visit, 'called')) {
       $this->messenger()->addStatus($this->t('@token called.', ['@token' => $ruby_visit->get('token')->value]));
     }
     else {
       $this->messenger()->addWarning($this->t('That patient is not waiting to be called.'));
     }
     return $this->redirect('ruby_queue.doctor');
-  }
-
-  private function queueTime(): int {
-    return (int) \Drupal::time()->getRequestTime();
   }
 
   private function vitals(Visit $visit): string {
