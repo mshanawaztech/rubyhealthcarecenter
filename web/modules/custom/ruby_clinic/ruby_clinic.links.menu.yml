@@ -1,0 +1,11 @@
+ruby_clinic.desk:
+  title: 'Doctor desk'
+  description: 'The shift queue, consultations and prescriptions.'
+  route_name: ruby_clinic.desk
+  parent: system.admin
+  weight: -19
+ruby_clinic.settings:
+  title: 'Medicine list and prescriptions'
+  description: 'The clinic medicine list and how prescriptions print.'
+  route_name: ruby_clinic.settings
+  parent: system.admin_config_system

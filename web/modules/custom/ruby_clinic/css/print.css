@@ -1,0 +1,102 @@
+/* Prescription and blank slip: plain black on white, fits A5 or A4. */
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 148mm;
+  margin: 0 auto;
+  padding: 6mm;
+  color: #111;
+  background: #fff;
+  font: 11pt/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.size-a4 {
+  max-width: 190mm;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid #0b6f72;
+}
+header h1 {
+  margin: 0;
+  color: #0b6f72;
+  font-size: 15pt;
+}
+header p {
+  margin: 1mm 0 0;
+  font-size: 9pt;
+}
+.doctor {
+  font-size: 9.5pt;
+  text-align: right;
+}
+.patient {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1mm 6mm;
+  padding: 2.5mm 0;
+  border-bottom: 1px solid #bbb;
+  font-size: 10pt;
+}
+.vitals {
+  flex-basis: 100%;
+  color: #333;
+}
+main h2 {
+  margin: 4mm 0 1mm;
+  font-size: 16pt;
+}
+.rx {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+}
+.rx th,
+.rx td {
+  padding: 1.5mm;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+.blank .line {
+  height: 8mm;
+  border-bottom: 1px dotted #999;
+}
+.corr {
+  font-size: 9pt;
+  color: #444;
+}
+footer {
+  margin-top: 8mm;
+  font-size: 8.5pt;
+  color: #444;
+}
+.sign {
+  width: 50mm;
+  margin: 0 0 3mm auto;
+  padding-top: 1mm;
+  border-top: 1px solid #111;
+  text-align: center;
+}
+.no-print {
+  display: flex;
+  gap: 4mm;
+  align-items: center;
+  margin-bottom: 4mm;
+}
+.no-print button {
+  padding: 2mm 5mm;
+  font-size: 11pt;
+}
+@media print {
+  .no-print {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+}

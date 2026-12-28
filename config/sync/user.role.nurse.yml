@@ -5,6 +5,7 @@ dependencies:
   module:
     - navigation
     - node
+    - ruby_clinic
     - ruby_queue
     - system
 id: nurse
@@ -19,4 +20,5 @@ permissions:
   - 'access navigation'
   - 'access reception desk'
   - 'record vitals'
+  - 'view clinical records'
   - 'view the administration theme'

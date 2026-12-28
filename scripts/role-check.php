@@ -15,6 +15,8 @@ use Drupal\Core\Session\UserSession;
 // Pages for one visit need a real visit; a missing one reads as "no access".
 $visit_ids = \Drupal::entityQuery('ruby_visit')->accessCheck(FALSE)->range(0, 1)->execute();
 $visit = $visit_ids ? (int) reset($visit_ids) : NULL;
+$patient_ids = \Drupal::entityQuery('ruby_patient')->accessCheck(FALSE)->range(0, 1)->execute();
+$patient = $patient_ids ? (int) reset($patient_ids) : NULL;
 
 $routes = [
   'ruby_queue.reception' => [],
@@ -26,14 +28,19 @@ $routes = [
   'ruby_queue.settings' => [],
   'ruby_site.clinic_details' => [],
   'user.admin_permissions' => [],
+  // v2.2 clinical pages.
+  'ruby_clinic.desk' => [],
+  'ruby_clinic.consult' => ['ruby_visit' => $visit],
+  'ruby_clinic.records' => ['ruby_patient' => $patient],
+  'ruby_clinic.settings' => [],
 ];
 // Y = must open, n = must be refused.
 $expected = [
-  'nurse' => 'YYYnnnnnn',
-  'receptionist' => 'YYYYYnnYn',
-  'doctor' => 'YYnnnnnnn',
-  'auditor' => 'nnnnYYnnn',
-  'content_editor' => 'nnnnnnnnn',
+  'nurse' => 'YYYnnnnnn' . 'nnYn',
+  'receptionist' => 'YYYYYnnYn' . 'nnnn',
+  'doctor' => 'YYnnnnnnn' . 'YYYn',
+  'auditor' => 'nnnnYYnnn' . 'nnnn',
+  'content_editor' => 'nnnnnnnnn' . 'nnnn',
 ];
 
 $access = \Drupal::service('access_manager');
@@ -50,8 +57,8 @@ foreach ($expected as $role => $want) {
   $i = 0;
   foreach ($routes as $name => $params) {
     try {
-      if (array_key_exists('ruby_visit', $params) && $params['ruby_visit'] === NULL) {
-        throw new \RuntimeException('No visit to test with.');
+      if (in_array(NULL, $params, TRUE)) {
+        throw new \RuntimeException('No visit or patient to test with.');
       }
       $router->getRouteByName($name);
       $ok = $access->checkNamedRoute($name, $params, $account);
@@ -75,4 +82,4 @@ foreach (array_keys($routes) as $i => $name) {
   printf("%d = %s\n", $i + 1, $name);
 }
 print $failures ? "\n$failures UNEXPECTED (marked !)\n" : "\nAll roles match what they should see.\n";
-print $visit ? "Visit pages checked with visit $visit.\n" : "? = no visits on this site yet, so the vitals and payment pages were not checked.\n";
+print $visit ? "Visit pages checked with visit $visit.\n" : "? = no visits or patients on this site yet, so pages for one visit or patient were not checked.\n";

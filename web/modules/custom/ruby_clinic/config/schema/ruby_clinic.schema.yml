@@ -1,0 +1,16 @@
+ruby_clinic.settings:
+  type: config_object
+  label: 'Clinical settings'
+  mapping:
+    medicines:
+      type: sequence
+      label: 'Clinic medicine list'
+      sequence:
+        type: string
+        label: 'Name | dose | when | days'
+    paper_size:
+      type: string
+      label: 'Prescription paper size'
+    footer:
+      type: string
+      label: 'Line printed at the bottom of prescriptions'
