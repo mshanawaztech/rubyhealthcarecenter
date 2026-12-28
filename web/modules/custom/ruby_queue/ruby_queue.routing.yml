@@ -8,6 +8,38 @@ ruby_queue.reception:
   options:
     _admin_route: TRUE
     no_cache: TRUE
+ruby_queue.doctor:
+  path: '/doctor'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\DoctorController::desk'
+    _title: 'Doctor desk'
+  requirements:
+    _permission: 'access doctor desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.doctor_next:
+  path: '/doctor/visit/{ruby_visit}/call-next'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\DoctorController::callNext'
+  requirements:
+    _permission: 'access doctor desk'
+    _csrf_token: 'TRUE'
+  options:
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_queue.doctor_complete:
+  path: '/doctor/visit/{ruby_visit}/complete'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\ConsultationForm'
+    _title: 'Complete consultation'
+  requirements:
+    _permission: 'access doctor desk'
+  options:
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
 ruby_queue.queue_json:
   path: '/reception/queue.json'
   defaults:

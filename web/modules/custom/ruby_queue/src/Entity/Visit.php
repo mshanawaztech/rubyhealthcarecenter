@@ -173,6 +173,22 @@ final class Visit extends ContentEntityBase {
       ->setLabel(t('Payment recorded by'))
       ->setSetting('target_type', 'user');
 
+    // Doctor desk.
+    $fields['consultation_started'] = BaseFieldDefinition::create('timestamp')
+      ->setLabel(t('Consultation started'));
+    $fields['consultation_completed'] = BaseFieldDefinition::create('timestamp')
+      ->setLabel(t('Consultation completed'));
+    $fields['doctor_notes'] = BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Private consultation notes'));
+    $fields['prescription'] = BaseFieldDefinition::create('text_long')
+      ->setLabel(t('Prescription'));
+    $fields['follow_up_date'] = BaseFieldDefinition::create('datetime')
+      ->setLabel(t('Follow-up date'))
+      ->setSetting('datetime_type', 'date');
+    $fields['treated_by'] = BaseFieldDefinition::create('entity_reference')
+      ->setLabel(t('Seen by'))
+      ->setSetting('target_type', 'user');
+
     $fields['created_by'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Added by'))
       ->setSetting('target_type', 'user');

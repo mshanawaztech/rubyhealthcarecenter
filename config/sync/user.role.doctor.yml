@@ -20,6 +20,7 @@ label: Doctor
 weight: 4
 is_admin: false
 permissions:
+  - 'access doctor desk'
   - 'access content overview'
   - 'access contextual links'
   - 'access navigation'
