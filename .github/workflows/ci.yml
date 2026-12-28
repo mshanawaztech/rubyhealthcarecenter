@@ -9,7 +9,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
@@ -17,4 +17,6 @@ jobs:
       - run: composer validate --strict
       - run: composer install --no-interaction --prefer-dist
       - name: Drupal coding standards
-        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom web/themes/custom
+        run: |
+          vendor/bin/phpcs
+          for f in $(find web/modules/custom web/themes/custom -name '*.js'); do node --check "$f"; done

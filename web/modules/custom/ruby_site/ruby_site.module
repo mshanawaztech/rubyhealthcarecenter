@@ -5,7 +5,12 @@
  * Primary module hooks for Ruby Site.
  */
 
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
 
 /**
  * Implements hook_help().
@@ -33,11 +38,23 @@ function ruby_site_theme() {
       ],
       'template' => 'ruby-clinic-contact',
     ],
-    'ruby_home' => ['variables' => ['address' => '', 'opening_hours' => '', 'services' => NULL], 'template' => 'pages/ruby-home'],
+    'ruby_home' => [
+      'variables' => ['address' => '', 'opening_hours' => '', 'services' => NULL],
+      'template' => 'pages/ruby-home',
+    ],
     'ruby_services' => ['variables' => ['listing' => NULL], 'template' => 'pages/ruby-services'],
     'ruby_doctors' => ['variables' => ['listing' => NULL], 'template' => 'pages/ruby-doctors'],
     'ruby_health_camp' => ['variables' => ['listing' => NULL, 'address' => ''], 'template' => 'pages/ruby-health-camp'],
-    'ruby_contact' => ['variables' => ['address' => '', 'email' => '', 'phone' => '', 'opening_hours' => '', 'callback_form' => NULL], 'template' => 'pages/ruby-contact'],
+    'ruby_contact' => [
+      'variables' => [
+        'address' => '',
+        'email' => '',
+        'phone' => '',
+        'opening_hours' => '',
+        'callback_form' => NULL,
+      ],
+      'template' => 'pages/ruby-contact',
+    ],
     'ruby_privacy' => ['variables' => [], 'template' => 'pages/ruby-privacy'],
     'ruby_terms' => ['variables' => [], 'template' => 'pages/ruby-terms'],
     'ruby_disclaimer' => ['variables' => [], 'template' => 'pages/ruby-disclaimer'],
@@ -62,15 +79,15 @@ function ruby_site_menu_links_discovered_alter(array &$links) {
  * unverified profile can't be reached by URL or indexed by search engines.
  * Staff who can edit doctors (and admins) still see it.
  */
-function ruby_site_node_access(\Drupal\node\NodeInterface $node, $operation, \Drupal\Core\Session\AccountInterface $account) {
+function ruby_site_node_access(NodeInterface $node, $operation, AccountInterface $account) {
   if ($operation !== 'view' || $node->bundle() !== 'doctor' || !$node->hasField('field_details_verified')) {
-    return \Drupal\Core\Access\AccessResult::neutral();
+    return AccessResult::neutral();
   }
   $verified = (bool) $node->get('field_details_verified')->value;
   $can_see_unverified = $account->hasPermission('verify doctor profiles')
     || $account->hasPermission('edit any doctor content')
     || ($account->isAuthenticated() && (int) $node->getOwnerId() === (int) $account->id());
-  return \Drupal\Core\Access\AccessResult::forbiddenIf(!$verified && !$can_see_unverified)
+  return AccessResult::forbiddenIf(!$verified && !$can_see_unverified)
     ->addCacheableDependency($node)
     ->cachePerPermissions()
     ->cachePerUser();
@@ -82,11 +99,12 @@ function ruby_site_node_access(\Drupal\node\NodeInterface $node, $operation, \Dr
  * Only people with "Verify doctor profiles" (the admin) can change the
  * "Details verified" tick, so a doctor can't verify their own profile.
  */
-function ruby_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, ?\Drupal\Core\Field\FieldItemListInterface $items = NULL) {
+function ruby_site_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, ?FieldItemListInterface $items = NULL) {
   if ($operation === 'edit' && $field_definition->getName() === 'field_details_verified') {
-    return \Drupal\Core\Access\AccessResult::forbiddenIf(!$account->hasPermission('verify doctor profiles'))->cachePerPermissions();
+    return AccessResult::forbiddenIf(!$account->hasPermission('verify doctor profiles'))
+      ->cachePerPermissions();
   }
-  return \Drupal\Core\Access\AccessResult::neutral();
+  return AccessResult::neutral();
 }
 
 /**

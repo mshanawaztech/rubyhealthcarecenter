@@ -67,6 +67,14 @@ final class ReceptionController extends ControllerBase {
         '#attributes' => ['class' => ['button', 'button--primary']],
       ],
     ];
+    if ($account->hasPermission('administer ruby queue')) {
+      $build['top']['screen'] = [
+        '#type' => 'link',
+        '#title' => $this->t('Waiting-room screen'),
+        '#url' => Url::fromRoute('ruby_queue.settings', [], ['fragment' => 'edit-monitor']),
+        '#attributes' => ['class' => ['button']],
+      ];
+    }
     $build['stats'] = [
       '#theme' => 'item_list',
       '#attributes' => ['class' => ['rq-stats']],

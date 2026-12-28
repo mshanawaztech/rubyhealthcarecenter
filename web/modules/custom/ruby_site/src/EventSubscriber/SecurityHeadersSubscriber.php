@@ -54,7 +54,11 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface {
     }
 
     $headers->set('X-Content-Type-Options', 'nosniff');
-    $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    // A page may ask for a stricter policy (the waiting-room screen's secret
+    // link sends none at all); otherwise send only the origin to other sites.
+    if (!$headers->has('Referrer-Policy')) {
+      $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    }
     $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
     if ($request->isSecure()) {
       $headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

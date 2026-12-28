@@ -122,8 +122,8 @@ Order agreed on 25 Dec 2026: run the clinic day from the portal first (reception
 | Release | Features |
 |---------|----------|
 | **v1.0.2 Patient confirmation** | Call-back form also emails the patient when they give an email address: receipt, the number we will call, clinic address and the 108/112 emergency line. Never repeats the reason or message. |
-| **v2.0 Reception and live queue** | Day queue with daily tokens (`RHC001`), walk-in registration, patient search and matching by name + phone (ID-assisted scan later), check-in with vitals (BP, pulse, temperature °C, weight, SpO₂), status flow (`Arrived → Waiting → Called → With doctor → Completed`, plus `No-show`, `Cancelled`, `Squeeze-in`), squeeze-ins when the hourly pool is full, audit log of every change, cash/UPI payment recording at the desk and the daily collection report |
-| **v2.1 Waiting-room monitor** | Full-screen live monitor for the clinic TV/tablet: token + first name and surname initial only, now serving, next and waiting; reconnects by itself; no phone, vitals or diagnosis ever shown |
+| **v2.0 Reception and live queue** ✅ released 27 Dec 2026 (v2.0.0, v2.0.1) | Day queue with daily tokens (`RHC001`), walk-in registration, patient search and matching by name + phone (ID-assisted scan later), check-in with vitals (BP, pulse, temperature °C, weight, SpO₂), status flow (`Arrived → Waiting → Called → With doctor → Completed`, plus `No-show`, `Cancelled`, `Squeeze-in`), squeeze-ins when the hourly pool is full, audit log of every change, cash/UPI payment recording at the desk and the daily collection report |
+| **v2.1 Waiting-room monitor and live wait** | Full-screen screen at a secret link (no login, replaceable in settings): now serving, next 6 tokens, waiting count and estimated wait; **token numbers only, no names**; chime and spoken call; reconnects by itself; not cached or indexed. Live wait line on the home and contact pages (off by default; only during OPD hours on days the desk is used). Shift start/end times in settings drive capacity; wait uses the median of real consultation times once 20 are timed. Also: staff idle sign-out, privacy consent and shift capacity shipped in v2.0 |
 | **v2.2 Doctor desk** | Doctor queue with "call next", visit history, vitals from reception, digital prescription on the letterhead with registration number and verification QR, follow-up dates |
 | **v2.3 Online booking** | Doctor/shift availability with 10 patients per doctor-hour (configurable), **guest booking** (name + mobile, no account) or **sign-in with an email code** to see bookings; confirmation by email (SMS/WhatsApp once DLT is done); reschedule/cancel; online bookings join the same server-side queue |
 | **v2.4 Payments** | Gateway-neutral payment layer: pay at clinic (cash/UPI recorded at reception) from day one; **Razorpay, Cashfree and PhonePe PG** as switchable adapters, each enabled after its KYC; receipts, refunds, webhook verification, reconciliation into the daily collection report |
@@ -140,7 +140,7 @@ Order agreed on 25 Dec 2026: run the clinic day from the portal first (reception
 
 **Quick wins alongside the releases:** call-back inbox with status, nightly summary email to the owner, uptime alerts, weekly off-server backup copy, deploy retry on SSH timeouts, live wait time on the website (with v2.1).
 
-**Build order:** finish v2.0 → v2.1 monitor (+ live wait time) → v2.2 doctor desk → v2.12 roster and doctor leave (booking needs it) → v2.3 online booking → v2.11 messages hub → v2.4 payments → v2.13 careers → v2.14 payroll → v2.5–v2.10.
+**Build order:** ~~finish v2.0~~ (done) → v2.1 monitor (+ live wait time, built) → v2.2 doctor desk → v2.12 roster and doctor leave (booking needs it) → v2.3 online booking → v2.11 messages hub → v2.4 payments → v2.13 careers → v2.14 payroll → v2.5–v2.10.
 
 
 #### Digital orders rules (v2.6)

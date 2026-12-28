@@ -20,3 +20,38 @@ function ruby_queue_update_11001(): string {
     ->installFieldStorageDefinition('privacy_consent', 'ruby_patient', 'ruby_queue', $field);
   return 'Added the privacy consent date to patient records.';
 }
+
+/**
+ * Moves shifts from "hours" to start and end times; adds the wait settings.
+ *
+ * Keeps each site's doctor counts and other values. The new settings start
+ * at 09:00-13:00 and 17:00-21:00 with the website wait line off, to be set
+ * on each site in the queue settings.
+ */
+function ruby_queue_update_11002(): string {
+  $config = \Drupal::configFactory()->getEditable('ruby_queue.settings');
+  if ($config->isNew()) {
+    return 'No queue settings yet; the defaults apply when they are created.';
+  }
+  $defaults = ['morning' => ['09:00', '13:00'], 'evening' => ['17:00', '21:00']];
+  foreach ($defaults as $shift => [$start, $end]) {
+    $config->clear("shifts.$shift.hours");
+    if ($config->get("shifts.$shift.start") === NULL) {
+      $config->set("shifts.$shift.start", $start);
+    }
+    if ($config->get("shifts.$shift.end") === NULL) {
+      $config->set("shifts.$shift.end", $end);
+    }
+    if ($config->get("shifts.$shift.doctors") === NULL) {
+      $config->set("shifts.$shift.doctors", 1);
+    }
+  }
+  if ($config->get('average_consult_minutes') === NULL) {
+    $config->set('average_consult_minutes', 8);
+  }
+  if ($config->get('show_public_wait') === NULL) {
+    $config->set('show_public_wait', FALSE);
+  }
+  $config->save();
+  return 'Queue shifts now use start and end times.';
+}

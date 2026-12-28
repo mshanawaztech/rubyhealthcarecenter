@@ -1,9 +1,13 @@
 idle_logout_minutes: 15
 patients_per_doctor_hour: 10
+average_consult_minutes: 8
+show_public_wait: false
 shifts:
   morning:
-    hours: 4.0
+    start: '09:00'
+    end: '13:00'
     doctors: 1
   evening:
-    hours: 4.0
+    start: '17:00'
+    end: '21:00'
     doctors: 1

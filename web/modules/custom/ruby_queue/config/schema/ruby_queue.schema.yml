@@ -8,6 +8,12 @@ ruby_queue.settings:
     patients_per_doctor_hour:
       type: integer
       label: 'Patients per doctor per hour'
+    average_consult_minutes:
+      type: integer
+      label: 'Average consultation in minutes, used until there is enough real data'
+    show_public_wait:
+      type: boolean
+      label: 'Show the live wait on the website'
     shifts:
       type: mapping
       label: 'OPD shifts'
@@ -23,9 +29,12 @@ ruby_queue.shift:
   type: mapping
   label: 'Shift'
   mapping:
-    hours:
-      type: float
-      label: 'Consulting hours'
+    start:
+      type: string
+      label: 'Start time (HH:MM, clinic time)'
+    end:
+      type: string
+      label: 'End time (HH:MM, clinic time)'
     doctors:
       type: integer
       label: 'Doctors on duty'
