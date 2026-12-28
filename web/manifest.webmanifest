@@ -1,0 +1,22 @@
+{
+  "name": "Ruby Health Care Center",
+  "short_name": "Ruby Clinic",
+  "description": "Ruby Health Care Center appointments, reception and clinic portal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7fbfa",
+  "theme_color": "#0b6f72",
+  "icons": [
+    {
+      "src": "/themes/custom/ruby/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/themes/custom/ruby/images/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

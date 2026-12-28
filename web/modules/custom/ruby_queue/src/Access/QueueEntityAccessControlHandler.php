@@ -28,6 +28,16 @@ final class QueueEntityAccessControlHandler extends EntityAccessControlHandler {
         ? AccessResult::allowedIfHasPermission($account, 'view queue audit log')
         : AccessResult::allowedIfHasPermission($account, 'administer ruby queue');
     }
+    if ($entity->getEntityTypeId() === 'ruby_visit') {
+      return match ($operation) {
+        'view', 'update' => AccessResult::allowedIfHasPermissions($account, [
+          'access reception desk',
+          'access doctor desk',
+          'administer ruby queue',
+        ], 'OR'),
+        default => AccessResult::allowedIfHasPermission($account, 'administer ruby queue'),
+      };
+    }
     return match ($operation) {
       'view' => AccessResult::allowedIfHasPermissions($account, [
         'access reception desk',

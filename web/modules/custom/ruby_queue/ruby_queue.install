@@ -55,3 +55,62 @@ function ruby_queue_update_11002(): string {
   $config->save();
   return 'Queue shifts now use start and end times.';
 }
+
+/**
+ * Adds the doctor-desk consultation fields.
+ */
+function ruby_queue_update_11003(): string {
+  $fields = [
+    'consultation_started' => BaseFieldDefinition::create('timestamp')->setLabel(t('Consultation started')),
+    'consultation_completed' => BaseFieldDefinition::create('timestamp')->setLabel(t('Consultation completed')),
+    'doctor_notes' => BaseFieldDefinition::create('text_long')->setLabel(t('Private consultation notes')),
+    'prescription' => BaseFieldDefinition::create('text_long')->setLabel(t('Prescription')),
+    'follow_up_date' => BaseFieldDefinition::create('datetime')->setLabel(t('Follow-up date'))->setSetting('datetime_type', 'date'),
+    'treated_by' => BaseFieldDefinition::create('entity_reference')->setLabel(t('Seen by'))->setSetting('target_type', 'user'),
+  ];
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  foreach ($fields as $name => $field) {
+    $manager->installFieldStorageDefinition($name, 'ruby_visit', 'ruby_queue', $field);
+  }
+  return 'Added doctor-desk consultation fields.';
+}
+
+/**
+ * Installs staff leave request storage.
+ */
+function ruby_queue_update_11004(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_staff_leave');
+  $manager->installEntityType($entity_type);
+  return 'Installed staff leave request storage.';
+}
+
+/**
+ * Installs clinic holiday storage.
+ */
+function ruby_queue_update_11005(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_clinic_holiday');
+  $manager->installEntityType($entity_type);
+  return 'Installed clinic holiday storage.';
+}
+
+/**
+ * Installs staff attendance records.
+ */
+function ruby_queue_update_11006(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_staff_attendance');
+  $manager->installEntityType($entity_type);
+  return 'Installed staff attendance storage.';
+}
+
+/**
+ * Installs staff attendance correction requests.
+ */
+function ruby_queue_update_11007(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_attendance_correction');
+  $manager->installEntityType($entity_type);
+  return 'Installed attendance correction request storage.';
+}

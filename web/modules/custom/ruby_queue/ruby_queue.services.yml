@@ -2,6 +2,9 @@ services:
   ruby_queue.manager:
     class: Drupal\ruby_queue\QueueManager
     arguments: ['@entity_type.manager', '@database', '@lock', '@current_user', '@datetime.time', '@date.formatter', '@config.factory', '@state']
+  ruby_queue.attendance_manager:
+    class: Drupal\ruby_queue\StaffAttendanceManager
+    arguments: ['@entity_type.manager', '@lock', '@current_user', '@datetime.time']
   ruby_queue.idle_logout:
     class: Drupal\ruby_queue\EventSubscriber\IdleLogoutSubscriber
     arguments: ['@current_user', '@config.factory', '@datetime.time', '@Drupal\user\LogoutFinalizer']

@@ -1,0 +1,4 @@
+ruby_portal access:
+  title: 'Access the Ruby portal'
+  description: 'Access portal features enabled for this account.'
+  restrict access: true

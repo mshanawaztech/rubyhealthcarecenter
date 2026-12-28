@@ -8,6 +8,38 @@ ruby_queue.reception:
   options:
     _admin_route: TRUE
     no_cache: TRUE
+ruby_queue.doctor:
+  path: '/doctor'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\DoctorController::desk'
+    _title: 'Doctor desk'
+  requirements:
+    _permission: 'access doctor desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.doctor_next:
+  path: '/doctor/visit/{ruby_visit}/call-next'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\DoctorController::callNext'
+  requirements:
+    _permission: 'access doctor desk'
+    _csrf_token: 'TRUE'
+  options:
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
+ruby_queue.doctor_complete:
+  path: '/doctor/visit/{ruby_visit}/complete'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\ConsultationForm'
+    _title: 'Complete consultation'
+  requirements:
+    _permission: 'access doctor desk'
+  options:
+    parameters:
+      ruby_visit:
+        type: entity:ruby_visit
 ruby_queue.queue_json:
   path: '/reception/queue.json'
   defaults:
@@ -88,6 +120,121 @@ ruby_queue.settings:
     _title: 'Reception queue settings'
   requirements:
     _permission: 'administer ruby queue'
+ruby_queue.staff_leave_request:
+  path: '/staff/leave/request'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\StaffLeaveRequestForm'
+    _title: 'Request leave'
+  requirements:
+    _permission: 'request own staff leave'
+ruby_queue.staff_leave:
+  path: '/admin/people/staff-leave'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffLeaveController::requests'
+    _title: 'Staff leave requests'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.staff_leave_decision:
+  path: '/admin/people/staff-leave/{ruby_staff_leave}/{decision}'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffLeaveController::decide'
+  requirements:
+    _permission: 'manage staff roster'
+    _csrf_token: 'TRUE'
+    decision: 'approve|reject'
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_staff_leave:
+        type: entity:ruby_staff_leave
+ruby_queue.clinic_holidays:
+  path: '/admin/config/system/clinic-holidays'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ClinicHolidayController::listing'
+    _title: 'Clinic holidays'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.clinic_holiday_add:
+  path: '/admin/config/system/clinic-holidays/add'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\ClinicHolidayForm'
+    _title: 'Add clinic holiday'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+ruby_queue.clinic_holiday_remove:
+  path: '/admin/config/system/clinic-holidays/{ruby_clinic_holiday}/remove'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\ClinicHolidayController::remove'
+  requirements:
+    _permission: 'manage staff roster'
+    _csrf_token: 'TRUE'
+    ruby_clinic_holiday: '\d+'
+ruby_queue.attendance_kiosk:
+  path: '/admin/people/attendance'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::kiosk'
+    _title: 'Staff attendance QR'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.attendance_qr:
+  path: '/admin/people/attendance/qr.svg'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::qr'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    no_cache: TRUE
+ruby_queue.attendance_punch:
+  path: '/staff/attendance/punch/{token}'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\AttendancePunchForm'
+    _title: 'Staff attendance'
+  requirements:
+    _permission: 'record own attendance'
+    token: '\d{7,10}\.[a-f0-9]{64}'
+  options:
+    no_cache: TRUE
+ruby_queue.attendance_correction:
+  path: '/staff/attendance/correction'
+  defaults:
+    _form: '\Drupal\ruby_queue\Form\AttendanceCorrectionForm'
+    _title: 'Request a missed-punch correction'
+  requirements:
+    _permission: 'request attendance correction'
+ruby_queue.attendance_corrections:
+  path: '/admin/people/attendance/corrections'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::corrections'
+    _title: 'Attendance corrections'
+  requirements:
+    _permission: 'manage staff roster'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_queue.attendance_correction_decide:
+  path: '/admin/people/attendance/corrections/{ruby_attendance_correction}/{decision}'
+  defaults:
+    _controller: '\Drupal\ruby_queue\Controller\StaffAttendanceController::decideCorrection'
+  requirements:
+    _permission: 'manage staff roster'
+    _csrf_token: 'TRUE'
+    decision: 'approve|reject'
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_attendance_correction:
+        type: entity:ruby_attendance_correction
 ruby_queue.monitor:
   path: '/monitor/{key}'
   defaults:

@@ -1,0 +1,5 @@
+name: Ruby Portal
+type: module
+description: 'Portal surfaces and disabled integration placeholders for Ruby Health Care Center.'
+package: Ruby
+core_version_requirement: ^11

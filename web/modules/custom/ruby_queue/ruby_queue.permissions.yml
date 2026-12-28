@@ -2,6 +2,10 @@ access reception desk:
   title: 'Use the reception desk'
   description: 'See today''s queue, add walk-ins and move patients through the queue.'
   restrict access: true
+access doctor desk:
+  title: 'Use the doctor desk'
+  description: 'Call patients, review their visit and save the consultation note.'
+  restrict access: true
 record vitals:
   title: 'Record vitals at check-in'
   restrict access: true
@@ -18,4 +22,20 @@ view queue audit log:
 administer ruby queue:
   title: 'Administer the queue'
   description: 'Edit or correct any patient or visit record.'
+  restrict access: true
+request own staff leave:
+  title: 'Request own staff leave'
+  description: 'Submit leave dates for management review.'
+  restrict access: true
+manage staff roster:
+  title: 'Manage staff roster and leave'
+  description: 'Configure doctor rosters and approve or reject leave requests.'
+  restrict access: true
+record own attendance:
+  title: 'Record own attendance'
+  description: 'Check in or out using the clinic QR code.'
+  restrict access: true
+request attendance correction:
+  title: 'Request attendance correction'
+  description: 'Submit a missed-punch request for manager review.'
   restrict access: true

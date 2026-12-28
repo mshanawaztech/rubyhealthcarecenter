@@ -13,6 +13,9 @@ label: Nurse
 weight: 6
 is_admin: false
 permissions:
+  - 'request own staff leave'
+  - 'record own attendance'
+  - 'request attendance correction'
   - 'access content overview'
   - 'access navigation'
   - 'access reception desk'

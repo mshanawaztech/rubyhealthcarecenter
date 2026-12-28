@@ -17,3 +17,39 @@ ruby_queue.settings:
   description: 'Patients per doctor-hour, shift hours and the staff idle sign-out.'
   route_name: ruby_queue.settings
   parent: system.admin_config_system
+ruby_queue.doctor:
+  title: 'Doctor desk'
+  description: 'Today''s calls, consultation and follow-up.'
+  route_name: ruby_queue.doctor
+  parent: system.admin
+  weight: -19
+ruby_queue.staff_leave_request:
+  title: 'Request leave'
+  route_name: ruby_queue.staff_leave_request
+  parent: system.admin
+  weight: -18
+ruby_queue.staff_leave:
+  title: 'Staff leave requests'
+  route_name: ruby_queue.staff_leave
+  parent: system.admin_people
+  weight: 20
+ruby_queue.clinic_holidays:
+  title: 'Clinic holidays'
+  route_name: ruby_queue.clinic_holidays
+  parent: system.admin_config_system
+  weight: 10
+ruby_queue.attendance_kiosk:
+  title: 'Staff attendance QR'
+  route_name: ruby_queue.attendance_kiosk
+  parent: system.admin_people
+  weight: 21
+ruby_queue.attendance_corrections:
+  title: 'Attendance corrections'
+  route_name: ruby_queue.attendance_corrections
+  parent: system.admin_people
+  weight: 22
+ruby_queue.attendance_correction:
+  title: 'Request attendance correction'
+  route_name: ruby_queue.attendance_correction
+  parent: system.admin
+  weight: -17
