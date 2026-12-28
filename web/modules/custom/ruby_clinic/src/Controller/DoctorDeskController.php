@@ -94,7 +94,7 @@ final class DoctorDeskController extends ControllerBase {
           ['data' => ['#markup' => '<strong>' . Html::escape((string) $visit->get('token')->value) . '</strong>']],
           ['data' => ['#markup' => '<strong>' . Html::escape($patient?->label() ?? '?') . '</strong><br><small>' . Html::escape(trim($age . ' ' . strtoupper((string) $patient?->get('sex')->value))) . '</small>' . ($visit->get('squeeze_in')->value ? ' <span class="rc-tag">' . $this->t('Squeeze-in') . '</span>' : '')]],
           // Plain strings: the table template escapes them.
-          (string) $visit->get('visit_type')->value,
+          $this->visitType($visit),
           ClinicalRecords::vitalsLine($visit) ?: '—',
           ['data' => ['#markup' => '<span class="rc-status rc-status--' . $status . '">' . (Visit::STATUSES[$status] ?? $status) . '</span>']],
           ['data' => $links],
@@ -160,6 +160,15 @@ final class DoctorDeskController extends ControllerBase {
     }
     $build['#cache']['max-age'] = 0;
     return $build;
+  }
+
+  /**
+   * The visit type's label, e.g. "General medicine" rather than "general".
+   */
+  private function visitType(Visit $visit): string {
+    $value = (string) $visit->get('visit_type')->value;
+    $labels = $visit->get('visit_type')->getFieldDefinition()->getSetting('allowed_values') ?? [];
+    return (string) ($labels[$value] ?? $value);
   }
 
   /**

@@ -12,5 +12,5 @@ ruby_clinic.settings:
       type: string
       label: 'Prescription paper size'
     footer:
-      type: label
+      type: string
       label: 'Line printed at the bottom of prescriptions'
