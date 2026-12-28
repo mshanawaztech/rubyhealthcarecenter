@@ -37,6 +37,9 @@ final class ConsultationForm extends FormBase {
       $form['#markup'] = $this->t('Visit not found.');
       return $form;
     }
+    if ($ruby_visit->status() === 'called') {
+      $this->queue->moveTo($ruby_visit, 'with_doctor');
+    }
     $form_state->set('ruby_visit', $ruby_visit->id());
     $patient = $ruby_visit->patient();
     $form['patient'] = ['#markup' => '<h2>' . $this->t('@name — @token', [

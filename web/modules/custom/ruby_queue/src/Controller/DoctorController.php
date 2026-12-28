@@ -44,7 +44,7 @@ final class DoctorController extends ControllerBase {
       }
       $patient = $visit->patient();
       $actions = [];
-      if ($visit->status() === 'waiting' || $visit->status() === 'arrived') {
+      if ($visit->status() === 'waiting') {
         $actions[] = [
           '#type' => 'link',
           '#title' => $this->t('Call next'),
