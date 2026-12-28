@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\ruby_queue\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Url;
 use Drupal\ruby_queue\Entity\Visit;
@@ -20,6 +21,7 @@ final class DoctorController extends ControllerBase {
   public function __construct(
     private readonly QueueManager $queue,
     private readonly DateFormatterInterface $dateFormatter,
+    private readonly CsrfTokenGenerator $csrfToken,
   ) {}
 
   /**
@@ -29,6 +31,7 @@ final class DoctorController extends ControllerBase {
     return new static(
       $container->get('ruby_queue.manager'),
       $container->get('date.formatter'),
+      $container->get('csrf_token'),
     );
   }
 
@@ -45,10 +48,14 @@ final class DoctorController extends ControllerBase {
       $patient = $visit->patient();
       $actions = [];
       if ($visit->status() === 'waiting') {
+        $callUrl = Url::fromRoute('ruby_queue.doctor_next', ['ruby_visit' => $visit->id()]);
+        $callUrl->setOption('query', [
+          'token' => $this->csrfToken->get('/doctor/visit/' . $visit->id() . '/call-next'),
+        ]);
         $actions[] = [
           '#type' => 'link',
           '#title' => $this->t('Call next'),
-          '#url' => Url::fromRoute('ruby_queue.doctor_next', ['ruby_visit' => $visit->id()]),
+          '#url' => $callUrl,
           '#attributes' => ['class' => ['button', 'button--primary', 'button--small']],
         ];
       }
