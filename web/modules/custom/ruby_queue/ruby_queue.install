@@ -94,3 +94,23 @@ function ruby_queue_update_11005(): string {
   $manager->installEntityType($entity_type);
   return 'Installed clinic holiday storage.';
 }
+
+/**
+ * Installs staff attendance records.
+ */
+function ruby_queue_update_11006(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_staff_attendance');
+  $manager->installEntityType($entity_type);
+  return 'Installed staff attendance storage.';
+}
+
+/**
+ * Installs staff attendance correction requests.
+ */
+function ruby_queue_update_11007(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('ruby_attendance_correction');
+  $manager->installEntityType($entity_type);
+  return 'Installed attendance correction request storage.';
+}
