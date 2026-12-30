@@ -1,0 +1,20 @@
+ruby_careers.hiring:
+  title: 'Hiring'
+  description: 'Job posts, applications, interviews and offer letters.'
+  route_name: ruby_careers.pipeline
+  parent: system.admin
+  weight: -15
+ruby_careers.jobs:
+  title: 'Job posts'
+  route_name: ruby_careers.jobs
+  parent: ruby_careers.hiring
+ruby_careers.settings:
+  title: 'Careers settings'
+  description: 'Offer letter template, hiring email address and how long CVs are kept.'
+  route_name: ruby_careers.settings
+  parent: system.admin_config_system
+ruby_careers.public:
+  title: 'Careers'
+  route_name: ruby_careers.careers
+  menu_name: main
+  weight: 45

@@ -1,0 +1,8 @@
+ruby_careers.pipeline_tab:
+  title: 'Applications'
+  route_name: ruby_careers.pipeline
+  base_route: ruby_careers.pipeline
+ruby_careers.jobs_tab:
+  title: 'Job posts'
+  route_name: ruby_careers.jobs
+  base_route: ruby_careers.pipeline

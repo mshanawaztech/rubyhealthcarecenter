@@ -1,0 +1,123 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Ruby Careers.
+ */
+
+declare(strict_types=1);
+
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_mail().
+ *
+ * Offer emails carry only a private link: the pay and terms stay on the
+ * page, not in inboxes.
+ */
+function ruby_careers_mail(string $key, array &$message, array $params): void {
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $message['from'] = $from;
+    $message['headers']['From'] = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['headers']['Sender'] = $from;
+    $message['headers']['Reply-to'] = $from;
+  }
+  $vars = [
+    '@name' => $params['name'] ?? '',
+    '@job' => $params['job'] ?? '',
+    '@url' => $params['url'] ?? '',
+  ];
+  $sign = t('Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032');
+  switch ($key) {
+    case 'application_received':
+      $message['subject'] = t('We received your application: @job', $vars);
+      $message['body'][] = t('Dear @name,', $vars);
+      $message['body'][] = t('Thank you for applying for @job at Ruby Health Care Center. We read every application and will contact you if you are shortlisted.', $vars);
+      $message['body'][] = t('We keep your CV for 6 months and then delete it. To withdraw your application or ask us to delete it sooner, reply to this email.');
+      break;
+
+    case 'application_alert':
+      $message['subject'] = t('New application: @job', $vars);
+      $message['body'][] = t('@name applied for @job.', $vars);
+      $message['body'][] = t('Open it in the hiring screen: @url', $vars);
+      break;
+
+    case 'interview_invite':
+      $message['subject'] = t('Interview invitation: @job', $vars);
+      $message['body'][] = t('Dear @name,', $vars);
+      $message['body'][] = t('Thank you for your application for @job. We would like to meet you.', $vars);
+      $message['body'][] = t('When: @when', ['@when' => $params['when'] ?? '']);
+      $message['body'][] = t('Where: @place', ['@place' => $params['place'] ?? '']);
+      if (trim((string) ($params['message'] ?? '')) !== '') {
+        $message['body'][] = (string) $params['message'];
+      }
+      $message['body'][] = t('Please bring your original certificates, council registration and a photo ID. Reply to this email to confirm or to ask for another time.');
+      break;
+
+    case 'offer_ready':
+      $message['subject'] = t('Your offer letter from Ruby Health Care Center');
+      $message['body'][] = t('Dear @name,', $vars);
+      $message['body'][] = t('We are pleased to offer you the position of @job. Your offer letter is ready at this private link:', $vars);
+      $message['body'][] = (string) ($params['url'] ?? '');
+      $message['body'][] = t('You can read, print and accept it there. Please reply by @by.', ['@by' => $params['by'] ?? '']);
+      $message['body'][] = t('Keep this link private: anyone with it can see your offer.');
+      break;
+
+    case 'offer_reply':
+      $message['subject'] = t('Offer @answer: @name, @job', $vars + ['@answer' => $params['answer'] ?? '']);
+      $message['body'][] = t('@name has @answer the offer for @job.', $vars + ['@answer' => $params['answer'] ?? '']);
+      $message['body'][] = t('Open the application: @url', $vars);
+      break;
+
+    default:
+      return;
+  }
+  $message['body'][] = $sign;
+}
+
+/**
+ * Implements hook_cron().
+ */
+function ruby_careers_cron(): void {
+  \Drupal::service('ruby_careers.hiring')->purgeOldCvs();
+}
+
+/**
+ * Implements hook_file_download().
+ *
+ * CVs are private: only hiring managers can download them.
+ */
+function ruby_careers_file_download(string $uri): array|int|null {
+  if (!str_starts_with($uri, 'private://careers/')) {
+    return NULL;
+  }
+  if (!\Drupal::currentUser()->hasPermission('manage hiring')) {
+    return -1;
+  }
+  return [
+    'Content-Type' => 'application/octet-stream',
+    'Content-Disposition' => 'attachment',
+    'X-Content-Type-Options' => 'nosniff',
+    'Cache-Control' => 'private, no-store',
+  ];
+}
+
+/**
+ * Implements hook_menu_links_discovered_alter().
+ *
+ * "Careers" shows in the main menu only while a job is open.
+ */
+function ruby_careers_menu_links_discovered_alter(array &$links): void {
+  if (!isset($links['ruby_careers.public'])) {
+    return;
+  }
+  try {
+    $open = (bool) \Drupal::service('ruby_careers.hiring')->openJobs();
+  }
+  catch (\Throwable $e) {
+    // Tables not installed yet (during module install).
+    $open = FALSE;
+  }
+  $links['ruby_careers.public']['enabled'] = (int) $open;
+}

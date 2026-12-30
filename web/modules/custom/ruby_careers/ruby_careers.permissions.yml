@@ -1,0 +1,4 @@
+manage hiring:
+  title: 'Manage hiring'
+  description: 'Job posts, applications and CVs, interviews and offer letters. Includes pay details: give it to managers only.'
+  restrict access: true

@@ -1,0 +1,9 @@
+name: Ruby Careers
+type: module
+description: 'Careers and hiring: job posts, applications with private CVs, interview invitations, offer letters accepted online, and staff logins for new joiners.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:file
+  - drupal:options
+  - drupal:user
