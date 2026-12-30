@@ -17,12 +17,6 @@ ruby_queue.settings:
   description: 'Patients per doctor-hour, shift hours and the staff idle sign-out.'
   route_name: ruby_queue.settings
   parent: system.admin_config_system
-ruby_queue.doctor:
-  title: 'Doctor desk'
-  description: 'Today''s calls, consultation and follow-up.'
-  route_name: ruby_queue.doctor
-  parent: system.admin
-  weight: -19
 ruby_queue.staff_leave_request:
   title: 'Request leave'
   route_name: ruby_queue.staff_leave_request

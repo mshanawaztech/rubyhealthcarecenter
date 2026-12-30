@@ -95,6 +95,9 @@ final class Patient extends ContentEntityBase {
     $fields['sex'] = BaseFieldDefinition::create('list_string')
       ->setLabel(t('Sex'))
       ->setSetting('allowed_values', ['f' => 'Female', 'm' => 'Male', 'o' => 'Other']);
+    $fields['email'] = BaseFieldDefinition::create('email')
+      ->setLabel(t('Email'))
+      ->setDescription(t('Optional. Used only to send links to the patient, never medical details.'));
     $fields['privacy_consent'] = BaseFieldDefinition::create('timestamp')
       ->setLabel(t('Privacy notice accepted'))
       ->setDescription(t('When the patient was shown the privacy notice and agreed to their details being kept for their care.'));

@@ -6,7 +6,6 @@ namespace Drupal\ruby_queue\Form;
 
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Form\ConfigFormBase;
-use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\ruby_queue\QueueManager;

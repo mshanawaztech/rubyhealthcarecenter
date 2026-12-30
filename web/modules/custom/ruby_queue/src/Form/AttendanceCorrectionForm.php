@@ -23,6 +23,9 @@ final class AttendanceCorrectionForm extends FormBase {
     private readonly TimeInterface $time,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('entity_type.manager'),
@@ -31,10 +34,16 @@ final class AttendanceCorrectionForm extends FormBase {
     );
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function getFormId(): string {
     return 'ruby_queue_attendance_correction';
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $form['attendance_date'] = [
       '#type' => 'date',
@@ -64,6 +73,9 @@ final class AttendanceCorrectionForm extends FormBase {
     return $form;
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     $date = (string) $form_state->getValue('attendance_date');
     $today = $this->dateFormatter->format($this->time->getRequestTime(), 'custom', 'Y-m-d', QueueManager::TIMEZONE);
@@ -107,6 +119,9 @@ final class AttendanceCorrectionForm extends FormBase {
     }
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->entityTypeManager->getStorage('ruby_attendance_correction')->create([
       'staff' => $this->currentUser()->id(),

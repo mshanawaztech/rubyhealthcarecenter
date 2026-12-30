@@ -1,3 +1,5 @@
 medicines: {  }
 paper_size: A5
+mail_from: appointments@rubyhealthcarecenter.com
+link_days: 90
 footer: 'Take medicines as prescribed. For an emergency, go to the nearest hospital.'

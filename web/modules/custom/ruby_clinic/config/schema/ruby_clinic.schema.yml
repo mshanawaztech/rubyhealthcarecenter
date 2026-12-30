@@ -11,6 +11,12 @@ ruby_clinic.settings:
     paper_size:
       type: string
       label: 'Prescription paper size'
+    mail_from:
+      type: email
+      label: 'Prescription link emails are sent from'
+    link_days:
+      type: integer
+      label: 'Days the patient link keeps working'
     footer:
       type: string
       label: 'Line printed at the bottom of prescriptions'

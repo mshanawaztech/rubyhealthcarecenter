@@ -24,6 +24,9 @@ final class StaffLeaveRequestForm extends FormBase {
     private readonly DateFormatterInterface $dateFormatter,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('entity_type.manager'),
@@ -32,10 +35,16 @@ final class StaffLeaveRequestForm extends FormBase {
     );
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function getFormId(): string {
     return 'ruby_queue_staff_leave_request';
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $form['start_date'] = [
       '#type' => 'date',
@@ -64,6 +73,9 @@ final class StaffLeaveRequestForm extends FormBase {
     return $form;
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     $start = (string) $form_state->getValue('start_date');
     $end = (string) $form_state->getValue('end_date');
@@ -88,6 +100,9 @@ final class StaffLeaveRequestForm extends FormBase {
     }
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $request = $this->entityTypeManager->getStorage('ruby_staff_leave')->create([
       'staff' => $this->currentUser()->id(),

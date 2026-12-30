@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace Drupal\ruby_clinic;
 
 use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Component\Utility\Crypt;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Flood\FloodInterface;
+use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 use Drupal\ruby_clinic\Entity\Consultation;
 use Drupal\ruby_queue\Entity\Patient;
@@ -36,6 +40,10 @@ final class ClinicalRecords {
    *   The config factory.
    * @param \Drupal\Core\Datetime\DateFormatterInterface $dateFormatter
    *   The date formatter.
+   * @param \Drupal\Core\Flood\FloodInterface $flood
+   *   Flood control, limiting wrong codes on a patient link.
+   * @param \Drupal\Core\Mail\MailManagerInterface $mailManager
+   *   The mail manager.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -44,7 +52,19 @@ final class ClinicalRecords {
     private readonly TimeInterface $time,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly DateFormatterInterface $dateFormatter,
+    private readonly FloodInterface $flood,
+    private readonly MailManagerInterface $mailManager,
   ) {}
+
+  /**
+   * Wrong codes allowed per link and address in LINK_WINDOW seconds.
+   */
+  public const LINK_ATTEMPTS = 5;
+
+  /**
+   * Window for LINK_ATTEMPTS, in seconds.
+   */
+  public const LINK_WINDOW = 3600;
 
   /**
    * The consultation for a visit, optionally starting one.
@@ -143,6 +163,7 @@ final class ClinicalRecords {
     if ($finish) {
       $consultation->set('status', 'final');
       $consultation->set('finished', $this->time->getRequestTime());
+      $this->prepareLink($consultation);
     }
     $consultation->save();
     if ($visit) {
@@ -151,6 +172,128 @@ final class ClinicalRecords {
         $this->queue->moveTo($visit, 'completed');
       }
     }
+    $email = $finish ? trim((string) $consultation->patient()?->get('email')->value) : '';
+    if ($email !== '') {
+      $this->sendLink($consultation, $email);
+    }
+  }
+
+  /**
+   * The prescription as escaped HTML.
+   *
+   * Shared by the print page and the patient's link page.
+   */
+  public function prescriptionBody(Consultation $consultation): string {
+    $body = '';
+    foreach (['complaint' => 'Complaint', 'findings' => 'Findings', 'diagnosis' => 'Diagnosis'] as $field => $label) {
+      $value = trim((string) $consultation->get($field)->value);
+      if ($value !== '') {
+        $body .= '<p><b>' . $label . ':</b> ' . nl2br(Html::escape($value)) . '</p>';
+      }
+    }
+    $rows = '';
+    foreach ($consultation->medicines() as $i => $item) {
+      $rows .= '<tr><td>' . ($i + 1) . '</td><td><b>' . Html::escape($item['name']) . '</b>'
+        . ($item['note'] !== '' ? '<br><small>' . Html::escape($item['note']) . '</small>' : '')
+        . '</td><td>' . Html::escape($item['dose']) . '</td><td>' . Html::escape($item['when']) . '</td><td>'
+        . Html::escape($item['days'] !== '' ? $item['days'] . ' days' : '') . '</td></tr>';
+    }
+    if ($rows !== '') {
+      $body .= '<h2>℞</h2><table class="rx"><thead><tr><th>#</th><th>Medicine</th><th>Dose</th><th>When</th><th>For</th></tr></thead><tbody>' . $rows . '</tbody></table>';
+    }
+    if ($advice = trim((string) $consultation->get('advice')->value)) {
+      $body .= '<p><b>Advice:</b> ' . nl2br(Html::escape($advice)) . '</p>';
+    }
+    if ($date = $consultation->get('follow_up')->value) {
+      $body .= '<p><b>Follow-up:</b> ' . Html::escape(date('l, j F Y', strtotime($date))) . '</p>';
+    }
+    if ($corrections = trim((string) $consultation->get('corrections')->value)) {
+      $body .= '<p class="corr"><b>Corrections:</b><br>' . nl2br(Html::escape($corrections)) . '</p>';
+    }
+    return $body;
+  }
+
+  /**
+   * Gives a consultation its patient link and code, if it has none yet.
+   *
+   * Does not save; the caller saves.
+   */
+  public function prepareLink(Consultation $consultation): void {
+    if (!$consultation->get('link_token')->isEmpty()) {
+      return;
+    }
+    $days = max(1, (int) ($this->configFactory->get('ruby_clinic.settings')->get('link_days') ?? 90));
+    $consultation->set('link_token', Crypt::randomBytesBase64(32));
+    $consultation->set('link_code', sprintf('%06d', random_int(0, 999999)));
+    $consultation->set('link_until', $this->time->getRequestTime() + $days * 86400);
+  }
+
+  /**
+   * The patient link as an absolute URL, or '' when there is none.
+   */
+  public function linkUrl(Consultation $consultation): string {
+    $token = (string) $consultation->get('link_token')->value;
+    return $token === '' ? '' : Url::fromRoute('ruby_clinic.patient_link', ['token' => $token], ['absolute' => TRUE])->toString();
+  }
+
+  /**
+   * The finished, unexpired consultation behind a patient link token.
+   */
+  public function findByToken(string $token): ?Consultation {
+    if ($token === '' || strlen($token) > 64) {
+      return NULL;
+    }
+    $found = $this->entityTypeManager->getStorage('ruby_consultation')->loadByProperties(['link_token' => $token]);
+    $consultation = reset($found);
+    if (!$consultation instanceof Consultation || !$consultation->isFinal()
+      || !hash_equals((string) $consultation->get('link_token')->value, $token)
+      || (int) $consultation->get('link_until')->value < $this->time->getRequestTime()) {
+      return NULL;
+    }
+    return $consultation;
+  }
+
+  /**
+   * Whether more codes may be tried on this link from this address.
+   */
+  public function linkAttemptAllowed(Consultation $consultation, string $ip): bool {
+    return $this->flood->isAllowed('ruby_clinic.patient_link', self::LINK_ATTEMPTS, self::LINK_WINDOW, $consultation->id() . ':' . $ip);
+  }
+
+  /**
+   * Checks a code; wrong codes count towards the limit.
+   */
+  public function checkLinkCode(Consultation $consultation, string $code, string $ip): bool {
+    $expected = (string) $consultation->get('link_code')->value;
+    $ok = $expected !== '' && hash_equals($expected, preg_replace('/\D/', '', $code) ?? '');
+    if (!$ok) {
+      $this->flood->register('ruby_clinic.patient_link', self::LINK_WINDOW, $consultation->id() . ':' . $ip);
+    }
+    return $ok;
+  }
+
+  /**
+   * Emails the patient their link: no code, no medical details.
+   *
+   * @return bool
+   *   Whether the mail system accepted the message.
+   */
+  public function sendLink(Consultation $consultation, string $email): bool {
+    $url = $this->linkUrl($consultation);
+    if ($url === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+      return FALSE;
+    }
+    $result = $this->mailManager->mail('ruby_clinic', 'prescription_link', $email, 'en', [
+      'name' => (string) $consultation->patient()?->get('first_name')->value,
+      'url' => $url,
+      'until' => $this->dateFormatter->format((int) $consultation->get('link_until')->value, 'custom', 'j F Y', QueueManager::TIMEZONE),
+      'from' => (string) ($this->configFactory->get('ruby_clinic.settings')->get('mail_from') ?: ''),
+    ]);
+    $sent = !empty($result['result']);
+    if ($visit = $consultation->visit()) {
+      $this->queue->log($visit, $sent ? 'link emailed' : 'link email failed', $visit->status(), $visit->status(), 'prescription link');
+    }
+    return $sent;
   }
 
   /**
@@ -214,7 +357,13 @@ final class ClinicalRecords {
     }
     $meds = [];
     foreach ($consultation->medicines() as $item) {
-      $meds[] = implode(' · ', array_filter([$item['name'], $item['dose'], $item['when'], $item['days'] !== '' ? $item['days'] . ' days' : '', $item['note']]));
+      $meds[] = implode(' · ', array_filter([
+        $item['name'],
+        $item['dose'],
+        $item['when'],
+        $item['days'] !== '' ? $item['days'] . ' days' : '',
+        $item['note'],
+      ]));
     }
     if ($meds) {
       $lines[] = ['#theme' => 'item_list', '#title' => 'Medicines', '#items' => $meds];

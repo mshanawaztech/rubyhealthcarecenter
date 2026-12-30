@@ -21,6 +21,9 @@ final class AttendancePunchForm extends FormBase {
     private readonly QueueManager $queue,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('ruby_queue.attendance_manager'),
@@ -28,10 +31,16 @@ final class AttendancePunchForm extends FormBase {
     );
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function getFormId(): string {
     return 'ruby_queue_attendance_punch';
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state, string $token = ''): array {
     if (!$this->attendance->isValidToken($token)) {
       throw new AccessDeniedHttpException('The clinic attendance QR code has expired.');
@@ -54,6 +63,9 @@ final class AttendancePunchForm extends FormBase {
     return $form;
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     try {
       $action = $this->attendance->punch((string) $form_state->get('attendance_token'));

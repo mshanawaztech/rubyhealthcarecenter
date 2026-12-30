@@ -11,6 +11,9 @@ use Drupal\Core\Controller\ControllerBase;
  */
 final class PortalController extends ControllerBase {
 
+  /**
+   * Lists the portal features that are not switched on yet, and why.
+   */
   public function dashboard(): array {
     $features = [
       'Online booking' => 'Needs doctor rosters, availability and email-code sign-in.',
@@ -27,8 +30,8 @@ final class PortalController extends ControllerBase {
     $items = [];
     foreach ($features as $title => $reason) {
       $items[] = [
-        '#markup' => '<article><h2>' . $this->t($title) . '</h2><p><strong>'
-          . $this->t('Disabled') . '</strong> - ' . $this->t($reason) . '</p></article>',
+        '#markup' => '<article><h2>' . $title . '</h2><p><strong>'
+          . $this->t('Disabled') . '</strong> - ' . $reason . '</p></article>',
       ];
     }
     return [
@@ -42,6 +45,9 @@ final class PortalController extends ControllerBase {
     ];
   }
 
+  /**
+   * The page shown for a portal feature that is not switched on yet.
+   */
   public function placeholder(string $feature): array {
     return [
       '#markup' => '<p><strong>' . $this->t('Not enabled') . '</strong></p><p>'
@@ -50,4 +56,5 @@ final class PortalController extends ControllerBase {
       '#cache' => ['max-age' => 0],
     ];
   }
+
 }

@@ -30,6 +30,9 @@ final class StaffAttendanceController extends ControllerBase {
     private readonly CsrfTokenGenerator $csrfToken,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('ruby_queue.attendance_manager'),
@@ -37,6 +40,9 @@ final class StaffAttendanceController extends ControllerBase {
     );
   }
 
+  /**
+   * The clinic attendance screen with the rotating QR code.
+   */
   public function kiosk(): array {
     $image_url = Url::fromRoute('ruby_queue.attendance_qr')->toString();
     return [
@@ -61,6 +67,9 @@ final class StaffAttendanceController extends ControllerBase {
     ];
   }
 
+  /**
+   * The current attendance QR code as an SVG image.
+   */
   public function qr(): Response {
     $url = Url::fromRoute('ruby_queue.attendance_punch', [
       'token' => $this->attendance->currentToken(),
@@ -84,6 +93,9 @@ final class StaffAttendanceController extends ControllerBase {
     ]);
   }
 
+  /**
+   * Lists attendance correction requests for approval.
+   */
   public function corrections(): array {
     $storage = $this->entityTypeManager()->getStorage('ruby_attendance_correction');
     $ids = $storage->getQuery()
@@ -138,6 +150,9 @@ final class StaffAttendanceController extends ControllerBase {
     ];
   }
 
+  /**
+   * Approves or rejects an attendance correction request.
+   */
   public function decideCorrection(StaffAttendanceCorrection $ruby_attendance_correction, string $decision): RedirectResponse {
     if ($ruby_attendance_correction->get('status')->value !== 'pending') {
       $this->messenger()->addWarning($this->t('This correction request has already been reviewed.'));

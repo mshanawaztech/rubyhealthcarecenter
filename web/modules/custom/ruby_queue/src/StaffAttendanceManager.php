@@ -26,11 +26,17 @@ final class StaffAttendanceManager {
     private readonly TimeInterface $time,
   ) {}
 
+  /**
+   * The attendance QR token for the current time window.
+   */
   public function currentToken(): string {
     $window = intdiv($this->time->getRequestTime(), self::TOKEN_WINDOW_SECONDS);
     return $window . '.' . $this->signature($window);
   }
 
+  /**
+   * Whether a scanned token belongs to the current or previous window.
+   */
   public function isValidToken(string $token): bool {
     if (!preg_match('/^(\d{7,10})\.([a-f0-9]{64})$/D', $token, $matches)) {
       return FALSE;
@@ -165,6 +171,9 @@ final class StaffAttendanceManager {
     }
   }
 
+  /**
+   * Rejects an attendance correction request and records the reviewer.
+   */
   public function rejectCorrection(StaffAttendanceCorrection $correction, int $reviewer): void {
     $staff_id = (int) $correction->get('staff')->target_id;
     $date = (string) $correction->get('attendance_date')->value;
@@ -187,12 +196,18 @@ final class StaffAttendanceManager {
     }
   }
 
+  /**
+   * Today's clinic date (Y-m-d) in the clinic's time zone.
+   */
   public function clinicDate(): string {
     return (new \DateTimeImmutable('@' . $this->time->getRequestTime()))
       ->setTimezone(new \DateTimeZone(QueueManager::TIMEZONE))
       ->format('Y-m-d');
   }
 
+  /**
+   * The HMAC signature for one time window, keyed with the site hash salt.
+   */
   private function signature(int $window): string {
     $salt = (string) Settings::get('hash_salt', '');
     if ($salt === '') {
@@ -201,6 +216,9 @@ final class StaffAttendanceManager {
     return hash_hmac('sha256', 'ruby-staff-attendance:' . $window, $salt);
   }
 
+  /**
+   * A clinic date and time (HH:MM) as a Unix timestamp.
+   */
   private function timestamp(string $date, string $time): int {
     if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D', $time)) {
       throw new \RuntimeException('The requested attendance time is invalid.');
