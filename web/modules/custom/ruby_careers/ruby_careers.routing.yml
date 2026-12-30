@@ -4,7 +4,6 @@ ruby_careers.careers:
     _controller: '\Drupal\ruby_careers\Controller\CareersController::list'
     _title: 'Careers'
   requirements:
-    # Public on purpose: the list of open jobs anyone can apply for.
     _access: 'TRUE'
   options:
     no_cache: TRUE

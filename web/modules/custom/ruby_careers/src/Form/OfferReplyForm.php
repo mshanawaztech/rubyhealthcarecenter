@@ -63,7 +63,7 @@ final class OfferReplyForm extends FormBase {
     ];
     $form['date'] = ['#markup' => '<p class="rc-meta">' . $this->hiring->format((int) $offer->get('sent_at')->value, 'j F Y') . '</p>'];
     $form['letter'] = ['#markup' => '<div class="rc-letter">' . nl2br(htmlspecialchars((string) $offer->get('letter')->value, ENT_QUOTES, 'UTF-8')) . '</div>'];
-    $form['print'] = ['#markup' => '<p class="rc-meta">' . $this->t("To keep a copy, use your browser's Print and choose Save as PDF.") . '</p>'];
+    $form['print'] = ['#markup' => '<p class="rc-meta">' . $this->t('To keep a copy, use your browser\'s Print and choose "Save as PDF".') . '</p>'];
     if ($offer->status() !== 'sent') {
       $form['done'] = ['#markup' => '<p><strong>' . $this->t('You @answer this offer on @date. Thank you.', [
         '@answer' => $offer->status() === 'accepted' ? $this->t('accepted') : $this->t('declined'),
@@ -74,7 +74,7 @@ final class OfferReplyForm extends FormBase {
     $form['name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Type your full name to reply'),
-      '#description' => $this->t("This records your reply with today's date."),
+      '#description' => $this->t('This records your reply with today\'s date.'),
       '#maxlength' => 120,
       '#required' => TRUE,
     ];
