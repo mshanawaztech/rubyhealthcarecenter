@@ -1,0 +1,9 @@
+name: Ruby Booking
+type: module
+description: 'Online booking: guest booking by name and mobile, a private manage link, find my bookings with an email code, and check-in into the reception queue.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:options
+  - drupal:user
+  - ruby_queue:ruby_queue

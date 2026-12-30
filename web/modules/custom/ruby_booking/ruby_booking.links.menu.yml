@@ -1,0 +1,15 @@
+ruby_booking.reception:
+  title: 'Online bookings'
+  description: 'Today''s and upcoming online bookings, and check-in.'
+  route_name: ruby_booking.reception
+  parent: ruby_queue.reception
+ruby_booking.settings:
+  title: 'Online booking settings'
+  description: 'Turn online booking on or off, days ahead and the online share of each shift.'
+  route_name: ruby_booking.settings
+  parent: system.admin_config_system
+ruby_booking.public:
+  title: 'Book online'
+  route_name: ruby_booking.book
+  menu_name: main
+  weight: 40
