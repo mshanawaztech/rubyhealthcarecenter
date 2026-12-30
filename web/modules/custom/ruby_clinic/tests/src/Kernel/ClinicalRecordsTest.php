@@ -238,4 +238,27 @@ final class ClinicalRecordsTest extends KernelTestBase {
     $this->assertSame('doctor desk, test', reset($logs)->get('details')->value);
   }
 
+  /**
+   * A printed prescription can be confirmed, and a made-up code cannot.
+   */
+  public function testPrescriptionCheck(): void {
+    $visit = $this->visitWithDoctor('9876500011');
+    $consultation = $this->records->forVisit($visit, TRUE);
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], FALSE);
+    $this->assertFalse($this->records->isGenuine($consultation, $this->records->verifyToken($consultation)), 'A draft is never genuine.');
+
+    $this->records->save($consultation, ['diagnosis' => 'Viral fever'], TRUE);
+    $consultation = Consultation::load($consultation->id());
+    $token = $this->records->verifyToken($consultation);
+    $this->assertMatchesRegularExpression('/^[A-Za-z0-9_-]{22}$/', $token);
+    $this->assertTrue($this->records->isGenuine($consultation, $token));
+    $this->assertFalse($this->records->isGenuine($consultation, str_repeat('A', 22)));
+    $this->assertStringContainsString('/verify/' . $consultation->id() . '/' . $token, $this->records->verifyUrl($consultation));
+
+    $other = $this->records->forVisit($this->visitWithDoctor('9876500012'), TRUE);
+    $this->records->save($other, ['diagnosis' => 'Cough'], TRUE);
+    $other = Consultation::load($other->id());
+    $this->assertFalse($this->records->isGenuine($other, $token), "One prescription's code does not confirm another.");
+  }
+
 }
