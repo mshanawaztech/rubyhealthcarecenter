@@ -1,0 +1,4 @@
+booking:
+  css:
+    theme:
+      css/booking.css: {}

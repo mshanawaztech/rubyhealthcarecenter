@@ -1,0 +1,35 @@
+/* Online booking: public pages and the reception list. */
+
+/* Public pages sit in a centred card, like the site's content pages. */
+.block-system-main-block > .rb-page,
+.block-system-main-block > form.rb-page {
+  max-width: 860px;
+  margin: 0 auto 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--white, #fff);
+  border: 1px solid var(--line, #e3e6ea);
+  border-radius: 18px;
+}
+
+/* Radio buttons beside their labels, as a list of choices. */
+.rb-page .form-type-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line, #e3e6ea);
+}
+.rb-page .form-type-radio:last-child { border-bottom: 0; }
+.rb-page .form-type-radio label { display: inline; margin: 0; font-weight: 400; cursor: pointer; }
+.rb-page .form-type-radio input[type="radio"] { width: 18px; height: 18px; margin-top: 0.15rem; accent-color: var(--teal, #0b6f72); flex: none; }
+.rb-page .form-radios { border: 1px solid var(--line, #e3e6ea); border-radius: 12px; margin-bottom: 0.4rem; }
+
+.rb-emergency { border-left: 4px solid #b42318; padding: 0.5rem 0.75rem; background: #fef3f2; border-radius: 8px; }
+.rb-small, .rb-note { font-size: 0.9rem; color: #55565b; }
+.rb-details { list-style: none; padding: 0; margin: 1rem 0; }
+.rb-details li { margin: 0.3rem 0; }
+.rb-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.rb-table td { vertical-align: middle; }
+.rb-page table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; }
+.rb-page th, .rb-page td { padding: 0.55rem 0.6rem; text-align: left; border-bottom: 1px solid var(--line, #e3e6ea); }

@@ -1,0 +1,5 @@
+enabled: false
+days_ahead: 7
+online_share: 60
+cutoff_minutes: 30
+mail_from: appointments@rubyhealthcarecenter.com

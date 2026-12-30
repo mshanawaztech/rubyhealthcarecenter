@@ -1,0 +1,86 @@
+ruby_booking.book:
+  path: '/book'
+  defaults:
+    _form: '\Drupal\ruby_booking\Form\BookingForm'
+    _title: 'Book a consultation'
+  requirements:
+    # Public on purpose: guests book with a name and mobile number.
+    # Flood control limits bookings per address (BookingManager).
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+ruby_booking.manage:
+  path: '/booking/{token}'
+  defaults:
+    _controller: '\Drupal\ruby_booking\Controller\BookingController::manage'
+    _title: 'Your booking'
+  requirements:
+    # Public on purpose: the long random link is the patient's key.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_booking.cancel:
+  path: '/booking/{token}/cancel'
+  defaults:
+    _form: '\Drupal\ruby_booking\Form\CancelBookingForm'
+    _title: 'Cancel your booking'
+  requirements:
+    # Public on purpose: same key as the booking page.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_booking.change:
+  path: '/booking/{token}/change'
+  defaults:
+    _form: '\Drupal\ruby_booking\Form\ChangeBookingForm'
+    _title: 'Change your booking'
+  requirements:
+    # Public on purpose: same key as the booking page.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_booking.mine:
+  path: '/my-bookings'
+  defaults:
+    _form: '\Drupal\ruby_booking\Form\MyBookingsForm'
+    _title: 'My bookings'
+  requirements:
+    # Public on purpose: a code sent to the email address proves ownership.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+ruby_booking.reception:
+  path: '/reception/bookings'
+  defaults:
+    _controller: '\Drupal\ruby_booking\Controller\ReceptionBookingsController::list'
+    _title: 'Online bookings'
+  requirements:
+    _permission: 'access reception desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_booking.check_in:
+  path: '/reception/bookings/{ruby_booking}/check-in'
+  defaults:
+    _controller: '\Drupal\ruby_booking\Controller\ReceptionBookingsController::checkIn'
+  requirements:
+    _permission: 'access reception desk'
+    _csrf_token: 'TRUE'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_booking:
+        type: entity:ruby_booking
+ruby_booking.settings:
+  path: '/admin/config/system/online-booking'
+  defaults:
+    _form: '\Drupal\ruby_booking\Form\BookingSettingsForm'
+    _title: 'Online booking settings'
+  requirements:
+    _permission: 'administer online booking'
+  options:
+    _admin_route: TRUE

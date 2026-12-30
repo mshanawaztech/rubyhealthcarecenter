@@ -1,0 +1,96 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Ruby Booking.
+ */
+
+declare(strict_types=1);
+
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_mail().
+ *
+ * Booking emails carry the day, shift, reference and the private link only:
+ * never a reason for the visit or any medical detail.
+ */
+function ruby_booking_mail(string $key, array &$message, array $params): void {
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $message['from'] = $from;
+    $message['headers']['From'] = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['headers']['Sender'] = $from;
+    $message['headers']['Reply-to'] = $from;
+  }
+  $name = trim((string) ($params['name'] ?? ''));
+  $hello = t('Hello @name,', ['@name' => $name !== '' ? $name : 'there']);
+  $footer = [
+    t('Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032'),
+    t('In an emergency, call 108 or 112, or go to the nearest hospital.'),
+  ];
+  switch ($key) {
+    case 'booking_confirmed':
+      $message['subject'] = t('Booking confirmed @ref, Ruby Health Care Center', ['@ref' => $params['ref'] ?? '']);
+      $message['body'][] = $hello;
+      $message['body'][] = t('Your consultation is booked for @when.', ['@when' => $params['when'] ?? '']);
+      $message['body'][] = t('Booking reference: @ref', ['@ref' => $params['ref'] ?? '']);
+      $message['body'][] = t('Please come 10 minutes early and give this reference at reception. You will get your token number when you arrive; patients are seen in token order.');
+      $message['body'][] = t('To change or cancel, use your private link: @url', ['@url' => $params['url'] ?? '']);
+      break;
+
+    case 'booking_changed':
+      $message['subject'] = t('Booking changed @ref, Ruby Health Care Center', ['@ref' => $params['ref'] ?? '']);
+      $message['body'][] = $hello;
+      $message['body'][] = t('Your booking @ref is now for @when.', [
+        '@ref' => $params['ref'] ?? '',
+        '@when' => $params['when'] ?? '',
+      ]);
+      $message['body'][] = t('Your private link: @url', ['@url' => $params['url'] ?? '']);
+      break;
+
+    case 'booking_cancelled':
+      $message['subject'] = t('Booking cancelled @ref, Ruby Health Care Center', ['@ref' => $params['ref'] ?? '']);
+      $message['body'][] = $hello;
+      $message['body'][] = t('Your booking @ref for @when has been cancelled.', [
+        '@ref' => $params['ref'] ?? '',
+        '@when' => $params['when'] ?? '',
+      ]);
+      $message['body'][] = t('You are welcome to book again at any time, or walk in during OPD hours.');
+      break;
+
+    case 'booking_code':
+      $message['subject'] = t('Your Ruby Health Care Center code: @code', ['@code' => $params['code'] ?? '']);
+      $message['body'][] = t('Hello,');
+      $message['body'][] = t('Your code to see your bookings is @code. It works for @minutes minutes.', [
+        '@code' => $params['code'] ?? '',
+        '@minutes' => $params['minutes'] ?? 15,
+      ]);
+      $message['body'][] = t('If you did not ask for it, you can ignore this email.');
+      break;
+
+    default:
+      return;
+  }
+  foreach ($footer as $line) {
+    $message['body'][] = $line;
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function ruby_booking_cron(): void {
+  \Drupal::service('ruby_booking.manager')->markNoShows();
+}
+
+/**
+ * Implements hook_menu_links_discovered_alter().
+ *
+ * "Book online" shows in the main menu only while online booking is on.
+ */
+function ruby_booking_menu_links_discovered_alter(array &$links): void {
+  if (isset($links['ruby_booking.public'])) {
+    $links['ruby_booking.public']['enabled'] = (int) (bool) \Drupal::config('ruby_booking.settings')->get('enabled');
+  }
+}

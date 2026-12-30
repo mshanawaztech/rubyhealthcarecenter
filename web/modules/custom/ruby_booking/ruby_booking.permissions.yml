@@ -1,0 +1,4 @@
+administer online booking:
+  title: 'Administer online booking'
+  description: 'Turn online booking on or off and set how much of each shift can be booked.'
+  restrict access: true

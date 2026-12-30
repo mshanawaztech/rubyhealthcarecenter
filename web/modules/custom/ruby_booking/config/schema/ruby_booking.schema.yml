@@ -1,0 +1,19 @@
+ruby_booking.settings:
+  type: config_object
+  label: 'Online booking settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Patients can book online'
+    days_ahead:
+      type: integer
+      label: 'How many days ahead patients can book'
+    online_share:
+      type: integer
+      label: 'Share of each shift that can be booked online, in percent'
+    cutoff_minutes:
+      type: integer
+      label: 'Stop online booking for today this many minutes before the shift ends'
+    mail_from:
+      type: email
+      label: 'Send booking emails from'
