@@ -1,0 +1,8 @@
+use clinic mail:
+  title: 'Use clinic mail'
+  description: 'Read, send, reply to and delete email in the shared clinic mailbox (info@, appointments@, accounts@). Messages may contain patient details.'
+  restrict access: true
+administer clinic mail:
+  title: 'Administer clinic mail'
+  description: 'Choose the sending addresses and folder names, and test the mailbox connection.'
+  restrict access: true

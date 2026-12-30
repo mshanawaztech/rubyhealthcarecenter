@@ -12,6 +12,7 @@ dependencies:
     - navigation
     - node
     - path
+    - ruby_mail
     - ruby_queue
     - ruby_site
     - system
@@ -35,6 +36,7 @@ permissions:
   - 'record vitals'
   - 'request attendance correction'
   - 'request own staff leave'
+  - 'use clinic mail'
   - 'use text format basic_html'
   - 'view collection report'
   - 'view own unpublished content'

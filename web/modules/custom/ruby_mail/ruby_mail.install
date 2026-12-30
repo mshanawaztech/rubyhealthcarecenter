@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall hooks for Clinic mail.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ */
+function ruby_mail_uninstall(): void {
+  // Remove the saved, encrypted mailbox login.
+  \Drupal::state()->delete('ruby_mail.login');
+}
+
+/**
+ * Adds the clinic send-from aliases.
+ */
+function ruby_mail_update_11001(): string {
+  $config = \Drupal::configFactory()->getEditable('ruby_mail.settings');
+  if (!$config->get('from_addresses')) {
+    $config->set('from_addresses', [
+      'info@rubyhealthcarecenter.com',
+      'appointments@rubyhealthcarecenter.com',
+      'accounts@rubyhealthcarecenter.com',
+    ])->save();
+  }
+  return 'Send-from addresses set.';
+}

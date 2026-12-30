@@ -1,0 +1,15 @@
+ruby_mail.inbox:
+  title: 'Inbox'
+  route_name: ruby_mail.inbox
+  base_route: ruby_mail.inbox
+  weight: 0
+ruby_mail.sent:
+  title: 'Sent'
+  route_name: ruby_mail.sent
+  base_route: ruby_mail.inbox
+  weight: 1
+ruby_mail.compose:
+  title: 'Compose'
+  route_name: ruby_mail.compose
+  base_route: ruby_mail.inbox
+  weight: 2

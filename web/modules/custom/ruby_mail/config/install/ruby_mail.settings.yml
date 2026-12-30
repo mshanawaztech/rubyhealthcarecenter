@@ -1,0 +1,13 @@
+imap_host: imappro.zoho.com
+imap_port: 993
+inbox_folder: INBOX
+sent_folder: Sent
+trash_folder: Trash
+smtp_host: smtppro.zoho.com
+from_addresses:
+  - info@rubyhealthcarecenter.com
+  - appointments@rubyhealthcarecenter.com
+  - accounts@rubyhealthcarecenter.com
+smtp_port: 465
+page_size: 25
+max_attachment_mb: 10

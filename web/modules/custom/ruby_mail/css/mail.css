@@ -1,0 +1,21 @@
+/* Clinic mail: list, message view and compose. */
+.rm-list .rm-row--unread td { font-weight: 700; }
+.rm-list td:first-child { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-list td:last-child { white-space: nowrap; }
+.rm-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.rm-actions .button { margin: 0; }
+.rm-meta { list-style: none; margin: 0 0 1rem; padding: 0; }
+.rm-meta li { margin: 0.15rem 0; overflow-wrap: anywhere; }
+.rm-files ul { margin-top: 0.25rem; }
+.rm-body {
+  border: 1px solid #d3d4d9;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  max-width: 60rem;
+}
+.rm-body table { max-width: 100%; }
+.rm-note { color: #55565b; font-size: 0.875rem; }
+.rm-compose textarea { font-family: inherit; }

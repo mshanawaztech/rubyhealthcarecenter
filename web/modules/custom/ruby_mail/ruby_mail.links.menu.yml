@@ -1,0 +1,11 @@
+ruby_mail.inbox:
+  title: 'Clinic mail'
+  description: 'Inbox, Sent and Compose for info@, appointments@ and accounts@.'
+  route_name: ruby_mail.inbox
+  parent: system.admin
+  weight: -17
+ruby_mail.settings:
+  title: 'Clinic mail settings'
+  description: 'Mailbox login, send-from addresses, folder names and a connection test.'
+  route_name: ruby_mail.settings
+  parent: system.admin_config_system

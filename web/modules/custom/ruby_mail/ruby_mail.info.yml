@@ -1,0 +1,7 @@
+name: Ruby Mail
+type: module
+description: 'Clinic email inside the admin area: Inbox, Sent and Compose for the shared Zoho mailbox. Reads live over IMAP; nothing is stored on the site.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:user
