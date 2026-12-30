@@ -27,11 +27,7 @@ final class MessageSanitizerTest extends UnitTestCase {
       . '</body></html>';
     $out = MessageSanitizer::html($html);
     $this->assertStringContainsString('Hello <b>there</b>', $out);
-    $removed = [
-      'script', 'alert(1)', 'onclick', '<img', 'tracker.example',
-      '<form', '<input', '<iframe', 'display:none', '<title',
-    ];
-    foreach ($removed as $bad) {
+    foreach (['script', 'alert(1)', 'onclick', '<img', 'tracker.example', '<form', '<input', '<iframe', 'display:none', '<title'] as $bad) {
       $this->assertStringNotContainsString($bad, $out);
     }
   }
