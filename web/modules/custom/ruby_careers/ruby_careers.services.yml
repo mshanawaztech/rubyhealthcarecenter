@@ -1,0 +1,7 @@
+services:
+  ruby_careers.hiring:
+    class: Drupal\ruby_careers\HiringManager
+    arguments: ['@entity_type.manager', '@config.factory', '@plugin.manager.mail', '@datetime.time', '@current_user', '@logger.channel.ruby_careers', '@file.usage', '@plugin.manager.menu.link', '@flood', '@Drupal\user\NotificationHandler']
+  logger.channel.ruby_careers:
+    parent: logger.channel_base
+    arguments: ['ruby_careers']

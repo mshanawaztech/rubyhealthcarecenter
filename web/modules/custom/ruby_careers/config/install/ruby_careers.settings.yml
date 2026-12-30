@@ -1,0 +1,23 @@
+mail_from: accounts@rubyhealthcarecenter.com
+notify_email: accounts@rubyhealthcarecenter.com
+cv_keep_days: 180
+offer_template: |-
+  Dear [name],
+
+  We are pleased to offer you the position of [position] at Ruby Health Care Center, Gachibowli, Hyderabad.
+
+  Start date: [start_date]
+  Pay: [pay]
+  Working hours: [hours]
+  Probation: [probation]
+  Notice period: [notice]
+
+  [extra_terms]
+
+  This offer depends on our verification of your qualifications, your registration with the relevant council, and your identity documents. Please bring the originals on your first day.
+
+  To accept, use the "Accept offer" button on this page by [respond_by]. If you have any questions, reply to this email or call the clinic.
+
+  We look forward to working with you.
+
+  For Ruby Health Care Center

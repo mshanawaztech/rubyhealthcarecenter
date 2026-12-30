@@ -1,0 +1,16 @@
+ruby_careers.settings:
+  type: config_object
+  label: 'Careers settings'
+  mapping:
+    mail_from:
+      type: email
+      label: 'Send hiring emails from'
+    notify_email:
+      type: email
+      label: 'Tell this address about new applications and offer replies'
+    cv_keep_days:
+      type: integer
+      label: 'Delete CVs this many days after the application'
+    offer_template:
+      type: text
+      label: 'Offer letter template'

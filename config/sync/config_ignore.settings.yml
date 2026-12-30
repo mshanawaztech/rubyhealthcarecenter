@@ -3,6 +3,7 @@ _core:
 mode: simple
 ignored_config_entities:
   - ruby_booking.settings
+  - ruby_careers.settings
   - ruby_clinic.settings
   - ruby_mail.settings
   - ruby_queue.settings

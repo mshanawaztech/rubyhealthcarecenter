@@ -1,0 +1,161 @@
+ruby_careers.careers:
+  path: '/careers'
+  defaults:
+    _controller: '\Drupal\ruby_careers\Controller\CareersController::list'
+    _title: 'Careers'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+ruby_careers.job:
+  path: '/careers/{ruby_job}'
+  defaults:
+    _controller: '\Drupal\ruby_careers\Controller\CareersController::job'
+    _title_callback: '\Drupal\ruby_careers\Controller\CareersController::jobTitle'
+  requirements:
+    _entity_access: 'ruby_job.view'
+    ruby_job: \d+
+  options:
+    no_cache: TRUE
+ruby_careers.offer_reply:
+  path: '/offer/{token}'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\OfferReplyForm'
+    _title: 'Your offer letter'
+  requirements:
+    # Public on purpose: the long random link is the applicant's key.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_careers.pipeline:
+  path: '/admin/hiring'
+  defaults:
+    _controller: '\Drupal\ruby_careers\Controller\HiringController::pipeline'
+    _title: 'Hiring'
+  requirements:
+    _permission: 'manage hiring'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_careers.jobs:
+  path: '/admin/hiring/jobs'
+  defaults:
+    _controller: '\Drupal\ruby_careers\Controller\HiringController::jobs'
+    _title: 'Job posts'
+  requirements:
+    _permission: 'manage hiring'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_careers.job_add:
+  path: '/admin/hiring/jobs/add'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\JobPostForm'
+    _title: 'New job post'
+  requirements:
+    _permission: 'manage hiring'
+  options:
+    _admin_route: TRUE
+ruby_careers.job_edit:
+  path: '/admin/hiring/jobs/{ruby_job}/edit'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\JobPostForm'
+    _title: 'Edit job post'
+  requirements:
+    _permission: 'manage hiring'
+    ruby_job: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_job:
+        type: entity:ruby_job
+ruby_careers.application:
+  path: '/admin/hiring/applications/{ruby_job_application}'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\ApplicationForm'
+    _title: 'Application'
+  requirements:
+    _permission: 'manage hiring'
+    ruby_job_application: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_job_application:
+        type: entity:ruby_job_application
+ruby_careers.cv:
+  path: '/admin/hiring/applications/{ruby_job_application}/cv'
+  defaults:
+    _controller: '\Drupal\ruby_careers\Controller\HiringController::cv'
+  requirements:
+    _permission: 'manage hiring'
+    ruby_job_application: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_job_application:
+        type: entity:ruby_job_application
+ruby_careers.interview:
+  path: '/admin/hiring/applications/{ruby_job_application}/interview'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\InterviewForm'
+    _title: 'Invite to interview'
+  requirements:
+    _permission: 'manage hiring'
+    ruby_job_application: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_job_application:
+        type: entity:ruby_job_application
+ruby_careers.offer:
+  path: '/admin/hiring/applications/{ruby_job_application}/offer'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\OfferForm'
+    _title: 'Offer letter'
+  requirements:
+    _permission: 'manage hiring'
+    ruby_job_application: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_job_application:
+        type: entity:ruby_job_application
+ruby_careers.offer_print:
+  path: '/admin/hiring/offers/{ruby_job_offer}/print'
+  defaults:
+    _controller: '\Drupal\ruby_careers\Controller\HiringController::printOffer'
+  requirements:
+    _permission: 'manage hiring'
+    ruby_job_offer: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_job_offer:
+        type: entity:ruby_job_offer
+ruby_careers.login:
+  path: '/admin/hiring/applications/{ruby_job_application}/login'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\StaffLoginForm'
+    _title: 'Create staff login'
+  requirements:
+    _permission: 'manage hiring,administer users'
+    ruby_job_application: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_job_application:
+        type: entity:ruby_job_application
+ruby_careers.settings:
+  path: '/admin/config/system/careers'
+  defaults:
+    _form: '\Drupal\ruby_careers\Form\CareersSettingsForm'
+    _title: 'Careers settings'
+  requirements:
+    _permission: 'manage hiring'
+  options:
+    _admin_route: TRUE

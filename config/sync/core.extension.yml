@@ -37,6 +37,7 @@ module:
   path_alias: 0
   redirect: 0
   ruby_booking: 0
+  ruby_careers: 0
   ruby_clinic: 0
   ruby_mail: 0
   ruby_portal: 0
