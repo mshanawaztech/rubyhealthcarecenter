@@ -1,0 +1,8 @@
+administer payments:
+  title: 'Administer payments'
+  description: 'Gateway keys, refunds and payment settings.'
+  restrict access: true
+view payments:
+  title: 'View online payments'
+  description: 'See the list of online payments and receipts.'
+  restrict access: true

@@ -1,0 +1,10 @@
+name: Ruby Payments
+type: module
+description: 'Online payments through Razorpay, Cashfree or PhonePe hosted pages, receipts, refunds and reconciliation with the reception collection report.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:options
+  - drupal:user
+  - ruby_queue:ruby_queue
+  - ruby_booking:ruby_booking

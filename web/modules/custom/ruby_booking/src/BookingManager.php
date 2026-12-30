@@ -14,6 +14,7 @@ use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\KeyValueStore\KeyValueExpirableFactoryInterface;
 use Drupal\Core\KeyValueStore\KeyValueStoreExpirableInterface;
 use Drupal\Core\Lock\LockBackendInterface;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Site\Settings;
@@ -81,6 +82,8 @@ final class BookingManager {
    *   The ruby_booking log channel.
    * @param \Drupal\Core\Session\AccountProxyInterface $currentUser
    *   The staff member checking a patient in.
+   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
+   *   Lets other modules (payments) act on check-in and cancellation.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -93,6 +96,7 @@ final class BookingManager {
     private readonly KeyValueExpirableFactoryInterface $keyValueExpirable,
     private readonly LoggerInterface $logger,
     private readonly AccountProxyInterface $currentUser,
+    private readonly ModuleHandlerInterface $moduleHandler,
   ) {}
 
   /**
@@ -289,6 +293,7 @@ final class BookingManager {
     $booking->set('status', 'cancelled')->save();
     $this->logger->notice('Booking @ref cancelled.', ['@ref' => $booking->label()]);
     $this->notify($booking, 'booking_cancelled');
+    $this->moduleHandler->invokeAll('ruby_booking_cancelled', [$booking]);
   }
 
   /**
@@ -315,6 +320,7 @@ final class BookingManager {
       ->set('visit', $visit->id())
       ->set('checked_in_by', $this->currentUser->id())
       ->save();
+    $this->moduleHandler->invokeAll('ruby_booking_checked_in', [$booking, $visit]);
     return $visit;
   }
 

@@ -1,0 +1,9 @@
+booking_payments: false
+consultation_fee: 300
+online_discount: 0
+gateways: {  }
+modes:
+  razorpay: test
+  cashfree: test
+  phonepe: test
+mail_from: accounts@rubyhealthcarecenter.com

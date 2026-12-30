@@ -141,7 +141,10 @@ final class ReceptionBookingsController extends ControllerBase {
       $booking->get('mobile')->value,
       Booking::VISIT_TYPES[$booking->get('visit_type')->value] ?? '',
       $today ? ($shift === 'evening' ? $this->t('Evening') : $this->t('Morning')) : $this->bookings->slotLabel($date, $shift),
-      Booking::STATUSES[$booking->status()] ?? $booking->status(),
+      implode(' · ', array_merge(
+        [Booking::STATUSES[$booking->status()] ?? $booking->status()],
+        $this->moduleHandler()->invokeAll('ruby_booking_note', [$booking]),
+      )),
     ];
     if ($today) {
       $row[] = $booking->status() === 'booked' ? [

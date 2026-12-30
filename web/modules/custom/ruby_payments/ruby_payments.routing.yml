@@ -1,0 +1,81 @@
+ruby_payments.pay:
+  path: '/pay/booking/{token}'
+  defaults:
+    _form: '\Drupal\ruby_payments\Form\PayForm'
+    _title: 'Pay for your consultation'
+  requirements:
+    # Public on purpose: the booking's private link key is the patient's key.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_payments.return:
+  path: '/pay/{token}/return'
+  defaults:
+    _controller: '\Drupal\ruby_payments\Controller\PayController::result'
+    _title: 'Payment'
+  requirements:
+    # Public on purpose: the patient comes back from the gateway here. The
+    # outcome is checked with the gateway, never taken from the address.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_payments.receipt:
+  path: '/receipt/{token}'
+  defaults:
+    _controller: '\Drupal\ruby_payments\Controller\PayController::receipt'
+  requirements:
+    # Public on purpose: the payment's private link key is the patient's key.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+ruby_payments.webhook:
+  path: '/payments/webhook/{gateway}'
+  defaults:
+    _controller: '\Drupal\ruby_payments\Controller\WebhookController::receive'
+  methods: [POST]
+  requirements:
+    # Public on purpose: the gateway calls this. Each request is verified with
+    # the gateway's signature, and the payment is then re-checked with the
+    # gateway before anything changes.
+    _access: 'TRUE'
+    # Unknown gateways are refused by the controller (401).
+    gateway: '[a-z]{3,20}'
+  options:
+    no_cache: TRUE
+ruby_payments.list:
+  path: '/admin/payments'
+  defaults:
+    _controller: '\Drupal\ruby_payments\Controller\PaymentsAdminController::list'
+    _title: 'Online payments'
+  requirements:
+    _permission: 'view payments'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_payments.payment:
+  path: '/admin/payments/{ruby_payment}'
+  defaults:
+    _form: '\Drupal\ruby_payments\Form\RefundForm'
+    _title: 'Payment'
+  requirements:
+    _permission: 'view payments'
+    ruby_payment: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_payment:
+        type: entity:ruby_payment
+ruby_payments.settings:
+  path: '/admin/config/system/payments'
+  defaults:
+    _form: '\Drupal\ruby_payments\Form\PaymentSettingsForm'
+    _title: 'Payment settings'
+  requirements:
+    _permission: 'administer payments'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

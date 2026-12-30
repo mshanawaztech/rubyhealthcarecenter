@@ -6,5 +6,6 @@ ignored_config_entities:
   - ruby_careers.settings
   - ruby_clinic.settings
   - ruby_mail.settings
+  - ruby_payments.settings
   - ruby_queue.settings
   - ruby_site.settings

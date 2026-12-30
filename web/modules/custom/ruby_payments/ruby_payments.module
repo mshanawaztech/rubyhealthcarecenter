@@ -1,0 +1,125 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Ruby Payments.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+use Drupal\ruby_booking\Entity\Booking;
+use Drupal\ruby_queue\Entity\Visit;
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_mail().
+ */
+function ruby_payments_mail(string $key, array &$message, array $params): void {
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $message['from'] = $from;
+    $message['headers']['From'] = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['headers']['Sender'] = $from;
+    $message['headers']['Reply-to'] = $from;
+  }
+  $vars = [
+    '@name' => $params['name'] ?? 'there',
+    '@amount' => $params['amount'] ?? '',
+    '@receipt' => $params['receipt'] ?? '',
+    '@url' => $params['url'] ?? '',
+    '@ref' => $params['ref'] ?? '',
+  ];
+  switch ($key) {
+    case 'payment_receipt':
+      $message['subject'] = t('Payment received, receipt @receipt', $vars);
+      $message['body'][] = t('Hello @name,', $vars);
+      $message['body'][] = t('We have received ₹@amount for your consultation at Ruby Health Care Center. Receipt number: @receipt.', $vars);
+      $message['body'][] = t('Your receipt: @url', $vars);
+      $message['body'][] = t('Please give your booking reference at reception when you arrive.');
+      break;
+
+    case 'refund_notice':
+      $message['subject'] = t('Refund of ₹@amount, Ruby Health Care Center', $vars);
+      $message['body'][] = t('Hello @name,', $vars);
+      $message['body'][] = t('We have refunded ₹@amount against receipt @receipt. Banks usually take 5 to 7 working days to show it.', $vars);
+      break;
+
+    case 'refund_needed':
+      $message['subject'] = t('Paid booking @ref cancelled: refund decision needed', $vars);
+      $message['body'][] = t('The patient cancelled booking @ref, which was paid online (₹@amount).', $vars);
+      $message['body'][] = t('Decide on the refund here: @url', $vars);
+      break;
+
+    default:
+      return;
+  }
+  $message['body'][] = t('Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032');
+}
+
+/**
+ * Implements hook_ruby_booking_checked_in().
+ */
+function ruby_payments_ruby_booking_checked_in(Booking $booking, Visit $visit): void {
+  \Drupal::service('ruby_payments.manager')->onCheckIn($booking, $visit);
+}
+
+/**
+ * Implements hook_ruby_booking_cancelled().
+ */
+function ruby_payments_ruby_booking_cancelled(Booking $booking): void {
+  \Drupal::service('ruby_payments.manager')->onCancel($booking);
+}
+
+/**
+ * Implements hook_ruby_booking_page().
+ *
+ * Offers online payment on the patient's booking page, or shows the receipt.
+ */
+function ruby_payments_ruby_booking_page(Booking $booking): array {
+  $payments = \Drupal::service('ruby_payments.manager');
+  $paid = $payments->paidFor($booking);
+  if ($paid) {
+    $text = t('Paid online: ₹@amount, receipt @receipt.', [
+      '@amount' => number_format($paid->amount(), 2),
+      '@receipt' => $paid->get('receipt')->value,
+    ]);
+    return [
+      'paid' => [
+        '#markup' => '<p class="rb-paid"><strong>' . $text . '</strong> <a href="' . $payments->receiptUrl($paid)->toString() . '">'
+          . t('View receipt') . '</a></p>',
+      ],
+    ];
+  }
+  if (!$booking->isOpen() || !$payments->bookingPaymentsOn()) {
+    return [];
+  }
+  $amount = $payments->onlineAmount();
+  $label = $payments->discount() > 0
+    ? t('Pay ₹@amount online now (@discount% off)', [
+      '@amount' => number_format($amount),
+      '@discount' => $payments->discount(),
+    ])
+    : t('Pay ₹@amount online now', ['@amount' => number_format($amount)]);
+  return [
+    'pay' => [
+      '#type' => 'link',
+      '#title' => $label,
+      '#url' => Url::fromRoute('ruby_payments.pay', ['token' => $booking->get('token')->value]),
+      '#attributes' => ['class' => ['button', 'button--primary']],
+      '#prefix' => '<p>',
+      '#suffix' => ' ' . t('or pay at the clinic.') . '</p>',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ruby_booking_note().
+ */
+function ruby_payments_ruby_booking_note(Booking $booking): array {
+  $paid = \Drupal::service('ruby_payments.manager')->paidFor($booking);
+  if (!$paid) {
+    return [];
+  }
+  return [(string) t('Paid online ₹@amount', ['@amount' => number_format($paid->amount())])];
+}
