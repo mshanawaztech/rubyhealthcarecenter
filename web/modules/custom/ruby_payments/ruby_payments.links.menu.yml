@@ -1,0 +1,10 @@
+ruby_payments.list:
+  title: 'Online payments'
+  description: 'Payments made online, receipts and refunds.'
+  route_name: ruby_payments.list
+  parent: ruby_queue.reception
+ruby_payments.settings:
+  title: 'Payment settings'
+  description: 'Fee, online discount, and the Razorpay, Cashfree and PhonePe keys.'
+  route_name: ruby_payments.settings
+  parent: system.admin_config_system

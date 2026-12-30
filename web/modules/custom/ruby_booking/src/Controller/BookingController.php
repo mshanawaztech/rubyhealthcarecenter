@@ -48,7 +48,12 @@ final class BookingController extends ControllerBase {
     if (!$booking) {
       throw new NotFoundHttpException();
     }
-    return self::page($this->details($booking) + $this->actions($booking, $token));
+    $build = $this->details($booking) + $this->actions($booking, $token);
+    // Other modules (payments) can add to the page, such as "Pay online".
+    foreach ($this->moduleHandler()->invokeAll('ruby_booking_page', [$booking]) as $key => $extra) {
+      $build['extra_' . $key] = $extra;
+    }
+    return self::page($build);
   }
 
   /**

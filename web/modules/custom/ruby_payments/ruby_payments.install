@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall hooks for Ruby Payments.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ */
+function ruby_payments_uninstall(): void {
+  // Remove the encrypted gateway keys and the receipt counter.
+  \Drupal::state()->deleteMultiple(['ruby_payments.secrets', 'ruby_payments.receipt_counter']);
+}

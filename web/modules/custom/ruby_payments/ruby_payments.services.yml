@@ -1,0 +1,10 @@
+services:
+  ruby_payments.secrets:
+    class: Drupal\ruby_payments\SecretStore
+    arguments: ['@state']
+  ruby_payments.manager:
+    class: Drupal\ruby_payments\PaymentManager
+    arguments: ['@entity_type.manager', '@config.factory', '@ruby_payments.secrets', '@http_client', '@plugin.manager.mail', '@datetime.time', '@lock', '@state', '@logger.channel.ruby_payments', '@ruby_queue.manager', '@keyvalue.expirable']
+  logger.channel.ruby_payments:
+    parent: logger.channel_base
+    arguments: ['ruby_payments']

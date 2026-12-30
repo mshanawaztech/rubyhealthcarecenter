@@ -1,0 +1,35 @@
+ruby_payments.settings:
+  type: config_object
+  label: 'Payment settings'
+  mapping:
+    booking_payments:
+      type: boolean
+      label: 'Offer online payment after booking'
+    consultation_fee:
+      type: integer
+      label: 'Consultation fee in rupees'
+    online_discount:
+      type: integer
+      label: 'Discount for paying online, in percent'
+    gateways:
+      type: sequence
+      label: 'Gateways switched on'
+      sequence:
+        type: string
+        label: 'Gateway'
+    modes:
+      type: mapping
+      label: 'Test or live mode per gateway'
+      mapping:
+        razorpay:
+          type: string
+          label: 'Razorpay'
+        cashfree:
+          type: string
+          label: 'Cashfree'
+        phonepe:
+          type: string
+          label: 'PhonePe'
+    mail_from:
+      type: email
+      label: 'Send receipts from'
