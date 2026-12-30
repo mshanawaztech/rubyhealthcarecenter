@@ -7,6 +7,7 @@ dependencies:
     - node
     - ruby_clinic
     - ruby_queue
+    - ruby_records
     - system
 id: nurse
 label: Nurse
@@ -20,5 +21,7 @@ permissions:
   - 'record vitals'
   - 'request attendance correction'
   - 'request own staff leave'
+  - 'share orders'
+  - 'upload reports'
   - 'view clinical records'
   - 'view the administration theme'

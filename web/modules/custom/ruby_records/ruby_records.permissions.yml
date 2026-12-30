@@ -1,0 +1,22 @@
+order tests:
+  title: 'Order lab tests and X-rays'
+  description: 'Doctors only.'
+  restrict access: true
+share orders:
+  title: 'Share orders with a lab or X-ray centre'
+  description: 'Only after recording the patient''s consent for that order and that partner.'
+  restrict access: true
+upload reports:
+  title: 'Upload reports the patient brings'
+  restrict access: true
+review results:
+  title: 'Review results in the results inbox'
+  description: 'Doctors only.'
+  restrict access: true
+manage partners:
+  title: 'Manage the lab, X-ray and pharmacy directory'
+  restrict access: true
+view records access log:
+  title: 'View the records access log'
+  description: 'Who viewed, shared, uploaded or downloaded which patient''s records.'
+  restrict access: true

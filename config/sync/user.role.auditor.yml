@@ -6,6 +6,7 @@ dependencies:
     - navigation
     - node
     - ruby_queue
+    - ruby_records
     - system
 id: auditor
 label: Auditor
@@ -18,4 +19,5 @@ permissions:
   - 'view all revisions'
   - 'view collection report'
   - 'view queue audit log'
+  - 'view records access log'
   - 'view the administration theme'

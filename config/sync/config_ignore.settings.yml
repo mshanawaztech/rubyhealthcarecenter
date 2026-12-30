@@ -8,4 +8,5 @@ ignored_config_entities:
   - ruby_mail.settings
   - ruby_payments.settings
   - ruby_queue.settings
+  - ruby_records.settings
   - ruby_site.settings

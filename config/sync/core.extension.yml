@@ -43,6 +43,7 @@ module:
   ruby_payments: 0
   ruby_portal: 0
   ruby_queue: 0
+  ruby_records: 0
   ruby_site: 0
   schema_metatag: 0
   shield: 0

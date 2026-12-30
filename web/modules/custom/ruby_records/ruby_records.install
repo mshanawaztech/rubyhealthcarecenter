@@ -1,0 +1,36 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for Ruby Records.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ *
+ * Doctors order, share, upload and review; nurses share and upload; the
+ * auditor reads the access log.
+ */
+function ruby_records_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  $grants = [
+    'doctor' => ['order tests', 'share orders', 'upload reports', 'review results'],
+    'nurse' => ['share orders', 'upload reports'],
+    'auditor' => ['view records access log'],
+  ];
+  foreach ($grants as $rid => $permissions) {
+    $role = Role::load($rid);
+    if ($role) {
+      foreach ($permissions as $permission) {
+        $role->grantPermission($permission);
+      }
+      $role->save();
+    }
+  }
+}
