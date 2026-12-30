@@ -21,12 +21,9 @@ label: Doctor
 weight: 4
 is_admin: false
 permissions:
-  - 'access doctor desk'
-  - 'request own staff leave'
-  - 'record own attendance'
-  - 'request attendance correction'
   - 'access content overview'
   - 'access contextual links'
+  - 'access doctor desk'
   - 'access doctor desk'
   - 'access navigation'
   - 'access reception desk'
@@ -37,6 +34,9 @@ permissions:
   - 'edit any service content'
   - 'edit own doctor content'
   - 'record consultations'
+  - 'record own attendance'
+  - 'request attendance correction'
+  - 'request own staff leave'
   - 'use text format basic_html'
   - 'view clinical records'
   - 'view own unpublished content'
