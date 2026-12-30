@@ -118,7 +118,12 @@ final class MailSettingsForm extends ConfigFormBase {
       '#max' => 65535,
       '#required' => TRUE,
     ];
-    foreach (['inbox' => $this->t('Inbox folder'), 'sent' => $this->t('Sent folder'), 'trash' => $this->t('Trash folder')] as $box => $label) {
+    $folders = [
+      'inbox' => $this->t('Inbox folder'),
+      'sent' => $this->t('Sent folder'),
+      'trash' => $this->t('Trash folder'),
+    ];
+    foreach ($folders as $box => $label) {
       $form[$box . '_folder'] = [
         '#type' => 'textfield',
         '#title' => $label,
