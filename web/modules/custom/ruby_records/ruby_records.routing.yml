@@ -21,6 +21,18 @@ ruby_records.patient:
     _admin_route: TRUE
     no_cache: TRUE
 
+ruby_records.patient_edit:
+  path: '/patient/{ruby_patient}/edit'
+  defaults:
+    _form: '\Drupal\ruby_records\Form\PatientEditForm'
+    _title: 'Edit patient details'
+  requirements:
+    _permission: 'edit patient details'
+    ruby_patient: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
 ruby_records.summary:
   path: '/patient/{ruby_patient}/data-summary'
   defaults:

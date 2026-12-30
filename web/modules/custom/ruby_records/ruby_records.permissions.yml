@@ -20,3 +20,7 @@ view records access log:
   title: 'View the records access log'
   description: 'Who viewed, shared, uploaded or downloaded which patient''s records.'
   restrict access: true
+edit patient details:
+  title: 'Edit patient details'
+  description: 'Correct a patient''s name, mobile, email, year of birth or sex. Every change is logged.'
+  restrict access: true
