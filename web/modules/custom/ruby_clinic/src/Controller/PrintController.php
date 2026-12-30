@@ -13,6 +13,12 @@ use Drupal\ruby_clinic\ClinicalRecords;
 use Drupal\ruby_clinic\Entity\Consultation;
 use Drupal\ruby_queue\Entity\Visit;
 use Drupal\ruby_queue\QueueManager;
+use Endroid\QrCode\Color\Color;
+use Endroid\QrCode\Encoding\Encoding;
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\RoundBlockSizeMode;
+use Endroid\QrCode\Writer\SvgWriter;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -81,8 +87,31 @@ final class PrintController extends ControllerBase {
     if ($link !== '') {
       $body .= '<p class="link">View online: <b>' . Html::escape($link) . '</b><br>Code: <b>' . Html::escape((string) $ruby_consultation->get('link_code')->value) . '</b> (keep this slip; the link needs the code)</p>';
     }
+    $body .= $this->verifyBlock($ruby_consultation);
     $when = (int) ($ruby_consultation->get('finished')->value ?: $ruby_consultation->get('created')->value);
     return $this->page($visit, (int) $ruby_consultation->get('doctor')->target_id, $when, $body, 'Prescription');
+  }
+
+  /**
+   * The QR code anyone can scan to confirm the prescription is genuine.
+   */
+  private function verifyBlock(Consultation $consultation): string {
+    $url = $this->records->verifyUrl($consultation);
+    $qr = new QrCode(
+      data: $url,
+      encoding: new Encoding('UTF-8'),
+      errorCorrectionLevel: ErrorCorrectionLevel::Medium,
+      size: 200,
+      margin: 0,
+      roundBlockSizeMode: RoundBlockSizeMode::Margin,
+      foregroundColor: new Color(0, 0, 0),
+      backgroundColor: new Color(255, 255, 255),
+    );
+    $svg = (new SvgWriter())->write($qr, NULL, NULL, [
+      SvgWriter::WRITER_OPTION_EXCLUDE_XML_DECLARATION => TRUE,
+      SvgWriter::WRITER_OPTION_EXCLUDE_SVG_WIDTH_AND_HEIGHT => TRUE,
+    ])->getString();
+    return '<div class="verify">' . $svg . '<p>Scan to check this prescription is genuine.<br>No medical details are shown.</p></div>';
   }
 
   /**

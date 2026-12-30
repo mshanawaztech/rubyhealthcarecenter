@@ -79,3 +79,17 @@ ruby_clinic.patient_link:
     token: '[A-Za-z0-9_-]{20,64}'
   options:
     no_cache: TRUE
+
+ruby_clinic.verify:
+  path: '/verify/{ruby_consultation}/{token}'
+  defaults:
+    _controller: '\Drupal\ruby_clinic\Controller\VerifyController::page'
+    _title: 'Prescription check'
+  requirements:
+    # Public on purpose: anyone holding a printed prescription can scan its QR
+    # to confirm the clinic issued it. Shows no medical details; flood-limited.
+    _access: 'TRUE'
+    ruby_consultation: \d+
+    token: '[A-Za-z0-9_-]{22}'
+  options:
+    no_cache: TRUE

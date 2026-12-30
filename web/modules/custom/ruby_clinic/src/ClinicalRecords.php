@@ -13,6 +13,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 use Drupal\ruby_clinic\Entity\Consultation;
@@ -24,6 +25,11 @@ use Drupal\ruby_queue\QueueManager;
  * Writes, finishes and reads consultations, and logs every read.
  */
 final class ClinicalRecords {
+
+  /**
+   * Prescription checks allowed per address per hour.
+   */
+  public const VERIFY_PER_HOUR = 30;
 
   /**
    * Constructs the service.
@@ -229,7 +235,48 @@ final class ClinicalRecords {
   }
 
   /**
-   * The patient link as an absolute URL, or '' when there is none.
+   * The code that proves a printed prescription came from this clinic.
+   *
+   * Derived from the consultation and the moment it was finished, signed
+   * with the site's secret, so nothing extra is stored and it can't be
+   * guessed or forged.
+   */
+  public function verifyToken(Consultation $consultation): string {
+    $data = 'rx-verify:' . $consultation->id() . ':' . (int) $consultation->get('finished')->value;
+    $raw = hash_hmac('sha256', $data, Settings::getHashSalt(), TRUE);
+    return substr(rtrim(strtr(base64_encode($raw), '+/', '-_'), '='), 0, 22);
+  }
+
+  /**
+   * Whether a verification code belongs to this finished consultation.
+   */
+  public function isGenuine(Consultation $consultation, string $token): bool {
+    return $consultation->isFinal() && hash_equals($this->verifyToken($consultation), $token);
+  }
+
+  /**
+   * The public address printed as a QR code on the prescription.
+   */
+  public function verifyUrl(Consultation $consultation): string {
+    return Url::fromRoute('ruby_clinic.verify', [
+      'ruby_consultation' => $consultation->id(),
+      'token' => $this->verifyToken($consultation),
+    ], ['absolute' => TRUE])->toString();
+  }
+
+  /**
+   * Whether this address may check another prescription now.
+   */
+  public function verifyAllowed(string $ip): bool {
+    if (!$this->flood->isAllowed('ruby_clinic.verify', self::VERIFY_PER_HOUR, 3600, $ip)) {
+      return FALSE;
+    }
+    $this->flood->register('ruby_clinic.verify', 3600, $ip);
+    return TRUE;
+  }
+
+  /**
+   * The prescription's patient-link address, or '' when none was created.
    */
   public function linkUrl(Consultation $consultation): string {
     $token = (string) $consultation->get('link_token')->value;
