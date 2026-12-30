@@ -1,0 +1,22 @@
+ruby_records.settings:
+  type: config_object
+  label: 'Records and orders settings'
+  mapping:
+    lab_tests:
+      type: sequence
+      label: 'Common lab tests'
+      sequence:
+        type: string
+        label: 'Test'
+    xray_tests:
+      type: sequence
+      label: 'Common X-ray and imaging tests'
+      sequence:
+        type: string
+        label: 'Test'
+    link_days:
+      type: integer
+      label: 'Days a partner link works'
+    mail_from:
+      type: email
+      label: 'Send order links from'

@@ -1,0 +1,165 @@
+ruby_records.patients:
+  path: '/patients'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::patients'
+    _title: 'Find a patient'
+  requirements:
+    _permission: 'access reception desk+access doctor desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.patient:
+  path: '/patient/{ruby_patient}'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::patient'
+    _title_callback: '\Drupal\ruby_records\Controller\RecordsController::patientTitle'
+  requirements:
+    _permission: 'access reception desk+access doctor desk'
+    ruby_patient: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.summary:
+  path: '/patient/{ruby_patient}/data-summary'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::summary'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_patient: \d+
+  options:
+    no_cache: TRUE
+
+ruby_records.order_add:
+  path: '/patient/{ruby_patient}/order'
+  defaults:
+    _form: '\Drupal\ruby_records\Form\OrderForm'
+    _title: 'Order tests or X-ray'
+  requirements:
+    _permission: 'order tests'
+    ruby_patient: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.report_add:
+  path: '/patient/{ruby_patient}/reports/add'
+  defaults:
+    _form: '\Drupal\ruby_records\Form\ReportUploadForm'
+    _title: 'Add a report'
+  requirements:
+    _permission: 'upload reports'
+    ruby_patient: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.order:
+  path: '/records/order/{ruby_lab_order}'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::order'
+    _title_callback: '\Drupal\ruby_records\Controller\RecordsController::orderTitle'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_lab_order: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.slip:
+  path: '/records/order/{ruby_lab_order}/slip'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::slip'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_lab_order: \d+
+  options:
+    no_cache: TRUE
+
+ruby_records.results:
+  path: '/doctor/results'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::results'
+    _title: 'Results inbox'
+  requirements:
+    _permission: 'view clinical records'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.report:
+  path: '/records/report/{ruby_report}'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::report'
+    _title_callback: '\Drupal\ruby_records\Controller\RecordsController::reportTitle'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_report: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_records.download:
+  path: '/records/report/{ruby_report}/download'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::download'
+  requirements:
+    _permission: 'view clinical records'
+    ruby_report: \d+
+  options:
+    no_cache: TRUE
+
+# Public on purpose: the lab the patient chose opens its order through a
+# private, expiring link and sends results back. Flood-limited.
+ruby_records.partner:
+  path: '/orders/{token}'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\PartnerPageController::page'
+    _title: 'Order from Ruby Health Care Center'
+  requirements:
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{40,64}'
+  options:
+    no_cache: TRUE
+
+ruby_records.partners:
+  path: '/admin/config/system/records/partners'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::partners'
+    _title: 'Labs, X-ray centres and pharmacies'
+  requirements:
+    _permission: 'manage partners'
+
+ruby_records.partner_add:
+  path: '/admin/config/system/records/partners/add'
+  defaults:
+    _form: '\Drupal\ruby_records\Form\PartnerForm'
+    _title: 'Add a partner'
+  requirements:
+    _permission: 'manage partners'
+
+ruby_records.partner_edit:
+  path: '/admin/config/system/records/partners/{ruby_partner}'
+  defaults:
+    _form: '\Drupal\ruby_records\Form\PartnerForm'
+    _title: 'Edit partner'
+  requirements:
+    _permission: 'manage partners'
+    ruby_partner: \d+
+
+ruby_records.settings:
+  path: '/admin/config/system/records'
+  defaults:
+    _form: '\Drupal\ruby_records\Form\RecordsSettingsForm'
+    _title: 'Records and orders'
+  requirements:
+    _permission: 'administer ruby clinic'
+
+ruby_records.log:
+  path: '/admin/reports/records-access'
+  defaults:
+    _controller: '\Drupal\ruby_records\Controller\RecordsController::accessLog'
+    _title: 'Records access log'
+  requirements:
+    _permission: 'view records access log'

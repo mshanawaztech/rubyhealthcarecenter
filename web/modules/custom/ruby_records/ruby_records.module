@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Patient profiles, lab and X-ray orders, results and the access log.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_mail().
+ */
+function ruby_records_mail(string $key, array &$message, array $params): void {
+  if ($key !== 'order_link') {
+    return;
+  }
+  $message['from'] = $params['from'];
+  $message['headers']['From'] = 'Ruby Health Care Center <' . $params['from'] . '>';
+  $message['headers']['Reply-To'] = $params['from'];
+  $message['subject'] = 'Test order ' . $params['ref'] . ' from Ruby Health Care Center';
+  // The link only: no patient details travel by email.
+  $message['body'][] = 'Hello ' . $params['partner'] . ',';
+  $message['body'][] = 'A patient of Ruby Health Care Center chose you for their tests and agreed to share the order with you.';
+  $message['body'][] = 'Open the order and send the results back here (the link works for ' . $params['days'] . ' days):';
+  $message['body'][] = $params['url'];
+  $message['body'][] = 'Please keep this link private.';
+  $message['body'][] = 'Ruby Health Care Center, Gachibowli, Hyderabad';
+}
+
+/**
+ * Implements hook_file_download().
+ *
+ * Report files are only served through the logged download route.
+ */
+function ruby_records_file_download(string $uri): ?int {
+  return str_starts_with($uri, 'private://records/') ? -1 : NULL;
+}

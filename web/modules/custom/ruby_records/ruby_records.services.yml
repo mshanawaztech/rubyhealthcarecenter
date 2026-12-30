@@ -1,0 +1,7 @@
+services:
+  ruby_records.manager:
+    class: Drupal\ruby_records\RecordsManager
+    arguments: ['@entity_type.manager', '@config.factory', '@current_user', '@datetime.time', '@plugin.manager.mail', '@file.usage', '@flood', '@ruby_clinic.records', '@logger.channel.ruby_records']
+  logger.channel.ruby_records:
+    parent: logger.channel_base
+    arguments: ['ruby_records']

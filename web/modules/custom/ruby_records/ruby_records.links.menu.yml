@@ -1,0 +1,15 @@
+ruby_records.settings:
+  title: 'Records and orders'
+  description: 'Common tests, partner link days and the sender address.'
+  route_name: ruby_records.settings
+  parent: system.admin_config_system
+ruby_records.partners:
+  title: 'Labs, X-ray centres and pharmacies'
+  description: 'The neutral partner directory patients choose from.'
+  route_name: ruby_records.partners
+  parent: system.admin_config_system
+ruby_records.log:
+  title: 'Records access log'
+  description: 'Who viewed, shared, uploaded or downloaded patient records.'
+  route_name: ruby_records.log
+  parent: system.admin_reports

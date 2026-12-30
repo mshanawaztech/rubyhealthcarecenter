@@ -1,0 +1,6 @@
+.rr-search { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.rr-search input[type="search"] { flex: 1; max-width: 28rem; padding: 0.5rem; font-size: 1rem; }
+.rr-facts { list-style: none; padding: 0; margin: 0 0 1rem; }
+.rr-facts li { margin: 0.2rem 0; }
+.rr-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.rr-who { font-size: 1.1rem; }

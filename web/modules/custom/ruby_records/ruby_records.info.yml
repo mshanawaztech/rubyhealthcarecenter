@@ -1,0 +1,11 @@
+name: Ruby Records
+type: module
+description: 'Patient profiles, lab and X-ray orders shared with consent, results uploaded back, the doctor results inbox, private reports and an access log.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:file
+  - drupal:options
+  - drupal:user
+  - ruby_queue:ruby_queue
+  - ruby_clinic:ruby_clinic
