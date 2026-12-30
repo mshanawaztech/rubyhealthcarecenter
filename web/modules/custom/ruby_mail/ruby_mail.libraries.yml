@@ -1,0 +1,4 @@
+mail:
+  css:
+    theme:
+      css/mail.css: {}

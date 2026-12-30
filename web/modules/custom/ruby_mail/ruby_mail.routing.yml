@@ -1,0 +1,78 @@
+ruby_mail.inbox:
+  path: '/admin/mail'
+  defaults:
+    _controller: '\Drupal\ruby_mail\Controller\MailController::folder'
+    _title: 'Inbox'
+    box: inbox
+  requirements:
+    _permission: 'use clinic mail'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_mail.sent:
+  path: '/admin/mail/sent'
+  defaults:
+    _controller: '\Drupal\ruby_mail\Controller\MailController::folder'
+    _title: 'Sent'
+    box: sent
+  requirements:
+    _permission: 'use clinic mail'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_mail.message:
+  path: '/admin/mail/{box}/{uid}'
+  defaults:
+    _controller: '\Drupal\ruby_mail\Controller\MailController::message'
+    _title: 'Message'
+  requirements:
+    _permission: 'use clinic mail'
+    box: 'inbox|sent|trash'
+    uid: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_mail.attachment:
+  path: '/admin/mail/{box}/{uid}/attachment/{index}'
+  defaults:
+    _controller: '\Drupal\ruby_mail\Controller\MailController::attachment'
+  requirements:
+    _permission: 'use clinic mail'
+    box: 'inbox|sent|trash'
+    uid: \d+
+    index: \d+
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_mail.action:
+  path: '/admin/mail/{box}/{uid}/{action}'
+  defaults:
+    _controller: '\Drupal\ruby_mail\Controller\MailController::action'
+  requirements:
+    _permission: 'use clinic mail'
+    _csrf_token: 'TRUE'
+    box: 'inbox|sent|trash'
+    uid: \d+
+    action: 'read|unread|trash'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_mail.compose:
+  path: '/admin/mail/compose'
+  defaults:
+    _form: '\Drupal\ruby_mail\Form\ComposeForm'
+    _title: 'Compose'
+  requirements:
+    _permission: 'use clinic mail'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+ruby_mail.settings:
+  path: '/admin/config/system/clinic-mail'
+  defaults:
+    _form: '\Drupal\ruby_mail\Form\MailSettingsForm'
+    _title: 'Clinic mail settings'
+  requirements:
+    _permission: 'administer clinic mail'
+  options:
+    _admin_route: TRUE

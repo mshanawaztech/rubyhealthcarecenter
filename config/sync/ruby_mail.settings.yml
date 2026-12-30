@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: 6-wlFQwFdq8It5zQJ2ndBUAvit2P8xOfZC-vZObYf6A
+imap_host: imappro.zoho.com
+imap_port: 993
+inbox_folder: INBOX
+sent_folder: Sent
+trash_folder: Trash
+smtp_host: smtppro.zoho.com
+smtp_port: 465
+from_addresses:
+  - info@rubyhealthcarecenter.com
+  - appointments@rubyhealthcarecenter.com
+  - accounts@rubyhealthcarecenter.com
+page_size: 25
+max_attachment_mb: 10
