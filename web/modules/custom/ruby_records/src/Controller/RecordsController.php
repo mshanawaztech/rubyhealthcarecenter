@@ -146,6 +146,9 @@ final class RecordsController extends ControllerBase {
     if ($this->currentUser()->hasPermission('upload reports')) {
       $links[] = Link::createFromRoute($this->t('Add a report the patient brought'), 'ruby_records.report_add', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
     }
+    if ($this->currentUser()->hasPermission('edit patient details')) {
+      $links[] = Link::createFromRoute($this->t('Edit patient details'), 'ruby_records.patient_edit', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
+    }
     if ($clinical) {
       $links[] = Link::createFromRoute($this->t('Print data summary for the patient'), 'ruby_records.summary', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
     }

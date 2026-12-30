@@ -13,3 +13,15 @@ ruby_records.log:
   description: 'Who viewed, shared, uploaded or downloaded patient records.'
   route_name: ruby_records.log
   parent: system.admin_reports
+ruby_records.patients:
+  title: 'Find a patient'
+  description: 'Search by mobile or name; profile, records and orders.'
+  route_name: ruby_records.patients
+  parent: ruby_queue.reception
+  weight: -5
+ruby_records.results:
+  title: 'Results inbox'
+  description: 'Lab and X-ray reports waiting for review.'
+  route_name: ruby_records.results
+  parent: ruby_clinic.desk
+  weight: 5
