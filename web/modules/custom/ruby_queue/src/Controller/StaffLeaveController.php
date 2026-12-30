@@ -20,12 +20,18 @@ final class StaffLeaveController extends ControllerBase {
     private readonly TimeInterface $time,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('datetime.time'),
     );
   }
 
+  /**
+   * Lists staff leave requests for the roster manager.
+   */
   public function requests(): array {
     $storage = $this->entityTypeManager()->getStorage('ruby_staff_leave');
     $ids = $storage->getQuery()
@@ -80,6 +86,9 @@ final class StaffLeaveController extends ControllerBase {
     ];
   }
 
+  /**
+   * Approves or rejects a leave request.
+   */
   public function decide(StaffLeaveRequest $ruby_staff_leave, string $decision): RedirectResponse {
     if ($ruby_staff_leave->get('status')->value !== 'pending') {
       $this->messenger()->addWarning($this->t('This leave request has already been reviewed.'));

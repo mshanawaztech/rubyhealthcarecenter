@@ -36,7 +36,12 @@ final class ClinicSettingsForm extends ConfigFormBase {
       '#title' => $this->t('Clinic medicine list'),
       '#description' => $this->t('One medicine per line: <code>name | usual dose | when | days</code>. For example <code>Paracetamol 650 mg tablet | 1-1-1 | After food | 3</code>. Doctors pick from this list and can still type any other medicine. Only the name is required.'),
       '#rows' => 15,
-      '#config_target' => new ConfigTarget('ruby_clinic.settings', 'medicines', [self::class, 'linesFromConfig'], [self::class, 'linesToConfig']),
+      '#config_target' => new ConfigTarget(
+        'ruby_clinic.settings',
+        'medicines',
+        [self::class, 'linesFromConfig'],
+        [self::class, 'linesToConfig'],
+      ),
     ];
     $form['paper_size'] = [
       '#type' => 'radios',

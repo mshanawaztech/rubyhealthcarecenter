@@ -13,6 +13,9 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
  */
 final class ClinicHolidayController extends ControllerBase {
 
+  /**
+   * Lists clinic holidays with a remove link.
+   */
   public function listing(): array {
     $storage = $this->entityTypeManager()->getStorage('ruby_clinic_holiday');
     $ids = $storage->getQuery()
@@ -53,6 +56,9 @@ final class ClinicHolidayController extends ControllerBase {
     ];
   }
 
+  /**
+   * Removes a clinic holiday (CSRF-protected link).
+   */
   public function remove(int $ruby_clinic_holiday): RedirectResponse {
     $holiday = $this->entityTypeManager()->getStorage('ruby_clinic_holiday')->load($ruby_clinic_holiday);
     if (!$holiday) {

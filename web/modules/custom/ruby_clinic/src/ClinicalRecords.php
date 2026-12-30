@@ -357,7 +357,13 @@ final class ClinicalRecords {
     }
     $meds = [];
     foreach ($consultation->medicines() as $item) {
-      $meds[] = implode(' · ', array_filter([$item['name'], $item['dose'], $item['when'], $item['days'] !== '' ? $item['days'] . ' days' : '', $item['note']]));
+      $meds[] = implode(' · ', array_filter([
+        $item['name'],
+        $item['dose'],
+        $item['when'],
+        $item['days'] !== '' ? $item['days'] . ' days' : '',
+        $item['note'],
+      ]));
     }
     if ($meds) {
       $lines[] = ['#theme' => 'item_list', '#title' => 'Medicines', '#items' => $meds];

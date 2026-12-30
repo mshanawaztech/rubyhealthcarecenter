@@ -30,7 +30,7 @@ function ruby_clinic_mail(string $key, array &$message, array $params): void {
   $name = trim((string) ($params['name'] ?? ''));
   $message['subject'] = t('Your prescription from Ruby Health Care Center');
   $message['body'][] = t('Hello @name,', ['@name' => $name !== '' ? $name : 'there']);
-  $message['body'][] = t('Your prescription from today\'s visit is ready to view online:');
+  $message['body'][] = t("Your prescription from today's visit is ready to view online:");
   $message['body'][] = (string) ($params['url'] ?? '');
   $message['body'][] = t('Open it with the 6-digit code printed on the prescription slip you received at the clinic. The link works until @date.', ['@date' => $params['until'] ?? '']);
   $message['body'][] = t('For your privacy this email contains no medical details. If you did not visit Ruby Health Care Center, please ignore it.');

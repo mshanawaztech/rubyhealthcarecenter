@@ -57,22 +57,14 @@ function ruby_queue_update_11002(): string {
 }
 
 /**
- * Adds the doctor-desk consultation fields.
+ * Formerly added doctor-desk fields to visits; now nothing to do.
+ *
+ * The doctor desk lives in ruby_clinic, which keeps consultations as their
+ * own locked records. Sites that already ran the old version get the fields
+ * removed again in ruby_queue_update_11009().
  */
 function ruby_queue_update_11003(): string {
-  $fields = [
-    'consultation_started' => BaseFieldDefinition::create('timestamp')->setLabel(t('Consultation started')),
-    'consultation_completed' => BaseFieldDefinition::create('timestamp')->setLabel(t('Consultation completed')),
-    'doctor_notes' => BaseFieldDefinition::create('text_long')->setLabel(t('Private consultation notes')),
-    'prescription' => BaseFieldDefinition::create('text_long')->setLabel(t('Prescription')),
-    'follow_up_date' => BaseFieldDefinition::create('datetime')->setLabel(t('Follow-up date'))->setSetting('datetime_type', 'date'),
-    'treated_by' => BaseFieldDefinition::create('entity_reference')->setLabel(t('Seen by'))->setSetting('target_type', 'user'),
-  ];
-  $manager = \Drupal::entityDefinitionUpdateManager();
-  foreach ($fields as $name => $field) {
-    $manager->installFieldStorageDefinition($name, 'ruby_visit', 'ruby_queue', $field);
-  }
-  return 'Added doctor-desk consultation fields.';
+  return 'Doctor-desk fields are no longer added to visits (see ruby_clinic).';
 }
 
 /**
@@ -128,4 +120,30 @@ function ruby_queue_update_11008(): string {
     ->setDescription(t('Optional. Used only to send links to the patient, never medical details.'));
   $manager->installFieldStorageDefinition('email', 'ruby_patient', 'ruby_queue', $field);
   return 'Added an optional email to patient records.';
+}
+
+/**
+ * Removes the old doctor-desk fields from visits, where they were installed.
+ *
+ * They came from an earlier, parallel doctor desk that has been replaced by
+ * ruby_clinic; on staging they held only test data.
+ */
+function ruby_queue_update_11009(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $removed = [];
+  $old = [
+    'consultation_started',
+    'consultation_completed',
+    'doctor_notes',
+    'prescription',
+    'follow_up_date',
+    'treated_by',
+  ];
+  foreach ($old as $name) {
+    if ($definition = $manager->getFieldStorageDefinition($name, 'ruby_visit')) {
+      $manager->uninstallFieldStorageDefinition($definition);
+      $removed[] = $name;
+    }
+  }
+  return $removed ? 'Removed old visit fields: ' . implode(', ', $removed) . '.' : 'No old visit fields to remove.';
 }

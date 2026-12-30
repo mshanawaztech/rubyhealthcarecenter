@@ -18,14 +18,23 @@ final class ClinicHolidayForm extends FormBase {
     private readonly EntityTypeManagerInterface $entityTypeManager,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static($container->get('entity_type.manager'));
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function getFormId(): string {
     return 'ruby_queue_clinic_holiday';
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $form['holiday_date'] = [
       '#type' => 'date',
@@ -47,6 +56,9 @@ final class ClinicHolidayForm extends FormBase {
     return $form;
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     $ids = $this->entityTypeManager->getStorage('ruby_clinic_holiday')->getQuery()
       ->accessCheck(FALSE)
@@ -58,6 +70,9 @@ final class ClinicHolidayForm extends FormBase {
     }
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $holiday = $this->entityTypeManager->getStorage('ruby_clinic_holiday')->create([
       'holiday_date' => $form_state->getValue('holiday_date'),

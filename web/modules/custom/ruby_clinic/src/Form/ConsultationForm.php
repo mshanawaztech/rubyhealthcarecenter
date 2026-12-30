@@ -81,8 +81,8 @@ final class ConsultationForm extends FormBase {
     $age = $patient?->get('birth_year')->value ? ((int) date('Y') - (int) $patient->get('birth_year')->value) . ' y' : '';
     $form['who'] = [
       '#markup' => '<div class="rc-who"><span class="rc-token">' . Html::escape((string) $visit->get('token')->value) . '</span> '
-      . '<strong>' . Html::escape($patient?->label() ?? '?') . '</strong> · ' . Html::escape(trim($age . ' ' . strtoupper((string) $patient?->get('sex')->value)))
-      . '<br><small>' . Html::escape(ClinicalRecords::vitalsLine($visit) ?: (string) $this->t('No vitals recorded today')) . '</small></div>',
+        . '<strong>' . Html::escape($patient?->label() ?? '?') . '</strong> · ' . Html::escape(trim($age . ' ' . strtoupper((string) $patient?->get('sex')->value)))
+        . '<br><small>' . Html::escape(ClinicalRecords::vitalsLine($visit) ?: (string) $this->t('No vitals recorded today')) . '</small></div>',
     ];
 
     if ($patient) {
@@ -103,7 +103,12 @@ final class ConsultationForm extends FormBase {
       return $this->buildFinished($form, $consultation);
     }
 
-    foreach (['complaint' => $this->t('Complaint'), 'findings' => $this->t('Examination findings'), 'diagnosis' => $this->t('Diagnosis')] as $name => $title) {
+    $notes = [
+      'complaint' => $this->t('Complaint'),
+      'findings' => $this->t('Examination findings'),
+      'diagnosis' => $this->t('Diagnosis'),
+    ];
+    foreach ($notes as $name => $title) {
       $form[$name] = [
         '#type' => 'textarea',
         '#title' => $title,
@@ -118,7 +123,13 @@ final class ConsultationForm extends FormBase {
     $form['medicines'] = [
       '#type' => 'table',
       '#caption' => $this->t('Prescription'),
-      '#header' => [$this->t('Medicine'), $this->t('Dose (e.g. 1-0-1)'), $this->t('When'), $this->t('Days'), $this->t('Note')],
+      '#header' => [
+        $this->t('Medicine'),
+        $this->t('Dose (e.g. 1-0-1)'),
+        $this->t('When'),
+        $this->t('Days'),
+        $this->t('Note'),
+      ],
       '#tree' => TRUE,
       '#attributes' => ['class' => ['rc-rx']],
     ];
@@ -134,7 +145,8 @@ final class ConsultationForm extends FormBase {
         '#attributes' => ['list' => 'rc-medicine-list', 'class' => ['rc-med-name'], 'autocomplete' => 'off'],
       ];
       $form['medicines'][$i]['dose'] = $this->small($this->t('Dose'), $row['dose'] ?? '', 10, 'rc-med-dose');
-      $form['medicines'][$i]['when'] = $this->small($this->t('When'), $row['when'] ?? '', 14, 'rc-med-when') + ['#attributes' => ['list' => 'rc-when-list', 'class' => ['rc-med-when']]];
+      $form['medicines'][$i]['when'] = $this->small($this->t('When'), $row['when'] ?? '', 14, 'rc-med-when');
+      $form['medicines'][$i]['when']['#attributes']['list'] = 'rc-when-list';
       $form['medicines'][$i]['days'] = $this->small($this->t('Days'), $row['days'] ?? '', 4, 'rc-med-days');
       $form['medicines'][$i]['note'] = $this->small($this->t('Note'), $row['note'] ?? '', 18, 'rc-med-note');
     }
@@ -147,7 +159,11 @@ final class ConsultationForm extends FormBase {
     foreach (self::WHEN as $item) {
       $when .= '<option value="' . Html::escape($item) . '"></option>';
     }
-    $form['lists'] = ['#markup' => '<datalist id="rc-medicine-list">' . $options . '</datalist><datalist id="rc-when-list">' . $when . '</datalist>', '#allowed_tags' => ['datalist', 'option']];
+    $form['lists'] = [
+      '#markup' => '<datalist id="rc-medicine-list">' . $options . '</datalist>'
+        . '<datalist id="rc-when-list">' . $when . '</datalist>',
+      '#allowed_tags' => ['datalist', 'option'],
+    ];
     $form['#attached']['drupalSettings']['rubyClinic']['medicines'] = $list;
     $form['more'] = [
       '#type' => 'submit',
@@ -209,7 +225,7 @@ final class ConsultationForm extends FormBase {
     $form['correction'] = [
       '#type' => 'textarea',
       '#title' => $this->t('Add a correction note'),
-      '#description' => $this->t('Added with today\'s date and your name. The original stays as printed.'),
+      '#description' => $this->t("Added with today's date and your name. The original stays as printed."),
       '#rows' => 2,
     ];
     $form['actions'] = ['#type' => 'actions'];

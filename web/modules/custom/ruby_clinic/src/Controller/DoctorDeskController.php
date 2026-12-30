@@ -72,13 +72,14 @@ final class DoctorDeskController extends ControllerBase {
       $links = [];
       if (in_array($status, QueueManager::WAITING, TRUE)) {
         $first_waiting ??= $visit;
-        $links[] = $this->button($this->t('Call'), Url::fromRoute('ruby_queue.status', ['ruby_visit' => $visit->id(), 'status' => 'called'], ['query' => $back]));
+        $links[] = $this->button($this->t('Call'), $this->statusUrl($visit, 'called', $back));
       }
       if (in_array($status, ['called', 'with_doctor'], TRUE)) {
-        $links[] = $this->button($status === 'called' ? $this->t('Start consultation') : $this->t('Continue'), Url::fromRoute('ruby_clinic.consult', ['ruby_visit' => $visit->id()]), TRUE);
+        $label = $status === 'called' ? $this->t('Start consultation') : $this->t('Continue');
+        $links[] = $this->button($label, Url::fromRoute('ruby_clinic.consult', ['ruby_visit' => $visit->id()]), TRUE);
       }
       if ($status === 'called') {
-        $links[] = $this->button($this->t('Not here'), Url::fromRoute('ruby_queue.status', ['ruby_visit' => $visit->id(), 'status' => 'waiting'], ['query' => $back]));
+        $links[] = $this->button($this->t('Not here'), $this->statusUrl($visit, 'waiting', $back));
       }
       if ($status === 'completed' && ($consultation = $this->records->forVisit($visit)) && $consultation->isFinal()) {
         $links[] = $this->button($this->t('Print'), Url::fromRoute('ruby_clinic.print', ['ruby_consultation' => $consultation->id()]));
@@ -105,14 +106,25 @@ final class DoctorDeskController extends ControllerBase {
     $build['top'] = [
       '#type' => 'container',
       '#attributes' => ['class' => ['rc-top']],
-      'shift' => ['#markup' => '<p class="rc-lead">' . ($shift === 'morning' ? $this->t('Morning OPD') : $this->t('Evening OPD')) . ' · ' . $this->t('@n waiting', ['@n' => $this->queue->waitingCount($date, $shift)]) . '</p>'],
+      'shift' => [
+        '#markup' => '<p class="rc-lead">' . ($shift === 'morning' ? $this->t('Morning OPD') : $this->t('Evening OPD'))
+          . ' · ' . $this->t('@n waiting', ['@n' => $this->queue->waitingCount($date, $shift)]) . '</p>',
+      ],
     ];
     if ($first_waiting) {
-      $build['top']['next'] = $this->button($this->t('Call next: @token', ['@token' => $first_waiting->get('token')->value]), Url::fromRoute('ruby_queue.status', ['ruby_visit' => $first_waiting->id(), 'status' => 'called'], ['query' => $back]), TRUE);
+      $next_label = $this->t('Call next: @token', ['@token' => $first_waiting->get('token')->value]);
+      $build['top']['next'] = $this->button($next_label, $this->statusUrl($first_waiting, 'called', $back), TRUE);
     }
     $build['table'] = [
       '#type' => 'table',
-      '#header' => [$this->t('Token'), $this->t('Patient'), $this->t('Visit'), $this->t('Vitals'), $this->t('Status'), ''],
+      '#header' => [
+        $this->t('Token'),
+        $this->t('Patient'),
+        $this->t('Visit'),
+        $this->t('Vitals'),
+        $this->t('Status'),
+        '',
+      ],
       '#rows' => $rows,
       '#empty' => $this->t('No patients in this shift yet.'),
       '#attributes' => ['class' => ['rc-table']],
@@ -148,8 +160,10 @@ final class DoctorDeskController extends ControllerBase {
     $build['#attached']['library'][] = 'ruby_clinic/doctor';
     $age = $ruby_patient->get('birth_year')->value ? ((int) date('Y') - (int) $ruby_patient->get('birth_year')->value) . ' y' : '';
     $build['who'] = [
-      '#markup' => '<p class="rc-lead"><strong>' . Html::escape($ruby_patient->label()) . '</strong> · ' . Html::escape(trim($age . ' ' . strtoupper((string) $ruby_patient->get('sex')->value))) . ' · ' . Html::escape($ruby_patient->maskedMobile()) . '</p>'
-      . '<p><small>' . $this->t('Opening this page is recorded in the audit log under your name.') . '</small></p>',
+      '#markup' => '<p class="rc-lead"><strong>' . Html::escape($ruby_patient->label()) . '</strong> · '
+        . Html::escape(trim($age . ' ' . strtoupper((string) $ruby_patient->get('sex')->value))) . ' · '
+        . Html::escape($ruby_patient->maskedMobile()) . '</p>'
+        . '<p><small>' . $this->t('Opening this page is recorded in the audit log under your name.') . '</small></p>',
     ];
     $history = $this->records->history($ruby_patient, NULL, 50);
     foreach ($history as $consultation) {
@@ -169,6 +183,13 @@ final class DoctorDeskController extends ControllerBase {
     $value = (string) $visit->get('visit_type')->value;
     $labels = $visit->get('visit_type')->getFieldDefinition()->getSetting('allowed_values') ?? [];
     return (string) ($labels[$value] ?? $value);
+  }
+
+  /**
+   * A CSRF-protected queue status link that returns to the doctor desk.
+   */
+  private function statusUrl(Visit $visit, string $status, array $back): Url {
+    return Url::fromRoute('ruby_queue.status', ['ruby_visit' => $visit->id(), 'status' => $status], ['query' => $back]);
   }
 
   /**

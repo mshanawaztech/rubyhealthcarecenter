@@ -60,7 +60,16 @@ final class ClinicalRecordsTest extends KernelTestBase {
     parent::setUp();
     $this->installEntitySchema('user');
     $this->installEntitySchema('node');
-    foreach (['ruby_patient', 'ruby_visit', 'ruby_visit_log', 'ruby_consultation'] as $type) {
+    // The queue checks clinic holidays and staff leave when adding patients.
+    $types = [
+      'ruby_patient',
+      'ruby_visit',
+      'ruby_visit_log',
+      'ruby_consultation',
+      'ruby_clinic_holiday',
+      'ruby_staff_leave',
+    ];
+    foreach ($types as $type) {
       $this->installEntitySchema($type);
     }
     $this->installConfig(['ruby_queue', 'ruby_clinic']);
@@ -77,7 +86,8 @@ final class ClinicalRecordsTest extends KernelTestBase {
    * A patient who is with the doctor now.
    */
   private function visitWithDoctor(string $mobile = '9876543210'): Visit {
-    $visit = $this->queue->addToQueue(Patient::create(['first_name' => 'Asha', 'last_name' => 'Rao', 'mobile' => $mobile]), []);
+    $patient = Patient::create(['first_name' => 'Asha', 'last_name' => 'Rao', 'mobile' => $mobile]);
+    $visit = $this->queue->addToQueue($patient, []);
     $this->queue->moveTo($visit, 'called');
     $this->queue->moveTo($visit, 'with_doctor');
     return $visit;

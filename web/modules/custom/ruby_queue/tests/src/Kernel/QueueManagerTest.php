@@ -8,6 +8,7 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\ruby_queue\Entity\Patient;
 use Drupal\ruby_queue\QueueManager;
 use Drupal\user\Entity\Role;
+use Drupal\user\Entity\User;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -93,7 +94,7 @@ final class QueueManagerTest extends KernelTestBase {
    */
   public function testApprovedLeaveClosesDoctorShift(): void {
     Role::create(['id' => 'doctor', 'label' => 'Doctor'])->save();
-    $doctor = \Drupal\user\Entity\User::create([
+    $doctor = User::create([
       'name' => 'Doctor User',
       'status' => 1,
       'roles' => ['doctor'],
