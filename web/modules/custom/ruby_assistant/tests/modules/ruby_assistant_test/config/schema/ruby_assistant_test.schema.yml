@@ -1,0 +1,19 @@
+ruby_site.settings:
+  type: config_object
+  label: 'Clinic details'
+  mapping:
+    address:
+      type: string
+      label: 'Address'
+    phone:
+      type: string
+      label: 'Phone'
+    whatsapp:
+      type: string
+      label: 'WhatsApp'
+    email:
+      type: email
+      label: 'Email'
+    opening_hours:
+      type: text
+      label: 'Opening hours'

@@ -1,0 +1,12 @@
+ruby_assistant.settings:
+  title: 'Settings'
+  route_name: ruby_assistant.settings
+  base_route: ruby_assistant.settings
+ruby_assistant.faqs:
+  title: 'Approved answers'
+  route_name: ruby_assistant.faqs
+  base_route: ruby_assistant.settings
+ruby_assistant.unanswered:
+  title: 'Unanswered questions'
+  route_name: ruby_assistant.unanswered
+  base_route: ruby_assistant.settings

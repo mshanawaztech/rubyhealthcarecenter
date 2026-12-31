@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Ask Ruby: answers from clinic-approved text only.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_menu_links_discovered_alter().
+ *
+ * "Ask Ruby" shows in the website menu only while it is switched on.
+ */
+function ruby_assistant_menu_links_discovered_alter(array &$links): void {
+  if (isset($links['ruby_assistant.public'])) {
+    $links['ruby_assistant.public']['enabled'] = (int) (bool) \Drupal::config('ruby_assistant.settings')->get('enabled');
+  }
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Unanswered questions are deleted after the configured number of days.
+ */
+function ruby_assistant_cron(): void {
+  \Drupal::service('ruby_assistant.manager')->purgeUnanswered();
+}

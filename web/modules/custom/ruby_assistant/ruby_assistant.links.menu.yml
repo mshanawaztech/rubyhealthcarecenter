@@ -1,0 +1,10 @@
+ruby_assistant.public:
+  title: 'Ask Ruby'
+  route_name: ruby_assistant.ask
+  menu_name: main
+  weight: 45
+ruby_assistant.settings:
+  title: 'Ask Ruby'
+  description: 'Turn Ask Ruby on or off, approved answers and unanswered questions.'
+  route_name: ruby_assistant.settings
+  parent: system.admin_config_system
