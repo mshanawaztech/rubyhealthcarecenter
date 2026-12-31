@@ -35,3 +35,12 @@ function ruby_records_mail(string $key, array &$message, array $params): void {
 function ruby_records_file_download(string $uri): ?int {
   return str_starts_with($uri, 'private://records/') ? -1 : NULL;
 }
+
+/**
+ * Implements hook_cron().
+ *
+ * Erasures become final once their undo window has passed.
+ */
+function ruby_records_cron(): void {
+  \Drupal::service('ruby_records.manager')->finaliseErasures();
+}

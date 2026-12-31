@@ -7,17 +7,21 @@ namespace Drupal\ruby_records;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\Core\Url;
 use Drupal\file\FileInterface;
 use Drupal\file\FileUsage\FileUsageInterface;
 use Drupal\ruby_clinic\ClinicalRecords;
 use Drupal\ruby_queue\Entity\Patient;
 use Drupal\ruby_queue\Entity\Visit;
+use Drupal\ruby_records\Entity\DataRequest;
+use Drupal\ruby_records\Entity\FamilyLink;
 use Drupal\ruby_records\Entity\LabOrder;
 use Drupal\ruby_records\Entity\Partner;
 use Drupal\ruby_records\Entity\Report;
@@ -380,6 +384,429 @@ final class RecordsManager {
   }
 
   /**
+   * Days the clinic gives itself to answer a data request.
+   */
+  public function requestDays(): int {
+    return max(1, (int) ($this->configFactory->get('ruby_records.settings')->get('request_days') ?: 30));
+  }
+
+  /**
+   * Records a patient's request to see, correct or delete their data.
+   */
+  public function recordRequest(Patient $patient, string $kind, string $details): DataRequest {
+    if (!isset(DataRequest::KINDS[$kind])) {
+      throw new \InvalidArgumentException('Unknown request kind.');
+    }
+    /** @var \Drupal\ruby_records\Entity\DataRequest $request */
+    $request = $this->storage('ruby_data_request')->create([
+      'patient' => $patient->id(),
+      'kind' => $kind,
+      'details' => trim($details),
+      'status' => 'open',
+      'due' => $this->time->getRequestTime() + $this->requestDays() * 86400,
+      'recorded_by' => $this->currentUser->id(),
+    ]);
+    $request->save();
+    $this->log($patient, 'data request recorded', DataRequest::KINDS[$kind]);
+    return $request;
+  }
+
+  /**
+   * Closes a request as done or refused, with what was done.
+   */
+  public function closeRequest(DataRequest $request, string $status, string $outcome): void {
+    if (!in_array($status, ['done', 'refused'], TRUE) || $request->get('status')->value !== 'open') {
+      throw new \RuntimeException('Only an open request can be closed, as done or refused.');
+    }
+    $request->set('status', $status)
+      ->set('outcome', trim($outcome))
+      ->set('handled_by', $this->currentUser->id())
+      ->set('closed', $this->time->getRequestTime())
+      ->save();
+    $patient = $request->get('patient')->entity;
+    $this->log($patient instanceof Patient ? $patient : NULL, 'data request ' . $status, (string) (DataRequest::KINDS[(string) $request->get('kind')->value] ?? ''));
+  }
+
+  /**
+   * Open requests, the one due soonest first.
+   *
+   * @return \Drupal\ruby_records\Entity\DataRequest[]
+   *   The requests.
+   */
+  public function openRequests(): array {
+    $ids = $this->storage('ruby_data_request')->getQuery()->accessCheck(FALSE)
+      ->condition('status', 'open')->sort('due')->sort('id')->execute();
+    return $this->storage('ruby_data_request')->loadMultiple($ids);
+  }
+
+  /**
+   * Days an erasure can still be undone (setting, default 30).
+   */
+  public function eraseGraceDays(): int {
+    return max(1, (int) ($this->configFactory->get('ruby_records.settings')->get('erase_grace_days') ?: 30));
+  }
+
+  /**
+   * Erases a patient's personal details after an approved deletion request.
+   *
+   * Medical records stay, as the law requires, but no longer say who they
+   * belong to. Bookings and online payments for this patient lose their
+   * names and contact details too, and family links are removed. An
+   * encrypted copy is kept until the erasure becomes final, so a mistake
+   * can be undone; then cron destroys the copy.
+   *
+   * @return int[]
+   *   Counts: bookings and payments cleared, family links removed.
+   *
+   * @throws \RuntimeException
+   *   When the request is not an open deletion request.
+   */
+  public function erasePatient(DataRequest $request): array {
+    if ($request->get('kind')->value !== 'deletion' || $request->get('status')->value !== 'open') {
+      throw new \RuntimeException('Only an open deletion request can erase a patient.');
+    }
+    $patient = $request->get('patient')->entity;
+    if (!$patient instanceof Patient) {
+      throw new \RuntimeException('The patient no longer exists.');
+    }
+    $person = ['first_name', 'last_name', 'mobile', 'email', 'birth_year', 'sex'];
+    $now = $this->time->getRequestTime();
+    $bookings = $this->bookingsOf($patient);
+    $payments = $this->paymentsOf($patient, array_keys($bookings));
+    $links = $this->familyLinks($patient);
+
+    // Copy everything first and encrypt it: if that fails, nothing changes.
+    $backup = [
+      'patient' => $this->snapshot($patient, $person),
+      'bookings' => [],
+      'payments' => [],
+      'family' => array_map('intval', array_keys($links)),
+    ];
+    foreach ($bookings as $id => $booking) {
+      $backup['bookings'][$id] = $this->snapshot($booking, ['first_name', 'last_name', 'mobile', 'email']);
+    }
+    foreach ($payments as $id => $payment) {
+      $backup['payments'][$id] = $this->snapshot($payment, ['payer_name', 'payer_mobile', 'payer_email']);
+    }
+    $sealed = $this->seal($backup);
+
+    foreach ($bookings as $booking) {
+      $booking->set('first_name', 'Erased')->set('last_name', 'patient')->set('mobile', '')->set('email', NULL)->save();
+    }
+    foreach ($payments as $payment) {
+      $payment->set('payer_name', 'Erased patient')->set('payer_mobile', '')->set('payer_email', NULL)->save();
+    }
+    foreach ($links as $link) {
+      $link->set('removed', $now)->set('removed_by', $this->currentUser->id())->save();
+    }
+    $patient->set('first_name', 'Erased')
+      ->set('last_name', 'patient #' . $patient->id())
+      ->set('mobile', '')
+      ->set('email', NULL)
+      ->set('birth_year', NULL)
+      ->set('sex', NULL)
+      ->save();
+    $counts = ['bookings' => count($bookings), 'payments' => count($payments), 'family' => count($links)];
+    $final = $now + $this->eraseGraceDays() * 86400;
+    $request->set('erased', $now)
+      ->set('erase_backup', $sealed)
+      ->set('final_after', $final)
+      ->set('restored', NULL)
+      ->save();
+    $this->closeRequest($request, 'done', sprintf(
+      'Personal details erased. Medical records kept without the name. Bookings cleared: %d, payments cleared: %d, family links removed: %d. Can be undone until %s.',
+      $counts['bookings'], $counts['payments'], $counts['family'], date('j M Y', $final),
+    ));
+    $this->log($patient, 'personal details erased', 'After deletion request #' . $request->id());
+    return $counts;
+  }
+
+  /**
+   * Whether an erasure can still be undone.
+   */
+  public function canUndoErasure(DataRequest $request): bool {
+    return !$request->get('erase_backup')->isEmpty()
+      && (int) $request->get('final_after')->value > $this->time->getRequestTime();
+  }
+
+  /**
+   * Puts back everything an erasure removed, before it became final.
+   *
+   * @throws \RuntimeException
+   *   When the erasure is already final or was never made.
+   */
+  public function undoErasure(DataRequest $request, string $reason): void {
+    if (!$this->canUndoErasure($request)) {
+      throw new \RuntimeException('This erasure is final and cannot be undone.');
+    }
+    $backup = $this->unseal((string) $request->get('erase_backup')->value);
+    $patient = $request->get('patient')->entity;
+    if (!$backup || !$patient instanceof Patient) {
+      throw new \RuntimeException('The saved copy could not be read. Nothing was changed.');
+    }
+    $this->restoreSnapshot($patient, $backup['patient'] ?? []);
+    foreach ($this->storage('ruby_booking', TRUE)?->loadMultiple(array_keys($backup['bookings'] ?? [])) ?? [] as $id => $booking) {
+      $this->restoreSnapshot($booking, $backup['bookings'][$id]);
+    }
+    foreach ($this->storage('ruby_payment', TRUE)?->loadMultiple(array_keys($backup['payments'] ?? [])) ?? [] as $id => $payment) {
+      $this->restoreSnapshot($payment, $backup['payments'][$id]);
+    }
+    foreach ($this->storage('ruby_family_link')->loadMultiple($backup['family'] ?? []) as $link) {
+      $link->set('removed', NULL)->set('removed_by', NULL)->save();
+    }
+    $note = trim((string) $request->get('outcome')->value) . "\nErasure undone on " . date('j M Y') . ': ' . trim($reason);
+    $request->set('erase_backup', NULL)
+      ->set('final_after', NULL)
+      ->set('restored', $this->time->getRequestTime())
+      ->set('outcome', trim($note))
+      ->save();
+    $this->log($patient, 'erasure undone', 'Deletion request #' . $request->id() . ': ' . mb_substr(trim($reason), 0, 150));
+  }
+
+  /**
+   * Makes erasures final once their undo window has passed (cron).
+   *
+   * @return int
+   *   How many saved copies were destroyed.
+   */
+  public function finaliseErasures(): int {
+    $ids = $this->storage('ruby_data_request')->getQuery()->accessCheck(FALSE)
+      ->exists('erase_backup')
+      ->condition('final_after', $this->time->getRequestTime(), '<=')
+      ->execute();
+    $done = 0;
+    foreach ($this->storage('ruby_data_request')->loadMultiple($ids) as $request) {
+      $request->set('erase_backup', NULL)->save();
+      $patient = $request->get('patient')->entity;
+      $this->log($patient instanceof Patient ? $patient : NULL, 'erasure made final', 'Deletion request #' . $request->id());
+      $done++;
+    }
+    return $done;
+  }
+
+  /**
+   * The patient's bookings: their visits, or their mobile and first name.
+   *
+   * @return \Drupal\Core\Entity\ContentEntityInterface[]
+   *   Bookings by id.
+   */
+  private function bookingsOf(Patient $patient): array {
+    $storage = $this->storage('ruby_booking', TRUE);
+    if (!$storage) {
+      return [];
+    }
+    $mobile = (string) $patient->get('mobile')->value;
+    $visit_ids = $this->visitIds($patient);
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $or = $query->orConditionGroup();
+    if ($mobile !== '') {
+      // Families often share one mobile number: match the first name too,
+      // so a child's or parent's bookings are never cleared by mistake.
+      $or->condition($query->andConditionGroup()
+        ->condition('mobile', $mobile)
+        ->condition('first_name', (string) $patient->get('first_name')->value));
+    }
+    if ($visit_ids) {
+      $or->condition('visit', $visit_ids, 'IN');
+    }
+    return $or->count() ? $storage->loadMultiple($query->condition($or)->execute()) : [];
+  }
+
+  /**
+   * The patient's online payments, by their bookings or visits.
+   *
+   * @return \Drupal\Core\Entity\ContentEntityInterface[]
+   *   Payments by id.
+   */
+  private function paymentsOf(Patient $patient, array $booking_ids): array {
+    $storage = $this->storage('ruby_payment', TRUE);
+    $visit_ids = $this->visitIds($patient);
+    if (!$storage || (!$booking_ids && !$visit_ids)) {
+      return [];
+    }
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $or = $query->orConditionGroup();
+    if ($booking_ids) {
+      $or->condition('booking', $booking_ids, 'IN');
+    }
+    if ($visit_ids) {
+      $or->condition('visit', $visit_ids, 'IN');
+    }
+    return $storage->loadMultiple($query->condition($or)->execute());
+  }
+
+  /**
+   * Ids of the patient's visits.
+   *
+   * @return int[]
+   *   Visit ids.
+   */
+  private function visitIds(Patient $patient): array {
+    return array_values($this->storage('ruby_visit')->getQuery()->accessCheck(FALSE)->condition('patient', $patient->id())->execute());
+  }
+
+  /**
+   * The values of some fields, to put back later.
+   */
+  private function snapshot(ContentEntityInterface $entity, array $fields): array {
+    $values = [];
+    foreach ($fields as $field) {
+      $values[$field] = $entity->get($field)->value;
+    }
+    return $values;
+  }
+
+  /**
+   * Puts back values taken by snapshot().
+   */
+  private function restoreSnapshot(ContentEntityInterface $entity, array $values): void {
+    foreach ($values as $field => $value) {
+      if ($entity->hasField($field)) {
+        $entity->set($field, $value);
+      }
+    }
+    $entity->save();
+  }
+
+  /**
+   * Encrypts a value with a key derived from the site's secret.
+   */
+  private function seal(array $value): string {
+    $iv = random_bytes(12);
+    $tag = '';
+    $cipher = openssl_encrypt((string) json_encode($value), 'aes-256-gcm', $this->eraseKey(), OPENSSL_RAW_DATA, $iv, $tag);
+    if ($cipher === FALSE) {
+      throw new \RuntimeException('The erased details could not be encrypted. Nothing was erased.');
+    }
+    return base64_encode($iv . $tag . $cipher);
+  }
+
+  /**
+   * Decrypts a value made by seal(); NULL when it can't be read.
+   */
+  private function unseal(string $sealed): ?array {
+    $raw = base64_decode($sealed, TRUE);
+    if ($raw === FALSE || strlen($raw) < 29) {
+      return NULL;
+    }
+    $plain = openssl_decrypt(substr($raw, 28), 'aes-256-gcm', $this->eraseKey(), OPENSSL_RAW_DATA, substr($raw, 0, 12), substr($raw, 12, 16));
+    $value = $plain === FALSE ? NULL : json_decode($plain, TRUE);
+    return is_array($value) ? $value : NULL;
+  }
+
+  /**
+   * The key for erased-detail copies.
+   */
+  private function eraseKey(): string {
+    return hash_hmac('sha256', 'ruby_records.erase', Settings::getHashSalt(), TRUE);
+  }
+
+  /**
+   * A patient's family, each as the other patient and how they relate.
+   *
+   * @return array<int, array{link: \Drupal\ruby_records\Entity\FamilyLink, patient: \Drupal\ruby_queue\Entity\Patient, relation: string}>
+   *   The family, by link id.
+   */
+  public function familyFor(Patient $patient): array {
+    $family = [];
+    foreach ($this->familyLinks($patient) as $link) {
+      $relation = (string) $link->get('relation')->value;
+      if ((int) $link->get('patient')->target_id === (int) $patient->id()) {
+        $other = $link->get('relative')->entity;
+      }
+      else {
+        $other = $link->get('patient')->entity;
+        $relation = FamilyLink::REVERSE[$relation] ?? 'other';
+      }
+      if ($other instanceof Patient) {
+        $family[(int) $link->id()] = ['link' => $link, 'patient' => $other, 'relation' => $relation];
+      }
+    }
+    return $family;
+  }
+
+  /**
+   * Links a family member: $relative is $patient's $relation.
+   *
+   * @throws \RuntimeException
+   *   When they are the same patient or already linked.
+   */
+  public function linkFamily(Patient $patient, Patient $relative, string $relation): FamilyLink {
+    if ((int) $patient->id() === (int) $relative->id()) {
+      throw new \RuntimeException('A patient cannot be linked to themselves.');
+    }
+    if (!isset(FamilyLink::RELATIONS[$relation])) {
+      throw new \InvalidArgumentException('Unknown relation.');
+    }
+    foreach ($this->familyFor($patient) as $member) {
+      if ((int) $member['patient']->id() === (int) $relative->id()) {
+        throw new \RuntimeException('These two patients are already linked.');
+      }
+    }
+    /** @var \Drupal\ruby_records\Entity\FamilyLink $link */
+    $link = $this->storage('ruby_family_link')->create([
+      'patient' => $patient->id(),
+      'relative' => $relative->id(),
+      'relation' => $relation,
+      'created_by' => $this->currentUser->id(),
+    ]);
+    $link->save();
+    $this->log($patient, 'family linked', FamilyLink::RELATIONS[$relation] . ': ' . $relative->label());
+    return $link;
+  }
+
+  /**
+   * Removes a family link.
+   */
+  public function unlinkFamily(FamilyLink $link): void {
+    $patient = $link->get('patient')->entity;
+    $link->set('removed', $this->time->getRequestTime())->set('removed_by', $this->currentUser->id())->save();
+    $this->log($patient instanceof Patient ? $patient : NULL, 'family link removed', 'Can be restored');
+  }
+
+  /**
+   * Restores a removed family link.
+   */
+  public function restoreFamily(FamilyLink $link): void {
+    $patient = $link->get('patient')->entity;
+    $relative = $link->get('relative')->entity;
+    if ($patient instanceof Patient && $relative instanceof Patient) {
+      foreach ($this->familyFor($patient) as $member) {
+        if ((int) $member['patient']->id() === (int) $relative->id()) {
+          throw new \RuntimeException('These two patients are already linked again.');
+        }
+      }
+    }
+    $link->set('removed', NULL)->set('removed_by', NULL)->save();
+    $this->log($patient instanceof Patient ? $patient : NULL, 'family link restored');
+  }
+
+  /**
+   * Removed family links of a patient, newest first, to restore.
+   *
+   * @return \Drupal\ruby_records\Entity\FamilyLink[]
+   *   The links.
+   */
+  public function removedFamilyLinks(Patient $patient): array {
+    $query = $this->storage('ruby_family_link')->getQuery()->accessCheck(FALSE);
+    $or = $query->orConditionGroup()->condition('patient', $patient->id())->condition('relative', $patient->id());
+    $ids = $query->condition($or)->exists('removed')->sort('removed', 'DESC')->range(0, 20)->execute();
+    return $this->storage('ruby_family_link')->loadMultiple($ids);
+  }
+
+  /**
+   * Every family link that involves a patient.
+   *
+   * @return \Drupal\ruby_records\Entity\FamilyLink[]
+   *   The links.
+   */
+  private function familyLinks(Patient $patient): array {
+    $query = $this->storage('ruby_family_link')->getQuery()->accessCheck(FALSE);
+    $or = $query->orConditionGroup()->condition('patient', $patient->id())->condition('relative', $patient->id());
+    return $this->storage('ruby_family_link')->loadMultiple($query->condition($or)->notExists('removed')->execute());
+  }
+
+  /**
    * The partner's private link to an order.
    */
   public function partnerUrl(LabOrder $order): Url {
@@ -389,7 +816,10 @@ final class RecordsManager {
   /**
    * Entity storage.
    */
-  public function storage(string $type): EntityStorageInterface {
+  public function storage(string $type, bool $optional = FALSE): ?EntityStorageInterface {
+    if ($optional && !$this->entityTypeManager->hasDefinition($type)) {
+      return NULL;
+    }
     return $this->entityTypeManager->getStorage($type);
   }
 

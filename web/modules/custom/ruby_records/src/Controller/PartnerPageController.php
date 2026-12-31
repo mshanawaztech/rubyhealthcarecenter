@@ -69,7 +69,7 @@ final class PartnerPageController extends ControllerBase {
       'tests' => ['#theme' => 'item_list', '#title' => $this->t('Tests'), '#items' => $view['tests']],
     ];
     if ($view['instructions'] !== '') {
-      $build['instructions'] = ['#markup' => '<p><strong>' . $this->t('Instructions') . ':</strong> ' . nl2br(Html::escape($view['instructions'])) . '</p>'];
+      $build['instructions'] = ['#markup' => '<p><strong>' . $this->t('Instructions:') . '</strong> ' . nl2br(Html::escape($view['instructions'])) . '</p>'];
     }
     $sent = count($this->records->storage('ruby_report')->loadByProperties([
       'lab_order' => $order->id(),

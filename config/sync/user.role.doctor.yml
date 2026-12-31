@@ -36,6 +36,7 @@ permissions:
   - 'edit own doctor content'
   - 'order tests'
   - 'record consultations'
+  - 'record data requests'
   - 'record own attendance'
   - 'request attendance correction'
   - 'request own staff leave'

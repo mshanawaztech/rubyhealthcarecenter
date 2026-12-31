@@ -28,4 +28,6 @@ xray_tests:
   - 'Ultrasound abdomen and pelvis'
   - 'ECG'
 link_days: 14
+request_days: 30
+erase_grace_days: 30
 mail_from: info@rubyhealthcarecenter.com

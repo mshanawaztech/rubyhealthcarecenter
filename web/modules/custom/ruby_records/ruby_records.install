@@ -20,8 +20,9 @@ function ruby_records_install(bool $is_syncing): void {
     return;
   }
   $grants = [
-    'doctor' => ['order tests', 'share orders', 'upload reports', 'review results'],
-    'nurse' => ['share orders', 'upload reports'],
+    'doctor' => ['order tests', 'share orders', 'upload reports', 'review results', 'record data requests'],
+    'nurse' => ['share orders', 'upload reports', 'record data requests'],
+    'receptionist' => ['record data requests'],
     'auditor' => ['view records access log'],
   ];
   foreach ($grants as $rid => $permissions) {
@@ -33,4 +34,40 @@ function ruby_records_install(bool $is_syncing): void {
       $role->save();
     }
   }
+}
+
+/**
+ * Adds patient data requests and family links.
+ */
+function ruby_records_update_10001(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $types = \Drupal::entityTypeManager();
+  foreach (['ruby_data_request', 'ruby_family_link'] as $type) {
+    if (!$manager->getEntityType($type)) {
+      $manager->installEntityType($types->getDefinition($type));
+      continue;
+    }
+    // Installed by an earlier copy of this update: add any newer fields.
+    $fields = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions($type);
+    foreach ($fields as $name => $definition) {
+      if (!$manager->getFieldStorageDefinition($name, $type)) {
+        $manager->installFieldStorageDefinition($name, $type, 'ruby_records', $definition);
+      }
+    }
+  }
+  $config = \Drupal::configFactory()->getEditable('ruby_records.settings');
+  if (!$config->get('request_days')) {
+    $config->set('request_days', 30);
+  }
+  if (!$config->get('erase_grace_days')) {
+    $config->set('erase_grace_days', 30);
+  }
+  $config->save();
+  foreach (['doctor', 'nurse', 'receptionist'] as $rid) {
+    $role = Role::load($rid);
+    if ($role && !$role->hasPermission('record data requests')) {
+      $role->grantPermission('record data requests')->save();
+    }
+  }
+  return 'Patient data requests and family links added; erasures can be undone for 30 days.';
 }

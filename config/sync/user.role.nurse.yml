@@ -17,6 +17,7 @@ permissions:
   - 'access content overview'
   - 'access navigation'
   - 'access reception desk'
+  - 'record data requests'
   - 'record own attendance'
   - 'record vitals'
   - 'request attendance correction'
