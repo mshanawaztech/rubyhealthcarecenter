@@ -207,10 +207,15 @@ final class QueueManager {
       $q->condition('mobile', $digits, strlen($digits) === 10 ? '=' : 'CONTAINS');
     }
     else {
-      $or = $q->orConditionGroup()
-        ->condition('first_name', $query, 'CONTAINS')
-        ->condition('last_name', $query, 'CONTAINS');
-      $q->condition($or);
+      // Every word must match the first name or the surname, so "Asha Reddy"
+      // and "Reddy Asha" both find Asha Reddy, and "Asha" still finds her.
+      $words = array_slice(preg_split('/\s+/u', $query) ?: [], 0, 4);
+      foreach (array_filter($words, fn($word) => $word !== '') as $word) {
+        $or = $q->orConditionGroup()
+          ->condition('first_name', $word, 'CONTAINS')
+          ->condition('last_name', $word, 'CONTAINS');
+        $q->condition($or);
+      }
     }
     return $storage->loadMultiple($q->execute());
   }
