@@ -1,0 +1,6 @@
+name: 'Ruby Assistant test'
+type: module
+description: 'Describes the clinic details for Ask Ruby tests, without the whole site module.'
+package: Testing
+core_version_requirement: ^11
+hidden: true

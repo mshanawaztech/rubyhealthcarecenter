@@ -1,0 +1,25 @@
+ruby_assistant.settings:
+  type: config_object
+  label: 'Ask Ruby settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Ask Ruby is on'
+    fee:
+      type: string
+      label: 'Consultation fee to quote'
+    keep_unanswered_days:
+      type: integer
+      label: 'Days to keep unanswered questions'
+    emergency_words:
+      type: sequence
+      label: 'Emergency words'
+      sequence:
+        type: string
+        label: 'Word or phrase'
+    medicine_words:
+      type: sequence
+      label: 'Medicine and diagnosis words'
+      sequence:
+        type: string
+        label: 'Word or phrase'

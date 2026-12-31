@@ -1,0 +1,52 @@
+ruby_assistant.ask:
+  path: '/ask'
+  defaults:
+    _controller: '\Drupal\ruby_assistant\Controller\AskController::page'
+    _title: 'Ask Ruby'
+  requirements:
+    # Public on purpose: patients ask common questions without an account.
+    # Answers come only from clinic-approved text; flood-limited per address.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+ruby_assistant.settings:
+  path: '/admin/config/system/ask-ruby'
+  defaults:
+    _form: '\Drupal\ruby_assistant\Form\SettingsForm'
+    _title: 'Ask Ruby'
+  requirements:
+    _permission: 'administer ask ruby'
+
+ruby_assistant.faqs:
+  path: '/admin/config/system/ask-ruby/answers'
+  defaults:
+    _controller: '\Drupal\ruby_assistant\Controller\AdminController::faqs'
+    _title: 'Approved answers'
+  requirements:
+    _permission: 'administer ask ruby'
+
+ruby_assistant.faq_add:
+  path: '/admin/config/system/ask-ruby/answers/add'
+  defaults:
+    _form: '\Drupal\ruby_assistant\Form\FaqForm'
+    _title: 'Add an approved answer'
+  requirements:
+    _permission: 'administer ask ruby'
+
+ruby_assistant.faq_edit:
+  path: '/admin/config/system/ask-ruby/answers/{ruby_faq}'
+  defaults:
+    _form: '\Drupal\ruby_assistant\Form\FaqForm'
+    _title: 'Edit approved answer'
+  requirements:
+    _permission: 'administer ask ruby'
+    ruby_faq: \d+
+
+ruby_assistant.unanswered:
+  path: '/admin/config/system/ask-ruby/unanswered'
+  defaults:
+    _controller: '\Drupal\ruby_assistant\Controller\AdminController::unanswered'
+    _title: 'Unanswered questions'
+  requirements:
+    _permission: 'administer ask ruby'

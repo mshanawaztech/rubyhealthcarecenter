@@ -1,0 +1,7 @@
+name: Ruby Assistant
+type: module
+description: 'Ask Ruby: answers common questions from clinic-approved text only. Emergencies get 108/112 at once; medicine and dose questions go to the doctor. Off until switched on.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:user

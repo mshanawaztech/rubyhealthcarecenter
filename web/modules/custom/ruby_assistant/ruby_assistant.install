@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for Ask Ruby.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ *
+ * Adds the starter answers. They are content, not configuration, so they
+ * are added on every site, including when installed by a deploy.
+ */
+function ruby_assistant_install(bool $is_syncing): void {
+  \Drupal::service('ruby_assistant.manager')->seed();
+}

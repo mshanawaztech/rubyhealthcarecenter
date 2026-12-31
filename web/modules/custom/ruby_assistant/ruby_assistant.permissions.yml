@@ -1,0 +1,4 @@
+administer ask ruby:
+  title: 'Administer Ask Ruby'
+  description: 'Turn Ask Ruby on or off, edit its approved answers and read unanswered questions.'
+  restrict access: true

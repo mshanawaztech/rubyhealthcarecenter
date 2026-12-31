@@ -1,0 +1,10 @@
+.ask-notice { font-size: 0.95rem; color: #4a5560; max-width: 44rem; }
+.ask-off { padding: 0.6rem 0.8rem; background: #fff4d6; border-radius: 6px; }
+.ask-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1rem 0; max-width: 44rem; }
+.ask-form label { flex-basis: 100%; font-weight: 600; }
+.ask-form input[type="text"] { flex: 1 1 18rem; padding: 0.6rem 0.75rem; font-size: 1rem; border: 1px solid #9aa5ad; border-radius: 6px; }
+.ask-answer { max-width: 44rem; padding: 0.9rem 1rem; margin: 0 0 1.25rem; border-radius: 8px; background: #eef7f7; border-left: 4px solid #0b6f72; }
+.ask-emergency, .ask-self_harm { background: #fdecec; border-left-color: #b3261e; font-size: 1.05rem; }
+.ask-medical, .ask-unknown, .ask-limit { background: #f4f5f7; border-left-color: #6b7785; }
+.ask-links ul { padding-left: 1.1rem; }
+.ask-links li { margin: 0.3rem 0; }
