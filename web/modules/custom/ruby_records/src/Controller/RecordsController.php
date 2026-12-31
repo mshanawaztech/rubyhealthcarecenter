@@ -13,9 +13,12 @@ use Drupal\file\FileInterface;
 use Drupal\ruby_clinic\ClinicalRecords;
 use Drupal\ruby_queue\Entity\Patient;
 use Drupal\ruby_queue\QueueManager;
+use Drupal\ruby_records\Entity\DataRequest;
+use Drupal\ruby_records\Entity\FamilyLink;
 use Drupal\ruby_records\Entity\LabOrder;
 use Drupal\ruby_records\Entity\Partner;
 use Drupal\ruby_records\Entity\Report;
+use Drupal\ruby_records\Form\DataRequestHandleForm;
 use Drupal\ruby_records\Form\OrderManageForm;
 use Drupal\ruby_records\Form\ReviewForm;
 use Drupal\ruby_records\RecordsManager;
@@ -129,7 +132,7 @@ final class RecordsController extends ControllerBase {
       '#theme' => 'item_list',
       '#attributes' => ['class' => ['rr-facts']],
       '#items' => array_values(array_filter([
-        $this->t('Mobile: @m', ['@m' => $ruby_patient->get('mobile')->value]),
+        (string) $ruby_patient->get('mobile')->value !== '' ? $this->t('Mobile: @m', ['@m' => (string) $ruby_patient->get('mobile')->value]) : NULL,
         $year ? $this->t('Age: @a (born @y)', ['@a' => (int) date('Y') - $year, '@y' => $year]) : NULL,
         $ruby_patient->get('sex')->value ? $this->t('Sex: @s', ['@s' => self::SEXES[(string) $ruby_patient->get('sex')->value] ?? '']) : NULL,
         $ruby_patient->get('email')->value ? $this->t('Email: @e', ['@e' => $ruby_patient->get('email')->value]) : NULL,
@@ -145,6 +148,10 @@ final class RecordsController extends ControllerBase {
     }
     if ($this->currentUser()->hasPermission('upload reports')) {
       $links[] = Link::createFromRoute($this->t('Add a report the patient brought'), 'ruby_records.report_add', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
+    }
+    $links[] = Link::createFromRoute($this->t('Family members'), 'ruby_records.family', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
+    if ($this->currentUser()->hasPermission('record data requests')) {
+      $links[] = Link::createFromRoute($this->t('Record a data request'), 'ruby_records.request_add', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
     }
     if ($this->currentUser()->hasPermission('edit patient details')) {
       $links[] = Link::createFromRoute($this->t('Edit patient details'), 'ruby_records.patient_edit', ['ruby_patient' => $ruby_patient->id()])->toRenderable();
@@ -177,6 +184,27 @@ final class RecordsController extends ControllerBase {
         '#empty' => $this->t('No visits yet.'),
       ],
     ];
+    $family = [];
+    foreach ($this->records->familyFor($ruby_patient) as $member) {
+      $family[] = Link::createFromRoute(
+        $this->t('@name, their @relation', [
+          '@name' => $member['patient']->label(),
+          '@relation' => mb_strtolower(FamilyLink::RELATIONS[$member['relation']] ?? 'family'),
+        ]),
+        'ruby_records.patient',
+        ['ruby_patient' => $member['patient']->id()],
+      )->toRenderable();
+    }
+    if ($family) {
+      $build['family'] = ['#theme' => 'item_list', '#title' => $this->t('Family'), '#items' => $family];
+    }
+    if ($this->currentUser()->hasPermission('record data requests') || $this->currentUser()->hasPermission('handle data requests')) {
+      $requests = $this->records->storage('ruby_data_request')->loadByProperties(['patient' => $ruby_patient->id()]);
+      if ($requests) {
+        $build['requests'] = $this->requestsTable($requests, FALSE);
+        $build['requests']['#caption'] = $this->t('Data requests');
+      }
+    }
     if (!$clinical) {
       return $build;
     }
@@ -240,7 +268,7 @@ final class RecordsController extends ControllerBase {
       ],
     ];
     if ($ruby_lab_order->get('instructions')->value) {
-      $build['instructions'] = ['#markup' => '<p><strong>' . $this->t('Instructions') . ':</strong> ' . Html::escape((string) $ruby_lab_order->get('instructions')->value) . '</p>'];
+      $build['instructions'] = ['#markup' => '<p><strong>' . $this->t('Instructions:') . '</strong> ' . Html::escape((string) $ruby_lab_order->get('instructions')->value) . '</p>'];
     }
     $build['links'] = [
       '#theme' => 'item_list',
@@ -477,6 +505,98 @@ final class RecordsController extends ControllerBase {
       $body,
       Url::fromRoute('ruby_records.patient', ['ruby_patient' => $ruby_patient->id()])->toString(),
     );
+  }
+
+  /**
+   * Open data requests first, then the last 50 closed ones.
+   */
+  public function requests(): array {
+    $storage = $this->records->storage('ruby_data_request');
+    $closed = $storage->loadMultiple($storage->getQuery()->accessCheck(FALSE)->condition('status', 'open', '<>')->sort('closed', 'DESC')->range(0, 50)->execute());
+    return [
+      'intro' => [
+        '#markup' => '<p>' . $this->t('Requests from patients to see, correct or delete their data. Reply by the due date: @days days from the request.', ['@days' => $this->records->requestDays()]) . '</p>',
+      ],
+      'open' => $this->requestsTable($this->records->openRequests(), TRUE) + ['#caption' => $this->t('Open')],
+      'closed' => $this->requestsTable($closed, TRUE) + ['#caption' => $this->t('Recently closed')],
+      '#cache' => ['max-age' => 0],
+    ];
+  }
+
+  /**
+   * One data request, with what can be done about it.
+   */
+  public function request(DataRequest $ruby_data_request): array {
+    $patient = $ruby_data_request->get('patient')->entity;
+    $facts = array_filter([
+      $patient ? Link::createFromRoute($patient->label(), 'ruby_records.patient', ['ruby_patient' => $patient->id()])->toRenderable() : NULL,
+      $this->t('Request: @k', ['@k' => DataRequest::KINDS[(string) $ruby_data_request->get('kind')->value] ?? '']),
+      $this->t('What they asked: @d', ['@d' => (string) $ruby_data_request->get('details')->value]),
+      $this->t('Received: @t, recorded by @u', [
+        '@t' => $this->date((int) $ruby_data_request->get('created')->value, 'j M Y, g:i a'),
+        '@u' => $ruby_data_request->get('recorded_by')->entity?->getDisplayName() ?? '',
+      ]),
+      $this->t('Reply due by: @t', ['@t' => $this->date((int) $ruby_data_request->get('due')->value)]),
+      $this->t('Status: @s', ['@s' => DataRequest::STATUSES[(string) $ruby_data_request->get('status')->value] ?? '']),
+      $ruby_data_request->get('outcome')->value ? $this->t('What was done: @o', ['@o' => (string) $ruby_data_request->get('outcome')->value]) : NULL,
+      $ruby_data_request->get('erased')->value ? ($this->records->canUndoErasure($ruby_data_request)
+        ? $this->t('Personal details erased on @e. Can be undone until @u.', [
+          '@e' => $this->date((int) $ruby_data_request->get('erased')->value),
+          '@u' => $this->date((int) $ruby_data_request->get('final_after')->value),
+        ])
+        : ($ruby_data_request->get('restored')->value
+          ? $this->t('The erasure was undone on @r.', ['@r' => $this->date((int) $ruby_data_request->get('restored')->value)])
+          : $this->t('Personal details erased on @e. The erasure is final.', ['@e' => $this->date((int) $ruby_data_request->get('erased')->value)]))) : NULL,
+      $ruby_data_request->get('closed')->value ? $this->t('Closed @t by @u', [
+        '@t' => $this->date((int) $ruby_data_request->get('closed')->value, 'j M Y, g:i a'),
+        '@u' => $ruby_data_request->get('handled_by')->entity?->getDisplayName() ?? '',
+      ]) : NULL,
+    ]);
+    return [
+      'facts' => ['#theme' => 'item_list', '#items' => $facts, '#attributes' => ['class' => ['rr-facts']]],
+      'handle' => $this->formBuilder()->getForm(DataRequestHandleForm::class, $ruby_data_request),
+      '#cache' => ['max-age' => 0],
+    ];
+  }
+
+  /**
+   * A table of data requests.
+   *
+   * @param \Drupal\ruby_records\Entity\DataRequest[] $requests
+   *   The requests.
+   * @param bool $with_patient
+   *   Whether to show the patient column.
+   */
+  private function requestsTable(array $requests, bool $with_patient): array {
+    $now = time();
+    $rows = [];
+    foreach ($requests as $request) {
+      $open = $request->get('status')->value === 'open';
+      $due = (int) $request->get('due')->value;
+      $row = [];
+      if ($with_patient) {
+        $patient = $request->get('patient')->entity;
+        $row[] = $patient ? $patient->label() : '';
+      }
+      $row[] = DataRequest::KINDS[(string) $request->get('kind')->value] ?? '';
+      $row[] = $this->date((int) $request->get('created')->value);
+      $row[] = $open ? ($due < $now ? $this->t('@d (overdue)', ['@d' => $this->date($due)]) : $this->date($due)) : '';
+      $row[] = DataRequest::STATUSES[(string) $request->get('status')->value] ?? '';
+      $row[] = $this->currentUser()->hasPermission('handle data requests')
+        ? Link::createFromRoute($open ? $this->t('Handle') : $this->t('View'), 'ruby_records.request', ['ruby_data_request' => $request->id()])
+        : '';
+      $rows[] = $row;
+    }
+    $header = [$this->t('Request'), $this->t('Received'), $this->t('Reply due'), $this->t('Status'), ''];
+    if ($with_patient) {
+      array_unshift($header, $this->t('Patient'));
+    }
+    return [
+      '#type' => 'table',
+      '#header' => $header,
+      '#rows' => $rows,
+      '#empty' => $this->t('None.'),
+    ];
   }
 
   /**

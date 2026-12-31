@@ -17,6 +17,12 @@ ruby_records.settings:
     link_days:
       type: integer
       label: 'Days a partner link works'
+    request_days:
+      type: integer
+      label: 'Days to reply to a patient data request'
+    erase_grace_days:
+      type: integer
+      label: 'Days an erasure can still be undone'
     mail_from:
       type: email
       label: 'Send order links from'

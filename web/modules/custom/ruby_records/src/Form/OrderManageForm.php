@@ -81,7 +81,7 @@ final class OrderManageForm extends FormBase {
         $form['share']['consent'] = [
           '#type' => 'checkbox',
           '#title' => $this->t('The patient agreed to share this order with this partner.'),
-          '#description' => $this->t('The partner sees only the patient name and age, the tests, the instructions and the doctor\'s name and registration number.'),
+          '#description' => $this->t("The partner sees only the patient name and age, the tests, the instructions and the doctor's name and registration number."),
         ];
         $form['share']['go'] = [
           '#type' => 'submit',

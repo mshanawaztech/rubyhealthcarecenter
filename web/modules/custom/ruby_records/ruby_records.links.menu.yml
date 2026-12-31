@@ -25,3 +25,9 @@ ruby_records.results:
   route_name: ruby_records.results
   parent: ruby_clinic.desk
   weight: 5
+ruby_records.requests:
+  title: 'Patient data requests'
+  description: 'Requests to see, correct or delete patient data, with reply-by dates.'
+  route_name: ruby_records.requests
+  parent: system.admin_people
+  weight: 25

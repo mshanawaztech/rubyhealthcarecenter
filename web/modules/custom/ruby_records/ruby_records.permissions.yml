@@ -24,3 +24,10 @@ edit patient details:
   title: 'Edit patient details'
   description: 'Correct a patient''s name, mobile, email, year of birth or sex. Every change is logged.'
   restrict access: true
+record data requests:
+  title: 'Record patient data requests'
+  description: 'Write down a patient''s request to see, correct or delete their data.'
+handle data requests:
+  title: 'Handle patient data requests'
+  description: 'Close requests, and erase a patient''s personal details after an approved deletion request. Cannot be undone.'
+  restrict access: true
