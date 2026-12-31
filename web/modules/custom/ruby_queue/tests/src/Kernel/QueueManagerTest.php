@@ -245,6 +245,9 @@ final class QueueManagerTest extends KernelTestBase {
     $this->assertCount(1, $this->queue->findPatients('43210'));
     $this->assertCount(1, $this->queue->findPatients('ash'));
     $this->assertCount(0, $this->queue->findPatients('Kiran'));
+    $this->assertCount(1, $this->queue->findPatients('Asha Rao'), 'First name and surname together.');
+    $this->assertCount(1, $this->queue->findPatients('rao  asha'), 'Either order, extra spaces.');
+    $this->assertCount(0, $this->queue->findPatients('Asha Reddy'), 'Every word must match.');
     $this->assertSame('9876543210', Patient::normaliseMobile('+91-98765 43210'));
   }
 
