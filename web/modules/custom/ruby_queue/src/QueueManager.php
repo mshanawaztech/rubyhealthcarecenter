@@ -208,7 +208,7 @@ final class QueueManager {
     }
     else {
       // Every word must match the first name or the surname, so "Asha Reddy"
-      // and "Reddy Asha" both find Asha Reddy, and "Asha" still finds her.
+      // and "Reddy Asha" both find Asha Reddy, and "Asha" alone still does.
       $words = array_slice(preg_split('/\s+/u', $query) ?: [], 0, 4);
       foreach (array_filter($words, fn($word) => $word !== '') as $word) {
         $or = $q->orConditionGroup()
