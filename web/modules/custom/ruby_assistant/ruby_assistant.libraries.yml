@@ -2,3 +2,12 @@ ask:
   css:
     theme:
       css/ask.css: {}
+chat:
+  css:
+    theme:
+      css/chat.css: {}
+  js:
+    js/chat.js: {}
+  dependencies:
+    - core/drupalSettings
+    - core/once

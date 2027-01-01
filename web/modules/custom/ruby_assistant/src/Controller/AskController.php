@@ -9,6 +9,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\ruby_assistant\Assistant;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -122,6 +123,43 @@ final class AskController extends ControllerBase {
     }
     $build['common'] = $this->questionLinks($this->assistant->suggestions(), (string) $this->t('Common questions'));
     return $build;
+  }
+
+  /**
+   * One answer for the chat button, as JSON.
+   *
+   * Same rules as the page: off means not found, and questions are
+   * limited per address.
+   */
+  public function answer(): JsonResponse {
+    if (!$this->assistant->enabled()) {
+      throw new NotFoundHttpException();
+    }
+    $request = $this->requestStack->getCurrentRequest();
+    $question = trim(mb_substr((string) $request?->query->get('q', ''), 0, 300));
+    $faq_id = (int) $request?->query->get('faq', 0);
+    if ($question === '' && !$faq_id) {
+      $result = ['type' => 'empty', 'text' => ''];
+    }
+    elseif (!$this->assistant->allowed((string) $request?->getClientIp())) {
+      $result = [
+        'type' => 'limit',
+        'text' => (string) $this->t('Too many questions for now. Please try again in an hour, or contact the clinic.'),
+      ];
+    }
+    else {
+      $result = ($faq_id ? $this->assistant->answerFaq($faq_id) : $this->assistant->answer($question))
+        ?? ['type' => 'unknown', 'text' => (string) $this->t('That answer is no longer available.')];
+    }
+    $related = [];
+    foreach ($result['related'] ?? [] as $id => $text) {
+      $related[] = ['id' => $id, 'text' => $text];
+    }
+    $result['related'] = $related;
+    $response = new JsonResponse($result);
+    $response->headers->set('Cache-Control', 'no-store');
+    $response->headers->set('X-Robots-Tag', 'noindex');
+    return $response;
   }
 
   /**

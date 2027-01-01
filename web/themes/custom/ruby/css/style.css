@@ -195,6 +195,32 @@ form input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--tea
 .region-highlighted ul { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: var(--wrap); margin: 1rem auto 0; padding: 0 var(--gutter); list-style: none; }
 .region-highlighted ul a { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 99px; background: var(--white); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 
+/* ---------- Top bar ---------- */
+.site-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem var(--gutter);
+  background: var(--teal-night);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.82rem;
+}
+.site-topbar__staff {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-topbar__staff::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--teal-bright); }
+.site-topbar__staff:hover { background: rgba(255, 255, 255, 0.12); }
+@media (max-width: 480px) { .site-topbar span { display: none; } .site-topbar { justify-content: flex-end; } }
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;

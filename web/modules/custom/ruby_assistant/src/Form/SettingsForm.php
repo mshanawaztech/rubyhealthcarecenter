@@ -72,7 +72,7 @@ final class SettingsForm extends ConfigFormBase {
     $form['enabled'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Patients can use Ask Ruby'),
-      '#description' => $this->t('Shows "Ask Ruby" in the website menu. Check <a href=":faqs">the approved answers</a> and <a href=":ask">try it yourself</a> first.', [
+      '#description' => $this->t('Shows the Ask Ruby chat button on website pages. Check <a href=":faqs">the approved answers</a> and <a href=":ask">try it yourself</a> first.', [
         ':faqs' => Url::fromRoute('ruby_assistant.faqs')->toString(),
         ':ask' => Url::fromRoute('ruby_assistant.ask')->toString(),
       ]),
@@ -125,7 +125,7 @@ final class SettingsForm extends ConfigFormBase {
       ->set('emergency_words', $lines('emergency_words'))
       ->set('medicine_words', $lines('medicine_words'))
       ->save();
-    // Show or hide "Ask Ruby" in the website menu.
+    // Clear any old "Ask Ruby" menu link.
     $this->menuLinks->rebuild();
     parent::submitForm($form, $form_state);
   }
