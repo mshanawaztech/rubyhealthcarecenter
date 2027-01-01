@@ -66,3 +66,24 @@ jobs:
         env:
           TARGET: ${{ startsWith(github.ref, 'refs/tags/') && secrets.PROD_PATH || secrets.STAGING_PATH }}
         run: ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd $TARGET && PHP_BIN='${{ vars.PHP_BIN || 'php' }}' PUBLIC_HTML='${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLIC_HTML || '' }}' bash scripts/deploy-remote.sh"
+      - name: Clear Hostinger cache
+        # Hostinger keeps copies of pages for up to 15 minutes. Clear them so a
+        # release shows at once. Skipped until HOSTINGER_API_TOKEN is set; a
+        # failure here only warns, the deploy itself has already finished.
+        env:
+          TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          ACCOUNT: ${{ vars.HOSTINGER_ACCOUNT }}
+          DOMAIN: ${{ vars.SITE_DOMAIN }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ] || [ -z "$DOMAIN" ]; then
+            echo "::notice::Hostinger cache not cleared: set HOSTINGER_API_TOKEN, HOSTINGER_ACCOUNT and SITE_DOMAIN to turn this on."
+            exit 0
+          fi
+          code=$(curl -s -o /tmp/purge.json -w '%{http_code}' -X DELETE \
+            -H "Authorization: Bearer $TOKEN" -H 'Accept: application/json' \
+            "https://developers.hostinger.com/api/hosting/v1/accounts/$ACCOUNT/websites/$DOMAIN/cache/clear")
+          if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
+            echo "Hostinger cache cleared for $DOMAIN."
+          else
+            echo "::warning::Hostinger cache clear failed (HTTP $code): $(head -c 300 /tmp/purge.json)"
+          fi
