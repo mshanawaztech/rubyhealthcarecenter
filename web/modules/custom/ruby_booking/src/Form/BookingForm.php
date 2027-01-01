@@ -193,6 +193,8 @@ final class BookingForm extends FormBase {
       $form_state->setRebuild();
       return;
     }
+    // Other modules (offers) act on the new booking in their submit handlers.
+    $form_state->set('booking', $booking);
     $this->messenger()->addStatus($this->t('Booked. Your reference is @ref. Bookmark this page: it is your private link to change or cancel.', [
       '@ref' => $booking->label(),
     ]));

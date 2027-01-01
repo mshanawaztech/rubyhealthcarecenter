@@ -1,0 +1,4 @@
+services:
+  ruby_promotions.manager:
+    class: Drupal\ruby_promotions\PromotionManager
+    arguments: ['@entity_type.manager', '@ruby_payments.manager', '@datetime.time', '@lock', '@current_user']

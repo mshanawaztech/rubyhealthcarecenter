@@ -79,14 +79,14 @@ final class PayForm extends FormBase {
       return BookingController::page($form);
     }
     $when = $this->bookings->slotLabel((string) $booking->get('booking_date')->value, (string) $booking->get('shift')->value);
+    $amount = $this->payments->amountForBooking($booking);
     $form['what'] = [
       '#markup' => '<p>' . $this->t('Consultation for @name, @when. Booking @ref.', [
         '@name' => $booking->fullName(),
         '@when' => $when,
         '@ref' => $booking->label(),
-      ]) . '</p><p class="rb-amount"><strong>' . $this->t('Amount: ₹@amount', ['@amount' => number_format($this->payments->onlineAmount(), 2)]) . '</strong>'
-        . ($this->payments->discount() > 0 ? ' ' . $this->t('(@d% off the ₹@fee fee for paying online)', [
-          '@d' => $this->payments->discount(),
+      ]) . '</p><p class="rb-amount"><strong>' . $this->t('Amount: ₹@amount', ['@amount' => number_format($amount, 2)]) . '</strong>'
+        . ($amount < $this->payments->fee() ? ' ' . $this->t('(instead of the ₹@fee fee)', [
           '@fee' => number_format($this->payments->fee()),
         ]) : '') . '</p>',
     ];

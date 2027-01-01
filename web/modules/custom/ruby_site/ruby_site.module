@@ -40,7 +40,7 @@ function ruby_site_theme() {
       'template' => 'ruby-clinic-contact',
     ],
     'ruby_home' => [
-      'variables' => ['address' => '', 'opening_hours' => '', 'services' => NULL],
+      'variables' => ['address' => '', 'opening_hours' => '', 'services' => NULL, 'booking_open' => FALSE],
       'template' => 'pages/ruby-home',
     ],
     'ruby_services' => ['variables' => ['listing' => NULL], 'template' => 'pages/ruby-services'],

@@ -5,8 +5,13 @@
       <h1>Care that fits your day, right here in Gachibowli</h1>
       <p>Consultations for adults and children, diabetes and blood pressure follow-ups, and preventive health check-ups, in morning and evening shifts.</p>
       <div class="ruby-actions">
+        {% if booking_open %}
+        <a class="button" href="/book">Book a visit</a>
+        <a class="button button--secondary" href="/contact#callback">Request a call back</a>
+        {% else %}
         <a class="button" href="/contact#callback">Request a call back</a>
         <a class="button button--secondary" href="/services">Our services</a>
+        {% endif %}
       </div>
     </div>
     <aside class="ruby-hero-card" aria-label="Clinic details">
@@ -16,7 +21,11 @@
         <div><dt>Timings</dt><dd>{% if opening_hours %}{{ opening_hours|nl2br }}{% else %}Morning and evening OPD. Exact hours announced before opening.{% endif %}<span class="ruby-live-wait" data-ruby-wait="/queue/status.json" role="status" hidden></span></dd></div>
         <div><dt>Opening day</dt><dd>Free sugar, BP and health check-up camp</dd></div>
       </dl>
+      {% if booking_open %}
+      <a class="button" href="/book">Book a visit</a>
+      {% else %}
       <a class="button" href="/contact#callback">Request a call back</a>
+      {% endif %}
     </aside>
   </div>
 </section>

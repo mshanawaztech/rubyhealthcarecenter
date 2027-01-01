@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for Ruby Promotions.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ *
+ * Creates the online launch offer (10% off for the first 100 patients) and
+ * lets receptionists manage offers. Administrators can do everything.
+ */
+function ruby_promotions_install(bool $is_syncing): void {
+  \Drupal::service('ruby_promotions.manager')->seedLaunchOffer();
+  if ($is_syncing) {
+    return;
+  }
+  $role = Role::load('receptionist');
+  if ($role) {
+    $role->grantPermission('manage promotions')->save();
+  }
+}

@@ -10,6 +10,7 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Config\ImmutableConfig;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\KeyValueStore\KeyValueExpirableFactoryInterface;
 use Drupal\Core\Lock\LockBackendInterface;
 use Drupal\Core\Mail\MailManagerInterface;
@@ -72,6 +73,8 @@ final class PaymentManager {
    *   The reception queue.
    * @param \Drupal\Core\KeyValueStore\KeyValueExpirableFactoryInterface $keyValueExpirable
    *   Expiring storage, to slow down repeated status checks.
+   * @param \Drupal\Core\Extension\ModuleHandlerInterface|null $moduleHandler
+   *   The module handler, so offers can change what a booking costs.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -85,6 +88,7 @@ final class PaymentManager {
     private readonly LoggerInterface $logger,
     private readonly QueueManager $queue,
     private readonly KeyValueExpirableFactoryInterface $keyValueExpirable,
+    private readonly ?ModuleHandlerInterface $moduleHandler = NULL,
   ) {}
 
   /**
@@ -113,6 +117,18 @@ final class PaymentManager {
    */
   public function onlineAmount(): float {
     return (float) round($this->fee() * (100 - $this->discount()) / 100);
+  }
+
+  /**
+   * What a patient pays online for one booking, in whole rupees.
+   *
+   * Starts from the online price; modules such as offers may lower it
+   * with hook_ruby_payments_booking_amount_alter().
+   */
+  public function amountForBooking(Booking $booking): float {
+    $amount = $this->onlineAmount();
+    $this->moduleHandler?->alter('ruby_payments_booking_amount', $amount, $booking);
+    return (float) max(0, round($amount));
   }
 
   /**
@@ -208,7 +224,7 @@ final class PaymentManager {
       'payer_name' => $booking->fullName(),
       'payer_mobile' => (string) $booking->get('mobile')->value,
       'payer_email' => (string) $booking->get('email')->value,
-      'amount' => $this->onlineAmount(),
+      'amount' => $this->amountForBooking($booking),
       'gateway' => $gateway->id(),
       'mode' => ($this->settings()->get('modes.' . $gateway->id()) ?? 'test') === 'live' ? 'live' : 'test',
       'status' => 'created',

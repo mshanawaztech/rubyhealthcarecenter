@@ -1,0 +1,271 @@
+<?php
+
+/**
+ * @file
+ * Offers and promo codes on the consultation fee.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\ruby_booking\Entity\Booking;
+use Drupal\ruby_promotions\PromotionManager;
+use Drupal\ruby_queue\Entity\Visit;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the public booking form.
+ *
+ * Shows the launch offer and an optional promo code field.
+ */
+function ruby_promotions_form_ruby_booking_book_alter(array &$form, FormStateInterface $form_state): void {
+  if (!isset($form['actions'])) {
+    // Booking is closed or full: nothing to offer.
+    return;
+  }
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $fee = $promotions->fee();
+  $offer = $promotions->automatic('online');
+  if ($offer) {
+    $left = $promotions->remaining($offer);
+    $text = t('@name: @off your consultation. Pay ₹@due instead of ₹@fee at the clinic.', [
+      '@name' => $offer->label(),
+      '@off' => $offer->describe(),
+      '@due' => number_format($fee - $offer->discountOn($fee)),
+      '@fee' => number_format($fee),
+    ]);
+    if ($left !== NULL) {
+      $text .= ' ' . t('@left of @max places left.', [
+        '@left' => $left,
+        '@max' => (int) $offer->get('max_uses')->value,
+      ]);
+    }
+    $form['offer'] = [
+      '#markup' => '<p class="rb-offer"><strong>' . $text . '</strong></p>',
+      '#weight' => -50,
+    ];
+  }
+  _ruby_promotions_insert($form, 'consent', 'promo_code', [
+    '#type' => 'textfield',
+    '#title' => t('Promo code (optional)'),
+    '#maxlength' => 32,
+    '#size' => 16,
+    '#description' => $offer ? t('A valid code replaces the launch offer if it gives more off. Offers do not add up.') : '',
+    '#attributes' => ['autocapitalize' => 'characters', 'autocomplete' => 'off'],
+  ], TRUE);
+  $form['#validate'][] = '_ruby_promotions_booking_validate';
+  $form['#submit'][] = '_ruby_promotions_booking_submit';
+}
+
+/**
+ * Checks a promo code typed on the booking form.
+ */
+function _ruby_promotions_booking_validate(array &$form, FormStateInterface $form_state): void {
+  $code = PromotionManager::normaliseCode((string) $form_state->getValue('promo_code'));
+  if ($code === '') {
+    return;
+  }
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $promotion = $promotions->byCode($code);
+  $problem = $promotion ? $promotions->problem($promotion, 'online', (string) $form_state->getValue('mobile')) : 'This code is not valid.';
+  if ($problem !== NULL) {
+    $form_state->setErrorByName('promo_code', t('@problem You can leave the code empty and still book.', ['@problem' => $problem]));
+    return;
+  }
+  $form_state->set('promotion_id', $promotion->id());
+}
+
+/**
+ * Records the offer on a new booking: the better of the code and the offer.
+ */
+function _ruby_promotions_booking_submit(array &$form, FormStateInterface $form_state): void {
+  $booking = $form_state->get('booking');
+  if (!$booking instanceof Booking) {
+    return;
+  }
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $mobile = (string) $booking->get('mobile')->value;
+  $fee = $promotions->fee();
+  $candidates = array_filter([
+    $form_state->get('promotion_id') ? \Drupal::entityTypeManager()->getStorage('ruby_promotion')->load($form_state->get('promotion_id')) : NULL,
+    $promotions->automatic('online'),
+  ]);
+  usort($candidates, fn($a, $b) => $b->discountOn($fee) <=> $a->discountOn($fee));
+  foreach ($candidates as $promotion) {
+    $use = $promotions->redeem($promotion, 'online', $mobile, $booking);
+    if ($use) {
+      \Drupal::messenger()->addStatus(t('@name applied: pay ₹@due at the clinic instead of ₹@fee.', [
+        '@name' => $promotion->label(),
+        '@due' => number_format($promotions->dueFor($booking)),
+        '@fee' => number_format($fee),
+      ]));
+      return;
+    }
+  }
+}
+
+/**
+ * Implements hook_ruby_booking_page().
+ */
+function ruby_promotions_ruby_booking_page(Booking $booking): array {
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $use = $promotions->forBooking($booking);
+  if (!$use || !$booking->isOpen()) {
+    return [];
+  }
+  $promotion = $use->get('promotion')->entity;
+  return [
+    'offer' => [
+      '#markup' => '<p class="rb-offer"><strong>' . t('@name: pay ₹@due at the clinic instead of ₹@fee.', [
+        '@name' => $promotion?->label() ?? t('Offer'),
+        '@due' => number_format($promotions->dueFor($booking)),
+        '@fee' => number_format((float) $use->get('fee')->value),
+      ]) . '</strong></p>',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ruby_booking_note().
+ */
+function ruby_promotions_ruby_booking_note(Booking $booking): array {
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $use = $promotions->forBooking($booking);
+  if (!$use) {
+    return [];
+  }
+  return [(string) t('@name: pays ₹@due', [
+    '@name' => $use->get('promotion')->entity?->label() ?? t('Offer'),
+    '@due' => number_format($promotions->dueFor($booking)),
+  ]),
+  ];
+}
+
+/**
+ * Implements hook_ruby_booking_cancelled().
+ */
+function ruby_promotions_ruby_booking_cancelled(Booking $booking): void {
+  \Drupal::service('ruby_promotions.manager')->release($booking);
+}
+
+/**
+ * Implements hook_ruby_booking_checked_in().
+ */
+function ruby_promotions_ruby_booking_checked_in(Booking $booking, Visit $visit): void {
+  \Drupal::service('ruby_promotions.manager')->onCheckIn($booking, $visit);
+}
+
+/**
+ * Implements hook_ruby_payments_booking_amount_alter().
+ *
+ * Online payment uses the better of the online price and the offer price.
+ */
+function ruby_promotions_ruby_payments_booking_amount_alter(float &$amount, Booking $booking): void {
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  if ($promotions->forBooking($booking)) {
+    $amount = min($amount, $promotions->dueFor($booking));
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the reception payment form.
+ *
+ * Reception can enter a promo code; the amount is worked out from it.
+ */
+function ruby_promotions_form_ruby_queue_payment_alter(array &$form, FormStateInterface $form_state): void {
+  $visit = \Drupal::entityTypeManager()->getStorage('ruby_visit')->load($form_state->get('visit_id'));
+  if (!$visit instanceof Visit) {
+    return;
+  }
+  $use = \Drupal::service('ruby_promotions.manager')->forVisit($visit);
+  if ($use) {
+    $form['offer'] = [
+      '#markup' => '<div class="messages messages--status">' . t('@name applied: ₹@off off the ₹@fee fee.', [
+        '@name' => $use->get('promotion')->entity?->label() ?? t('Offer'),
+        '@off' => number_format((float) $use->get('discount')->value),
+        '@fee' => number_format((float) $use->get('fee')->value),
+      ]) . '</div>',
+      '#weight' => -10,
+    ];
+    return;
+  }
+  _ruby_promotions_insert($form, 'amount', 'promo_code', [
+    '#type' => 'textfield',
+    '#title' => t('Promo code (optional)'),
+    '#description' => t('The amount is set from the code when you save.'),
+    '#maxlength' => 32,
+    '#size' => 16,
+  ], FALSE);
+  array_unshift($form['#validate'], '_ruby_promotions_payment_validate');
+  $form['#submit'] = $form['#submit'] ?? ['::submitForm'];
+  array_unshift($form['#submit'], '_ruby_promotions_payment_amount');
+  $form['#submit'][] = '_ruby_promotions_payment_record';
+}
+
+/**
+ * Checks a promo code typed at the desk.
+ */
+function _ruby_promotions_payment_validate(array &$form, FormStateInterface $form_state): void {
+  $code = PromotionManager::normaliseCode((string) $form_state->getValue('promo_code'));
+  if ($code === '' || $form_state->getValue('method') === 'free') {
+    return;
+  }
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $visit = \Drupal::entityTypeManager()->getStorage('ruby_visit')->load($form_state->get('visit_id'));
+  $mobile = $visit instanceof Visit ? (string) ($visit->patient()?->get('mobile')->value ?? '') : '';
+  $promotion = $promotions->byCode($code);
+  $problem = $promotion ? $promotions->problem($promotion, 'desk', $mobile) : 'This code is not valid.';
+  if ($problem !== NULL) {
+    $form_state->setErrorByName('promo_code', t('@problem', ['@problem' => $problem]));
+    return;
+  }
+  $form_state->set('promotion_id', $promotion->id());
+  $form_state->set('promotion_mobile', $mobile);
+}
+
+/**
+ * Sets the amount from the code before the payment is saved.
+ */
+function _ruby_promotions_payment_amount(array &$form, FormStateInterface $form_state): void {
+  $id = $form_state->get('promotion_id');
+  if (!$id) {
+    return;
+  }
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $promotion = \Drupal::entityTypeManager()->getStorage('ruby_promotion')->load($id);
+  $fee = $promotions->fee();
+  $form_state->setValue('amount', $fee - $promotion->discountOn($fee));
+}
+
+/**
+ * Records the desk use of a code after the payment is saved.
+ */
+function _ruby_promotions_payment_record(array &$form, FormStateInterface $form_state): void {
+  $id = $form_state->get('promotion_id');
+  if (!$id) {
+    return;
+  }
+  $promotions = \Drupal::service('ruby_promotions.manager');
+  $types = \Drupal::entityTypeManager();
+  $promotion = $types->getStorage('ruby_promotion')->load($id);
+  $visit = $types->getStorage('ruby_visit')->load($form_state->get('visit_id'));
+  if ($promotion && $visit instanceof Visit && $promotions->redeem($promotion, 'desk', (string) $form_state->get('promotion_mobile'), NULL, $visit)) {
+    \Drupal::messenger()->addStatus(t('@name applied at the desk.', ['@name' => $promotion->label()]));
+  }
+}
+
+/**
+ * Puts a form element just before or after another one.
+ */
+function _ruby_promotions_insert(array &$form, string $next_to, string $key, array $element, bool $before): void {
+  $out = [];
+  foreach ($form as $name => $value) {
+    if ($name === $next_to && $before) {
+      $out[$key] = $element;
+    }
+    $out[$name] = $value;
+    if ($name === $next_to && !$before) {
+      $out[$key] = $element;
+    }
+  }
+  $form = isset($out[$key]) ? $out : $form + [$key => $element];
+}

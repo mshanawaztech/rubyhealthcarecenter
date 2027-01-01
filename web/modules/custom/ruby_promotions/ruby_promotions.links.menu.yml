@@ -1,0 +1,6 @@
+ruby_promotions.list:
+  title: 'Offers and promo codes'
+  description: 'The online launch offer and promo codes, with how many are left.'
+  route_name: ruby_promotions.list
+  parent: ruby_queue.reception
+  weight: 30

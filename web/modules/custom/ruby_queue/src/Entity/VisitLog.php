@@ -52,7 +52,7 @@ final class VisitLog extends ContentEntityBase {
       ->setSetting('max_length', 16);
     $fields['details'] = BaseFieldDefinition::create('string')
       ->setLabel(t('Details'))
-      ->setDescription(t('Short, non-clinical note, e.g. "squeeze-in" or "₹300 cash".'))
+      ->setDescription(t('Short, non-clinical note, e.g. "squeeze-in" or "₹500 cash".'))
       ->setSetting('max_length', 255);
     $fields['created'] = BaseFieldDefinition::create('created')->setLabel(t('When'));
     return $fields;

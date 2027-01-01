@@ -31,11 +31,15 @@ class ClinicPagesController extends ControllerBase {
    */
   public function home() {
     $clinic = $this->config('ruby_site.settings');
-    return $this->page('ruby_home', [
+    $booking = $this->config('ruby_booking.settings');
+    $build = $this->page('ruby_home', [
       'address' => $clinic->get('address'),
       'opening_hours' => $clinic->get('opening_hours'),
       'services' => $this->listing('ruby_services'),
+      'booking_open' => (bool) $booking->get('enabled'),
     ]);
+    $build['#cache']['tags'] = array_merge($build['#cache']['tags'], $booking->getCacheTags());
+    return $build;
   }
 
   /**

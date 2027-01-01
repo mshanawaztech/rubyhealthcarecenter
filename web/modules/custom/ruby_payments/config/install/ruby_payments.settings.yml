@@ -1,5 +1,5 @@
 booking_payments: false
-consultation_fee: 300
+consultation_fee: 500
 online_discount: 0
 gateways: {  }
 modes:

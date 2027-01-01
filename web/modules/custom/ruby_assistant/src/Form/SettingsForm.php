@@ -81,7 +81,7 @@ final class SettingsForm extends ConfigFormBase {
     $form['fee'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Consultation fee to quote'),
-      '#description' => $this->t('For example "₹300". Leave empty and Ask Ruby will not answer fee questions.'),
+      '#description' => $this->t('For example "₹500". Leave empty and Ask Ruby will not answer fee questions.'),
       '#maxlength' => 60,
       '#default_value' => $config->get('fee'),
     ];
