@@ -10,18 +10,36 @@
 .ruby-hero {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) clamp(4rem, 9vw, 6.5rem);
   color: var(--white);
   background:
-    radial-gradient(circle at 12% 110%, rgba(120, 235, 220, 0.3), transparent 42%),
-    radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.18), transparent 38%),
-    var(--grad);
+    radial-gradient(60% 80% at 8% 0%, rgba(40, 200, 185, 0.55), transparent 60%),
+    radial-gradient(45% 60% at 88% 95%, rgba(226, 72, 122, 0.38), transparent 65%),
+    radial-gradient(40% 50% at 70% 10%, rgba(255, 255, 255, 0.12), transparent 60%),
+    linear-gradient(140deg, #0e8a86 0%, #0a6468 45%, #063e44 100%);
 }
 .ruby-hero::before {
+  /* Tiny ruby gems that fade out towards the edges. */
   content: "";
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M26 22h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23fff' fill-opacity='.06'/%3E%3C/svg%3E");
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cg transform='translate%2814 18%29 scale%280.688%29' opacity='0.95'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2896 8%29 scale%280.500%29' opacity='0.8'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%28150 52%29 scale%280.750%29' opacity='0.95'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2850 74%29 scale%280.438%29' opacity='0.75'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%28118 100%29 scale%280.562%29' opacity='0.85'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2818 132%29 scale%280.531%29' opacity='0.8'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2880 148%29 scale%280.688%29' opacity='0.95'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%28160 146%29 scale%280.438%29' opacity='0.75'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%28132 14%29 scale%280.375%29' opacity='0.7'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2862 116%29 scale%280.375%29' opacity='0.7'%3E%3Cpath d='M1 6 4.5 2h7L15 6 8 15z' fill='%23d81b5c' stroke='%23ffc2d4' stroke-opacity='.6' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M4.5 2h7L15 6H1z' fill='%23ff5c90'/%3E%3Cpath d='M5.5 6 8 15l2.5-9z' fill='%237a0b31' opacity='.55'/%3E%3Cpath d='M5 3.2 6.6 3.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 190px 190px;
+  /* Kept out of the text: only the right-hand side around the card and a thin edge on the left. */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 6%, transparent 54%, #000 62%);
+  mask-image: linear-gradient(90deg, #000 0, transparent 6%, transparent 54%, #000 62%);
+  pointer-events: none;
+}
+.ruby-hero::after {
+  /* A heartbeat line across the top, and the ruby's facets, large and faint. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='110' viewBox='0 0 1600 110'%3E%3Cdefs%3E%3ClinearGradient id='ln' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.3' stop-color='%239ff0e6' stop-opacity='.5'/%3E%3Cstop offset='.5' stop-color='%23ffc2d4' stop-opacity='.85'/%3E%3Cstop offset='.7' stop-color='%239ff0e6' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='gl' x='-10%25' y='-50%25' width='120%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23ln%29' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='b' d='M0 70 H690 l14 -8 12 8 h22 l12 -58 16 92 14 -64 10 30 h34 l10 -10 10 10 H1600' stroke-width='5' opacity='.35' filter='url%28%23gl%29'/%3E%3Cpath d='M0 70 H690 l14 -8 12 8 h22 l12 -58 16 92 14 -64 10 30 h34 l10 -10 10 10 H1600' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center top 14px / 1600px 110px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='gm' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd6e2' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23gm%29' stroke-width='.28' stroke-linejoin='round'%3E%3Cpath d='M4 24 18 8h28l14 16-28 36z'/%3E%3Cpath d='M4 24h56M18 8l-4 16 18 36 18-36-4-16M18 8l6 16 8 36 8-36 6-16M24 24h16'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -60px center / 560px 560px;
   pointer-events: none;
 }
 .ruby-hero__inner {
@@ -220,6 +238,12 @@
 
 @media (max-width: 900px) {
   .ruby-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .ruby-hero { padding-top: 5rem; }
+  .ruby-hero::before { display: none; } /* The text fills the width on phones. */
+  .ruby-hero::after {
+    background-position: center top 0, right -90px bottom -40px;
+    background-size: 1100px 76px, 300px 300px;
+  }
   .ruby-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ruby-contact-layout { grid-template-columns: minmax(0, 1fr); }
 }

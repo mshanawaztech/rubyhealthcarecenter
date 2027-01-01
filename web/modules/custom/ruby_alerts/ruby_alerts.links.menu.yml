@@ -1,0 +1,6 @@
+ruby_alerts.list:
+  title: 'Website alerts'
+  description: 'Notices at the top of every public page: closures, holidays, urgent news.'
+  route_name: ruby_alerts.list
+  parent: system.admin
+  weight: 36

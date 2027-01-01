@@ -158,7 +158,8 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.17.0` (1 Jan 2027) | Items 6, 7 and 8 of §5.1b |
 | `v2.18.0` (1 Jan 2027) | Item 11 of §5.1b: two-step staff login |
 | `v2.19.0` (1 Jan 2027) | Item 4 of §5.1b: Telugu, Hindi and Urdu website |
-| `v2.19.1` (releasing) | Opening hours per language; config sync path fixed for production's status report |
+| `v2.19.1` (1 Jan 2027) | Opening hours per language; config sync path fixed for production's status report |
+| `v2.20.0` (releasing) | Universal banner (official website, "How to know it is us", Translate menu), website alerts (`ruby_alerts`), one footer on every page, new logo and hero, WCAG 2.2 AA fixes and an Accessibility page |
 
 
 
@@ -444,11 +445,11 @@ For a complete clickable review of the public website and Phase 2 operational ro
 
 _Update this section at the end of every working session, so work can continue from any computer._
 
-**As of 1 Jan 2027 (late night)**
-- **Production:** tag `v2.19.0`. All 12 care and growth items are live; `/te`, `/hi` and `/ur` checked on production.
-- **Open branch:** `fix/timings-config-path` (v2.19.1): opening hours in Telugu, Hindi and Urdu under **Clinic details** (pre-filled by deploy hook `ruby_site_deploy_10004`, English when a box is empty); absolute config sync path so the production status report has no error.
+**As of 1 Jan 2027 (late night, v2.20)**
+- **Production:** tag `v2.19.1`: timings in each language; status report error fixed.
+- **Open branch:** `feature/universal-nav` (v2.20.0): the universal banner with "How to know it is us" and the Translate menu (replaces the language bar), website alerts under **Administration → Website alerts** (info, important, urgent; dates; Telugu, Hindi and Urdu text; remove and restore; reception can post), and one footer (clinic, timings, patient links, emergency, legal). The old language-switcher and footer contact blocks are switched off.
 - **Next steps:**
-  1. Release v2.19.1, then check the status report on production and the timings on `/hi`.
+  1. Release v2.20.0, then check the banner, Translate menu and footer on production.
   2. Ruby, Malan and the doctor read `/te`, `/hi` and `/ur`; wording fixes go into the `.po` files.
   3. Ruby and Malan set up two-step login; doctors when their accounts exist.
   4. On production: packages, check-up plans, vaccination cards; Google review link when the Business Profile is live.

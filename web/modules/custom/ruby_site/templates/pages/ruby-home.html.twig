@@ -6,7 +6,7 @@
       <p>{{ 'Consultations for adults and children, diabetes and blood pressure follow-ups, and preventive health check-ups, in morning and evening shifts.'|t }}</p>
       <div class="ruby-actions">
         {% if booking_open %}
-        <a class="button" href="{{ path('ruby_booking.book') }}">{{ 'Book a visit'|t }}</a>
+        <a class="button" href="{{ path('ruby_booking.book') }}">{{ 'Book an appointment'|t }}</a>
         <a class="button button--secondary" href="{{ path('ruby_site.contact') }}#callback">{{ 'Request a call back'|t }}</a>
         {% else %}
         <a class="button" href="{{ path('ruby_site.contact') }}#callback">{{ 'Request a call back'|t }}</a>
@@ -22,7 +22,7 @@
         <div><dt>{{ 'Opening day'|t }}</dt><dd>{{ 'Free sugar, BP and health check-up camp'|t }}</dd></div>
       </dl>
       {% if booking_open %}
-      <a class="button" href="{{ path('ruby_booking.book') }}">{{ 'Book a visit'|t }}</a>
+      <a class="button" href="{{ path('ruby_booking.book') }}">{{ 'Book an appointment'|t }}</a>
       {% else %}
       <a class="button" href="{{ path('ruby_site.contact') }}#callback">{{ 'Request a call back'|t }}</a>
       {% endif %}

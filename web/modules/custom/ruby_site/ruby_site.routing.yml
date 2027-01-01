@@ -70,6 +70,15 @@ ruby_site.disclaimer:
     # Public website page for patients; no sign-in needed.
     _access: 'TRUE'
 
+ruby_site.accessibility:
+  path: '/accessibility'
+  defaults:
+    _controller: '\Drupal\ruby_site\Controller\ClinicPagesController::accessibility'
+    _title: 'Accessibility'
+  requirements:
+    # Public website page for patients; no sign-in needed.
+    _access: 'TRUE'
+
 ruby_site.clinic_details:
   path: '/admin/clinic-details'
   defaults:

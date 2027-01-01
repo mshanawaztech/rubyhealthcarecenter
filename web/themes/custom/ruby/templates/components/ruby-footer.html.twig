@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * The universal footer: clinic details, timings, patient links, emergency.
+ */
+#}
+<div class="site-footer__grid">
+  <section class="site-footer__clinic" aria-labelledby="footer-clinic">
+    <h2 id="footer-clinic">Ruby Health Care Center</h2>
+    {% if clinic.address %}<address>{{ clinic.address }}</address>{% endif %}
+    <ul class="site-footer__contact">
+      {% if clinic.phone %}<li><a href="tel:{{ clinic.phone|replace({' ': '', '-': ''}) }}" dir="ltr">{{ clinic.phone }}</a></li>{% endif %}
+      {% if clinic.email %}<li><a href="mailto:{{ clinic.email }}" dir="ltr">{{ clinic.email }}</a></li>{% endif %}
+    </ul>
+  </section>
+  <section aria-labelledby="footer-hours">
+    <h2 id="footer-hours">{{ 'Clinic timings'|t }}</h2>
+    <p>{% if clinic.hours %}{{ clinic.hours|nl2br }}{% else %}{{ 'Morning and evening OPD. Exact hours will be announced before opening.'|t }}{% endif %}</p>
+  </section>
+  <nav aria-labelledby="footer-patients">
+    <h2 id="footer-patients">{{ 'For patients'|t }}</h2>
+    <ul class="site-footer__links">
+      {% for link in links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+  <section class="site-footer__emergency" aria-labelledby="footer-emergency">
+    <h2 id="footer-emergency">{{ 'Emergency'|t }}</h2>
+    <p>{% trans %}Call <a href="tel:108"><strong>108</strong></a> or <a href="tel:112"><strong>112</strong></a>, or go to the nearest hospital. Do not use the website or forms for emergencies.{% endtrans %}</p>
+  </section>
+</div>
+<div class="site-footer-bottom">
+  <span>© {{ year }} Ruby Health Care Center, {{ 'Gachibowli, Hyderabad'|t }}</span>
+  <ul>
+    <li><a href="{{ path('ruby_site.privacy') }}">{{ 'Privacy policy'|t }}</a></li>
+    <li><a href="{{ path('ruby_site.terms') }}">{{ 'Terms of use'|t }}</a></li>
+    <li><a href="{{ path('ruby_site.disclaimer') }}">{{ 'Medical disclaimer'|t }}</a></li>
+    <li><a href="{{ path('ruby_site.accessibility') }}">{{ 'Accessibility'|t }}</a></li>
+  </ul>
+</div>

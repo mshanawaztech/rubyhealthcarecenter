@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * The Translate menu: this page in each language.
+ */
+#}
+{% if links %}
+<details class="site-translate">
+  <summary aria-label="{{ 'Translate: choose a language'|t }}">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    <span class="site-translate__label">{{ 'Translate'|t }}</span>
+    <span class="site-translate__current">{{ current }}</span>
+    <svg class="site-translate__chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <ul class="site-translate__list">
+    {% for link in links %}
+      <li><a href="{{ link.url }}" hreflang="{{ link.langcode }}" lang="{{ link.langcode }}" dir="{{ link.dir }}"{% if link.active %} aria-current="true" class="is-active"{% endif %}>{{ link.title }}</a></li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}

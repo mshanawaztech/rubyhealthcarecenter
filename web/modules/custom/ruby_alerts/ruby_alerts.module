@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Website alerts shown at the top of every public page.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Cache\Cache;
+
+/**
+ * Implements hook_cron().
+ *
+ * Pages are cached until something changes; a new day can start or end an
+ * alert, so the cached pages are refreshed once each clinic day.
+ */
+function ruby_alerts_cron(): void {
+  $today = \Drupal::service('ruby_alerts.manager')->today();
+  $state = \Drupal::state();
+  if ($state->get('ruby_alerts.day') !== $today) {
+    $state->set('ruby_alerts.day', $today);
+    Cache::invalidateTags(['ruby_alert_list']);
+  }
+}

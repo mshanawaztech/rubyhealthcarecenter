@@ -1,0 +1,7 @@
+name: Ruby Alerts
+type: module
+description: 'Website alerts: a notice at the top of every public page (closures, holidays, urgent news), with dates, a level and Telugu, Hindi and Urdu text.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - ruby_queue:ruby_queue
