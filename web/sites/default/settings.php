@@ -20,3 +20,15 @@ $ddev_settings = __DIR__ . '/settings.ddev.php';
 if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
   require $ddev_settings;
 }
+
+// Two-step login (TFA): its encryption key is a file outside the website and
+// outside git, next to the private files folder: ~/rhc-prod/keys/tfa.key on
+// production, keys/tfa.key in the repo folder locally. See the technical
+// runbook. The key config in config/sync names no path of its own.
+if (!empty($settings['file_private_path'])) {
+  $tfa_private = $settings['file_private_path'];
+  if (!str_starts_with($tfa_private, '/')) {
+    $tfa_private = $app_root . '/' . $tfa_private;
+  }
+  $config['key.key.tfa']['key_provider_settings']['file_location'] = dirname($tfa_private) . '/keys/tfa.key';
+}

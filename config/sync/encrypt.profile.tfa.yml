@@ -1,0 +1,13 @@
+uuid: 302bffd3-034e-43ab-b83d-5e587c49ad1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - key.key.tfa
+  module:
+    - real_aes
+id: tfa
+label: 'Two-step login'
+encryption_method: real_aes
+encryption_method_configuration: {  }
+encryption_key: tfa

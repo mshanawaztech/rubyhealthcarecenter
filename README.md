@@ -34,7 +34,8 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 |---------|-------|--------|--------|
 | `v2.16.0` | Email reminders, live "your turn" link, Google review request and private feedback (no review gating), referral codes, profit and break-even dashboard, expense log | `ruby_engage`, `ruby_promotions`, `ruby_finance` | ✅ Live |
 | `v2.17.0` | BP and sugar tracker with HbA1c recall, children's vaccination card (IAP 2023) with reminders, health check-up packages bookable online | `ruby_care` | ✅ Live |
-| Release 3 | Two-step staff login; Telugu, Hindi and Urdu website (drafts reviewed by a native speaker) | to be decided | ⏳ Planned |
+| `v2.18.0` | Two-step staff login (authenticator app, backup codes) | contrib `tfa` | 🔨 Releasing |
+| Release 3 | Telugu, Hindi and Urdu website (drafts reviewed by a native speaker) | to be decided | ⏳ Planned |
 
 Full list with rules: [PLAN.md §5.1b](PLAN.md#51b-care-and-growth-additions-agreed-1-jan-2027). Prototype: **Care and growth** view.
 
@@ -197,6 +198,7 @@ Everything needed to continue is in this repo: code, exported config (`config/sy
 git clone git@github.com:mshanawaztech/rubyhealthcarecenter.git   # first time only
 cd rubyhealthcarecenter && git fetch --all && git branch -a          # see all work branches
 git checkout main                                                   # or the branch PLAN.md §14 names
+mkdir -p keys && chmod 700 keys && { [ -f keys/tfa.key ] || (head -c 32 /dev/urandom | base64 > keys/tfa.key); } && chmod 600 keys/tfa.key   # local two-step login key, never in git
 ddev start && ddev composer install && ddev drush site:install --existing-config -y --account-name=admin
 ddev drush uli
 ```

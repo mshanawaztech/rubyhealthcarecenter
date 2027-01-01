@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
@@ -233,4 +234,27 @@ function ruby_site_fill_settings(array $modules): array {
     }
   }
   return $added;
+}
+
+/**
+ * Implements hook_runtime_requirements().
+ *
+ * Shows an error on the status report when two-step login is on but its key
+ * file is missing or wrong on this site, before anyone tries to set it up.
+ */
+function ruby_site_runtime_requirements(): array {
+  $modules = \Drupal::moduleHandler();
+  if (!$modules->moduleExists('tfa') || !$modules->moduleExists('key') || !\Drupal::config('tfa.settings')->get('enabled')) {
+    return [];
+  }
+  $key = \Drupal::entityTypeManager()->getStorage('key')->load('tfa');
+  $ok = $key && strlen((string) $key->getKeyValue()) === 32;
+  return [
+    'ruby_site_tfa_key' => [
+      'title' => t('Two-step login key'),
+      'value' => $ok ? t('Found') : t('Missing'),
+      'description' => $ok ? '' : t('Two-step login is on but its key file is missing or not 32 bytes. Create keys/tfa.key next to the private files folder (technical runbook: Two-step login).'),
+      'severity' => $ok ? RequirementSeverity::OK : RequirementSeverity::Error,
+    ],
+  ];
 }

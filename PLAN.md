@@ -156,6 +156,7 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.15.0` | Payroll handoff (Zoho Payroll export), filed emails on patient pages, uptime alerts, weekly encrypted off-server backup by email |
 | `v2.16.0` (1 Jan 2027) | Items 1, 2, 3, 5, 9, 10 and 12 of §5.1b |
 | `v2.17.0` (1 Jan 2027) | Items 6, 7 and 8 of §5.1b |
+| `v2.18.0` (releasing) | Item 11 of §5.1b: two-step staff login |
 
 
 
@@ -209,7 +210,7 @@ Twelve additions to bring patients back, grow bookings and show whether the clin
 | 8 | Health check-up packages: public page, bookable online, price fixed at booking | v2.17.0 | `ruby_care` | ✅ Live |
 | 9 | Profit and break-even dashboard: collected, salaries, expenses, profit, patients a day needed | v2.16.0 | `ruby_finance` | ✅ Live |
 | 10 | Expense log with remove and restore | v2.16.0 | `ruby_finance` | ✅ Live |
-| 11 | Two-step staff login | Release 3 | to decide | ⏳ Planned |
+| 11 | Two-step staff login: authenticator app, 10 backup codes, trusted computer for 30 days; required for administrator, doctor and auditor roles after 5 grace sign-ins | v2.18.0 | contrib `tfa` 1.13 + `key`, `encrypt`, `real_aes`; key check in `ruby_site` | 🔨 Releasing |
 | 12 | Private feedback page for every visit, admin feedback list | v2.16.0 | `ruby_engage` | ✅ Live |
 
 **Rules for these items**
@@ -221,7 +222,7 @@ Twelve additions to bring patients back, grow bookings and show whether the clin
 - Reminders use the existing switch and time in *Reminders and feedback* settings.
 - Everything can be removed and restored (soft delete); nothing is deleted for good from the screens.
 - Translations (item 4): drafted, then reviewed by a native speaker before any page goes live, especially medical wording; Urdu pages right to left.
-- Two-step login (item 11): required for admin, doctor, accounts and HR roles first; authenticator-app codes (no SMS until DLT); printed backup codes; admin reset is logged.
+- Two-step login (item 11): required for the administrator, doctor and auditor roles (5 sign-ins of grace to set it up); authenticator-app codes (no SMS until DLT); 10 backup codes; "trust this computer" for 30 days; an administrator resets a lost phone (logged); the encryption key is a file outside the website and git on each site (`~/rhc-*/keys/tfa.key`).
 
 ### 5.2 Technical approach
 - Built as **custom Drupal modules** (`ruby_queue` first, then `ruby_monitor`, `ruby_prescription`, `ruby_booking`, `ruby_payments`, `ruby_records`, `ruby_orders`, `ruby_assistant`, `ruby_promo`), with roles for Patient, Receptionist, Nurse, Telecaller, Doctor, Auditor and Admin
@@ -441,11 +442,12 @@ For a complete clickable review of the public website and Phase 2 operational ro
 
 _Update this section at the end of every working session, so work can continue from any computer._
 
-**As of 1 Jan 2027 (end of day)**
-- **Production:** tag `v2.17.0`, deployed and checked (`/health-packages` shows "coming soon" until the doctor adds packages). All work is merged into `main`; no open branches.
+**As of 1 Jan 2027 (evening)**
+- **Production:** tag `v2.17.0`. Staff and technical runbooks updated for v2.16 and v2.17.
+- **Open branch:** `feature/two-step-login` (v2.18.0, item 11): TFA modules, `scripts/tfa-setup-local.php`, key path in `settings.php`, key check on the status report.
 - **Next steps:**
-  1. On production: doctor adds the check-up packages (contents and prices), check-up plans for diabetes and BP patients, and vaccination cards. No sample data on production.
-  2. Paste the Google review link in *Reminders and feedback* settings once the Business Profile is live.
-  3. Update the staff and technical runbooks for v2.16 and v2.17.
-  4. Start Release 3: two-step staff login (item 11), then Telugu/Hindi/Urdu (item 4).
-- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md); start from `main`.
+  1. Finish v2.18.0: push, create `keys/tfa.key` on staging and production, merge, check staging, tag.
+  2. After release: set up your own two-step login first, then Ruby and Malan, then the doctors (5 grace sign-ins each).
+  3. On production: doctor adds packages, check-up plans and vaccination cards; paste the Google review link when the Business Profile is live.
+  4. Then Telugu, Hindi and Urdu (item 4).
+- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md). A new computer makes its own local `keys/tfa.key` (technical runbook, Two-step login); never copy a server key.
