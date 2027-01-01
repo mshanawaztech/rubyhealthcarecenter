@@ -1,0 +1,8 @@
+view patient feedback:
+  title: 'See patient feedback'
+  description: 'Read the private ratings and comments patients leave after a visit.'
+  restrict access: true
+administer patient engagement:
+  title: 'Set up reminders and feedback'
+  description: 'Switch reminders and feedback emails on or off, and set the Google review link.'
+  restrict access: true

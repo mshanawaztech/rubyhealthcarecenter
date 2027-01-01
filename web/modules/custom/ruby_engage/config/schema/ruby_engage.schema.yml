@@ -1,0 +1,22 @@
+ruby_engage.settings:
+  type: config_object
+  label: 'Reminders and feedback settings'
+  mapping:
+    reminders:
+      type: boolean
+      label: 'Send booking and follow-up reminders'
+    reminder_after:
+      type: string
+      label: 'Send reminders after (clinic time)'
+    feedback:
+      type: boolean
+      label: 'Ask for feedback after visits'
+    feedback_after:
+      type: string
+      label: 'Send feedback emails after (clinic time)'
+    google_review_url:
+      type: uri
+      label: 'Google review link'
+    mail_from:
+      type: email
+      label: 'From address'

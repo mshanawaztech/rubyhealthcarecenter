@@ -1,0 +1,115 @@
+<?php
+
+/**
+ * @file
+ * Reminders, the "your turn" link and the after-visit email.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+use Drupal\ruby_queue\Entity\Visit;
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_cron().
+ */
+function ruby_engage_cron(): void {
+  \Drupal::service('ruby_engage.engagement')->cron();
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for visits.
+ *
+ * A patient with an email gets their "your turn" link as soon as they join.
+ */
+function ruby_engage_ruby_visit_insert(Visit $visit): void {
+  \Drupal::service('ruby_engage.engagement')->sendTurnLink($visit);
+}
+
+/**
+ * Implements hook_ruby_queue_visit_links().
+ *
+ * A WhatsApp button that sends the patient their "your turn" link.
+ */
+function ruby_engage_ruby_queue_visit_links(Visit $visit): array {
+  $mobile = (string) ($visit->patient()?->get('mobile')->value ?? '');
+  if ($mobile === '' || !in_array($visit->status(), Visit::ACTIVE, TRUE)) {
+    return [];
+  }
+  $engage = \Drupal::service('ruby_engage.engagement');
+  $text = t('Ruby Health Care Center: your token is @token. See your place in the queue here: @url', [
+    '@token' => $visit->get('token')->value,
+    '@url' => $engage->turnUrl($visit)->toString(),
+  ]);
+  return [
+    [
+      '#type' => 'link',
+      '#title' => t('Turn link'),
+      '#url' => Url::fromUri('https://wa.me/91' . $mobile, ['query' => ['text' => (string) $text]]),
+      '#attributes' => [
+        'class' => ['button', 'button--small'],
+        'target' => '_blank',
+        'rel' => 'noopener',
+        'title' => (string) t('Send the patient a link to follow their place in the queue on WhatsApp'),
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_mail().
+ */
+function ruby_engage_mail(string $key, array &$message, array $params): void {
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $message['from'] = $from;
+    $message['headers']['From'] = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['headers']['Sender'] = $from;
+    $message['headers']['Reply-to'] = $from;
+  }
+  $name = trim((string) ($params['name'] ?? ''));
+  $message['body'][] = t('Hello @name,', ['@name' => $name !== '' ? $name : 'there']);
+  switch ($key) {
+    case 'turn_link':
+      $message['subject'] = t('Your token @token, Ruby Health Care Center', ['@token' => $params['token']]);
+      $message['body'][] = t('Your token today is @token. Follow your place in the queue here, so you can wait nearby: @url', [
+        '@token' => $params['token'],
+        '@url' => $params['url'],
+      ]);
+      break;
+
+    case 'booking_reminder':
+      $message['subject'] = t('Reminder: your visit tomorrow, Ruby Health Care Center');
+      $message['body'][] = t('This is a reminder of your booking @ref for @when.', [
+        '@ref' => $params['ref'],
+        '@when' => $params['when'],
+      ]);
+      $message['body'][] = t('Please give your reference at reception. If you cannot come, change or cancel here so someone else can have the place: @url', [
+        '@url' => $params['url'],
+      ]);
+      break;
+
+    case 'follow_up_reminder':
+      $message['subject'] = t('Your follow-up visit is due, Ruby Health Care Center');
+      $message['body'][] = t('The doctor asked to see you again on @date. You can book a time here: @url', [
+        '@date' => $params['date'],
+        '@url' => $params['url'],
+      ]);
+      $message['body'][] = t('You can also walk in during OPD hours.');
+      break;
+
+    case 'feedback':
+      $message['subject'] = t('How was your visit? Ruby Health Care Center');
+      $message['body'][] = t('Thank you for visiting us today. Please tell us privately how it went; it takes a minute: @url', ['@url' => $params['url']]);
+      if (!empty($params['review'])) {
+        $message['body'][] = t('If you would like to, you can also leave a review on Google: @url', ['@url' => $params['review']]);
+      }
+      foreach ($params['extra'] ?? [] as $line) {
+        $message['body'][] = $line;
+      }
+      break;
+  }
+  $message['body'][] = t('Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032');
+  $message['body'][] = t('In an emergency, call 108 or 112, or go to the nearest hospital.');
+}

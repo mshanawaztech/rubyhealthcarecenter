@@ -1,0 +1,32 @@
+ruby_finance.dashboard:
+  path: '/admin/clinic/finance'
+  defaults:
+    _controller: '\Drupal\ruby_finance\Controller\FinanceController::dashboard'
+    _title: 'Profit and expenses'
+  requirements:
+    _permission: 'manage clinic finances'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_finance.expense_add:
+  path: '/admin/clinic/finance/expense/add'
+  defaults:
+    _form: '\Drupal\ruby_finance\Form\ExpenseForm'
+    _title: 'Add an expense'
+  requirements:
+    _permission: 'manage clinic finances'
+  options:
+    _admin_route: TRUE
+
+ruby_finance.expense_toggle:
+  path: '/admin/clinic/finance/expense/{id}/{action}'
+  defaults:
+    _controller: '\Drupal\ruby_finance\Controller\FinanceController::toggle'
+  requirements:
+    _permission: 'manage clinic finances'
+    _csrf_token: 'TRUE'
+    id: \d+
+    action: 'remove|restore'
+  options:
+    _admin_route: TRUE

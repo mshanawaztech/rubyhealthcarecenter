@@ -1,0 +1,11 @@
+ruby_engage.feedback_list:
+  title: 'Patient feedback'
+  description: 'Private ratings and comments from patients after their visit.'
+  route_name: ruby_engage.feedback_list
+  parent: system.admin
+  weight: 30
+ruby_engage.settings:
+  title: 'Reminders and feedback'
+  description: 'Booking and follow-up reminders, feedback emails and the Google review link.'
+  route_name: ruby_engage.settings
+  parent: system.admin_config_system

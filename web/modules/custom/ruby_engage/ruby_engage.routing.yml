@@ -1,0 +1,43 @@
+ruby_engage.turn:
+  path: '/turn/{token}'
+  defaults:
+    _controller: '\Drupal\ruby_engage\Controller\TurnController::turn'
+    _title: 'Your turn'
+  requirements:
+    # Public on purpose: the long random link is the key. Token number and
+    # place in line only, never a name.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+
+ruby_engage.feedback:
+  path: '/feedback/{token}'
+  defaults:
+    _form: '\Drupal\ruby_engage\Form\FeedbackForm'
+    _title: 'How was your visit?'
+  requirements:
+    # Public on purpose: the long random link in the patient's email is the key.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{30,64}'
+  options:
+    no_cache: TRUE
+
+ruby_engage.feedback_list:
+  path: '/admin/clinic/feedback'
+  defaults:
+    _controller: '\Drupal\ruby_engage\Controller\FeedbackAdminController::list'
+    _title: 'Patient feedback'
+  requirements:
+    _permission: 'view patient feedback'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_engage.settings:
+  path: '/admin/config/system/reminders-feedback'
+  defaults:
+    _form: '\Drupal\ruby_engage\Form\EngageSettingsForm'
+    _title: 'Reminders and feedback'
+  requirements:
+    _permission: 'administer patient engagement'

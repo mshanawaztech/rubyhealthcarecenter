@@ -1,0 +1,4 @@
+manage clinic finances:
+  title: 'Manage clinic finances'
+  description: 'See the profit dashboard and add, remove or restore expenses.'
+  restrict access: true

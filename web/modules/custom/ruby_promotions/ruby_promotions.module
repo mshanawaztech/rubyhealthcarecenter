@@ -278,3 +278,39 @@ function _ruby_promotions_insert(array &$form, string $next_to, string $key, arr
 function ruby_promotions_form_ruby_booking_phone_alter(array &$form, FormStateInterface $form_state): void {
   ruby_promotions_form_ruby_booking_book_alter($form, $form_state);
 }
+
+/**
+ * Implements hook_ruby_engage_after_visit().
+ *
+ * Gives the patient their own referral code in the after-visit email.
+ */
+function ruby_promotions_ruby_engage_after_visit(Visit $visit): array {
+  $mobile = (string) ($visit->patient()?->get('mobile')->value ?? '');
+  $code = \Drupal::service('ruby_promotions.manager')->referralCodeFor($mobile);
+  if (!$code) {
+    return [];
+  }
+  return [
+    (string) t('Know someone who needs a doctor? Share your code @code: they get ₹@amount off their first visit, and you get ₹@amount off your next one.', [
+      '@code' => $code->code(),
+      '@amount' => PromotionManager::REFERRAL_AMOUNT,
+    ]),
+  ];
+}
+
+/**
+ * Implements hook_mail().
+ */
+function ruby_promotions_mail(string $key, array &$message, array $params): void {
+  if ($key !== 'referral_thanks') {
+    return;
+  }
+  $message['subject'] = t('Thank you for recommending Ruby Health Care Center');
+  $message['body'][] = t('Someone you told about us has booked their first visit. Thank you!');
+  $message['body'][] = t('Your code @code gives you ₹@amount off your next visit. Type it when you book online or tell reception. It works for @days days.', [
+    '@code' => $params['code'],
+    '@amount' => $params['amount'],
+    '@days' => $params['days'],
+  ]);
+  $message['body'][] = t('Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032');
+}

@@ -142,6 +142,11 @@ final class ReceptionController extends ControllerBase {
         ];
       }
 
+      // Other modules add buttons, such as the patient's "your turn" link.
+      foreach ($this->moduleHandler()->invokeAll('ruby_queue_visit_links', [$visit]) as $extra) {
+        $links[] = $extra;
+      }
+
       $vitals = $visit->get('bp_systolic')->value
         ? $visit->get('bp_systolic')->value . '/' . $visit->get('bp_diastolic')->value
         : ($visit->get('vitals_by')->target_id ? '✓' : '—');

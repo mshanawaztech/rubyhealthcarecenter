@@ -122,6 +122,27 @@ final class PromotionsTest extends KernelTestBase {
   }
 
   /**
+   * Referral codes: friends only, first visit only, and a thank-you code.
+   */
+  public function testReferral(): void {
+    $code = $this->promotions->referralCodeFor('9876543210');
+    $this->assertMatchesRegularExpression('/^RUBY[A-Z2-9]{4,}$/', $code->code());
+    $this->assertSame((int) $code->id(), (int) $this->promotions->referralCodeFor('+91 98765 43210')->id(), 'One code per patient.');
+    $this->assertSame(50.0, $code->discountOn(500));
+    $this->assertNotContains((int) $code->id(), array_keys($this->promotions->all()), 'Not listed with the clinic offers.');
+
+    $this->assertSame('You cannot use your own referral code. Share it with a friend.', $this->promotions->problem($code, 'online', '9876543210'));
+    $this->assertNull($this->promotions->problem($code, 'online', '9000000009'));
+    $this->assertNotNull($this->promotions->redeem($code, 'online', '9000000009', $this->booking('9000000009')));
+
+    $thanks = array_values(array_filter(Promotion::loadMultiple(), fn($p) => $p->get('only_mobile')->value === '9876543210'));
+    $this->assertCount(1, $thanks, 'The referrer gets a thank-you code.');
+    $this->assertSame('This code is for another patient.', $this->promotions->problem($thanks[0], 'desk', '9000000009'));
+    $this->assertNull($this->promotions->problem($thanks[0], 'desk', '9876543210'));
+    $this->assertSame(['codes' => 1, 'friends' => 1, 'thanks' => 1], $this->promotions->referralStats());
+  }
+
+  /**
    * A booking for tomorrow.
    */
   private function booking(string $mobile): Booking {

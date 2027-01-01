@@ -1,0 +1,7 @@
+services:
+  ruby_engage.engagement:
+    class: Drupal\ruby_engage\Engagement
+    arguments: ['@entity_type.manager', '@ruby_queue.manager', '@ruby_booking.manager', '@config.factory', '@state', '@keyvalue.expirable', '@plugin.manager.mail', '@module_handler', '@logger.channel.ruby_engage']
+  logger.channel.ruby_engage:
+    parent: logger.channel_base
+    arguments: ['ruby_engage']

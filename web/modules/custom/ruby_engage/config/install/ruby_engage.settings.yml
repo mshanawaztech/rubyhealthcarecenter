@@ -1,0 +1,6 @@
+reminders: true
+reminder_after: '18:00'
+feedback: true
+feedback_after: '21:45'
+google_review_url: ''
+mail_from: appointments@rubyhealthcarecenter.com
