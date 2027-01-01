@@ -32,6 +32,14 @@ drush state:set system.maintenance_mode 1 --input-format=integer
 # If the deploy fails, the site stays in maintenance mode on purpose: a half-applied
 # update is worse than a short outage. Fix the problem, then redeploy.
 drush deploy -y
+# Telugu, Hindi and Urdu page text: the .po files in git are the source of
+# truth, so each deploy loads them again (edits made in the site UI are
+# overwritten on purpose).
+if drush pm:list --status=enabled --type=module --field=name 2>/dev/null | grep -qx locale; then
+  for po in web/modules/custom/ruby_site/translations/*.po; do
+    drush locale:import "$(basename "$po" .po)" "$po" --type=customized --override=all
+  done
+fi
 drush state:set system.maintenance_mode 0 --input-format=integer
 drush cr
 echo "Deploy finished."

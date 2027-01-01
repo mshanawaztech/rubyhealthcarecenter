@@ -322,3 +322,30 @@ form input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--tea
 .ruby-live-wait[hidden] {
   display: none;
 }
+
+/* Languages: Telugu, Hindi and Urdu use the phone's own fonts (Noto on
+   Android, the system fonts on iPhone and Windows); nothing is downloaded. */
+:lang(te) body, :lang(te) h1, :lang(te) h2, :lang(te) h3 { font-family: Inter, "Noto Sans Telugu", "Nirmala UI", Gautami, sans-serif; }
+:lang(hi) body, :lang(hi) h1, :lang(hi) h2, :lang(hi) h3 { font-family: Inter, "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; }
+:lang(ur) body, :lang(ur) h1, :lang(ur) h2, :lang(ur) h3 { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+:lang(te) body, :lang(hi) body { line-height: 1.7; }
+
+/* Language switcher in the header, beside the clinic name. */
+.site-header .region-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+.site-header .language-switcher-language-url ul.links { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 3px; list-style: none; border: 1px solid var(--line); border-radius: 10px; }
+.site-header .language-switcher-language-url ul.links li { margin: 0; }
+.site-header .language-switcher-language-url a { display: block; padding: 0.2rem 0.55rem; border-radius: 7px; color: var(--ink); font: 600 0.85rem/1.6 Inter, "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Naskh Arabic", sans-serif; text-decoration: none; }
+.site-header .language-switcher-language-url li.is-active a,
+.site-header .language-switcher-language-url a:hover { background: var(--mint, #e4f4f2); color: var(--teal); }
+.ruby-legal__note { padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--mint, #e4f4f2); font-size: 0.92rem; }
+
+/* Right-to-left (Urdu): mirror the few places that set a side. */
+[dir="rtl"] .site-header nav { margin-left: 0; margin-right: auto; }
+[dir="rtl"] form input[type="checkbox"] { margin-right: 0; margin-left: 0.4rem; }
+[dir="rtl"] .messages { border-left: 0; border-right: 4px solid var(--teal); }
+[dir="rtl"] .messages--error { border-right-color: var(--ruby); }
+[dir="rtl"] .skip-link { left: auto; right: 1rem; }
+@media (max-width: 760px) { [dir="rtl"] .site-header nav { margin-right: 0; } }
+/* English addresses, emails and phone numbers keep their own order inside
+   Urdu text. */
+[dir="rtl"] address, [dir="rtl"] .ruby-clinic-contact address { direction: ltr; unicode-bidi: isolate; text-align: right; }

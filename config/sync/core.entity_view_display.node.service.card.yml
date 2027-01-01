@@ -8,6 +8,8 @@ dependencies:
     - field.field.node.service.field_display_order
     - field.field.node.service.field_service_highlights
     - node.type.service
+  module:
+    - user
 id: node.service.card
 targetEntityType: node
 bundle: service
@@ -23,4 +25,5 @@ content:
 hidden:
   body: true
   field_display_order: true
+  langcode: true
   links: true

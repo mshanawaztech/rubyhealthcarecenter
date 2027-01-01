@@ -1,0 +1,9 @@
+uuid: 6aa642b5-143c-4dfe-9628-4bbc38ce658f
+langcode: en
+status: true
+dependencies: {  }
+id: hi
+label: हिन्दी
+direction: ltr
+weight: 2
+locked: false

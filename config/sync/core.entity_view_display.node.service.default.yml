@@ -9,6 +9,7 @@ dependencies:
     - node.type.service
   module:
     - text
+    - user
 id: node.service.default
 targetEntityType: node
 bundle: service
@@ -30,4 +31,5 @@ content:
     region: content
 hidden:
   field_display_order: true
+  langcode: true
   links: true

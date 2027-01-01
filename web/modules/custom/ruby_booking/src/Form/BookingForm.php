@@ -100,7 +100,7 @@ final class BookingForm extends FormBase {
     $form['visit_type'] = [
       '#type' => 'select',
       '#title' => $this->t('Type of visit'),
-      '#options' => Booking::VISIT_TYPES,
+      '#options' => Booking::visitTypeLabels(),
       '#default_value' => 'general',
       '#required' => TRUE,
     ];
@@ -189,7 +189,7 @@ final class BookingForm extends FormBase {
       ], (string) $this->getRequest()->getClientIp());
     }
     catch (\RuntimeException $e) {
-      $this->messenger()->addError($e->getMessage());
+      $this->messenger()->addError($this->bookings->problemText($e));
       $form_state->setRebuild();
       return;
     }

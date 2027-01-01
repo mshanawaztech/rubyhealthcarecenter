@@ -1,9 +1,10 @@
 <article class="ruby-legal">
-<h1>Terms of Use</h1>
-<p>By using this website, you agree to use it lawfully and not to disrupt or misuse its content or services.</p>
-<h2>Information</h2>
-<p>Website information is provided for general guidance and may change. It does not replace an assessment by a qualified healthcare professional.</p>
-<h2>Appointments</h2>
-<p>Website enquiries do not guarantee an appointment until confirmed by the clinic.</p>
-<h2>Third-party services</h2><p>Maps, phone, WhatsApp, email and other third-party services are subject to their own terms and privacy policies.</p>
+<h1>{{ 'Terms of Use'|t }}</h1>
+{% if translated %}<p class="ruby-legal__note">{{ 'This is a translation for your convenience. If it differs from the English version, the English version applies.'|t }}</p>{% endif %}
+<p>{{ 'By using this website, you agree to use it lawfully and not to disrupt or misuse its content or services.'|t }}</p>
+<h2>{{ 'Information'|t }}</h2>
+<p>{{ 'Website information is provided for general guidance and may change. It does not replace an assessment by a qualified healthcare professional.'|t }}</p>
+<h2>{{ 'Appointments'|t }}</h2>
+<p>{{ 'Website enquiries do not guarantee an appointment until confirmed by the clinic.'|t }}</p>
+<h2>{{ 'Third-party services'|t }}</h2><p>{{ 'Maps, phone, WhatsApp, email and other third-party services are subject to their own terms and privacy policies.'|t }}</p>
 </article>

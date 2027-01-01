@@ -94,21 +94,21 @@ class ClinicPagesController extends ControllerBase {
    * The privacy policy.
    */
   public function privacy() {
-    return $this->page('ruby_privacy');
+    return $this->page('ruby_privacy', ['translated' => $this->languageManager()->getCurrentLanguage()->getId() !== 'en']);
   }
 
   /**
    * The terms of use.
    */
   public function terms() {
-    return $this->page('ruby_terms');
+    return $this->page('ruby_terms', ['translated' => $this->languageManager()->getCurrentLanguage()->getId() !== 'en']);
   }
 
   /**
    * The medical disclaimer.
    */
   public function disclaimer() {
-    return $this->page('ruby_disclaimer');
+    return $this->page('ruby_disclaimer', ['translated' => $this->languageManager()->getCurrentLanguage()->getId() !== 'en']);
   }
 
 }

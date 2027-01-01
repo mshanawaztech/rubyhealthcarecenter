@@ -1,0 +1,832 @@
+# Urdu translation of the Ruby Health Care Center public website.
+# Source of truth for the public pages in Urdu; imported on every deploy
+# (scripts/deploy-remote.sh). Edit here, never in the site UI.
+msgid ""
+msgstr ""
+"Project-Id-Version: ruby_site\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Visit or call"
+msgstr "تشریف لائیں یا فون کریں"
+
+msgid "Contact Ruby Health Care Center"
+msgstr "Ruby Health Care Center سے رابطہ کریں"
+
+msgid "Request a call back"
+msgstr "ہم سے کال بیک کی درخواست کریں"
+
+msgid "Address"
+msgstr "پتہ"
+
+msgid "Phone"
+msgstr "فون"
+
+msgid "Email"
+msgstr "ای میل"
+
+msgid "Clinic timings"
+msgstr "کلینک کے اوقات"
+
+msgid "Morning and evening OPD. Exact hours will be announced before opening."
+msgstr "صبح اور شام کی OPD۔ صحیح اوقات افتتاح سے پہلے بتائے جائیں گے۔"
+
+msgid "Emergency?"
+msgstr "ایمرجنسی؟"
+
+msgid "This form is not for emergencies. Call <strong>108</strong> or <strong>112</strong>, or go to the nearest hospital."
+msgstr "یہ فارم ایمرجنسی کے لیے نہیں ہے۔ <strong>108</strong> یا <strong>112</strong> پر کال کریں، یا قریبی ہسپتال جائیں۔"
+
+msgid "Medical Disclaimer"
+msgstr "طبی دستبرداری"
+
+msgid "This is a translation for your convenience. If it differs from the English version, the English version applies."
+msgstr "یہ آپ کی سہولت کے لیے ترجمہ ہے۔ اگر یہ انگریزی ورژن سے مختلف ہو تو انگریزی ورژن ہی لاگو ہوگا۔"
+
+msgid "Information on this website is educational and is not a substitute for personal medical advice, diagnosis or treatment."
+msgstr "اس ویب سائٹ پر دی گئی معلومات صرف آگاہی کے لیے ہیں؛ یہ ذاتی طبی مشورے، تشخیص یا علاج کا متبادل نہیں ہیں۔"
+
+msgid "Always consult a registered medical professional regarding a medical condition or before changing treatment. In an emergency, seek immediate local emergency care."
+msgstr "کسی بھی بیماری کے بارے میں یا علاج بدلنے سے پہلے ہمیشہ رجسٹرڈ ڈاکٹر سے مشورہ کریں۔ ایمرجنسی میں فوراً قریبی ایمرجنسی علاج حاصل کریں۔"
+
+msgid "Descriptions of services do not guarantee outcomes or availability."
+msgstr "خدمات کی تفصیل نتائج یا دستیابی کی ضمانت نہیں ہے۔"
+
+msgid "Medical team"
+msgstr "طبی ٹیم"
+
+msgid "Our doctors"
+msgstr "ہمارے ڈاکٹر"
+
+msgid "Our OPD physicians see adult general medicine and pediatric patients during the published shifts."
+msgstr "ہمارے OPD ڈاکٹر اعلان شدہ شفٹوں میں بالغوں (جنرل میڈیسن) اور بچوں کے مریض دیکھتے ہیں۔"
+
+msgid "Opening day"
+msgstr "افتتاح کا دن"
+
+msgid "Free health check-up camp"
+msgstr "مفت ہیلتھ چیک اپ کیمپ"
+
+msgid "Free sugar, blood pressure and basic health checks for the community."
+msgstr "سب کے لیے مفت شوگر، بلڈ پریشر اور بنیادی صحت کی جانچ۔"
+
+msgid "Visit us"
+msgstr "ہم سے ملنے آئیں"
+
+msgid "General medicine and pediatric OPD"
+msgstr "جنرل میڈیسن اور بچوں کی OPD"
+
+msgid "Care that fits your day, right here in Gachibowli"
+msgstr "آپ کے دن کے مطابق علاج، یہیں گچی باؤلی میں"
+
+msgid "Consultations for adults and children, diabetes and blood pressure follow-ups, and preventive health check-ups, in morning and evening shifts."
+msgstr "بالغوں اور بچوں کے لیے مشورہ، ذیابیطس (شوگر) اور بلڈ پریشر کے فالو اپ، اور احتیاطی ہیلتھ چیک اپ — صبح اور شام کی شفٹوں میں۔"
+
+msgid "Book a visit"
+msgstr "اپائنٹمنٹ بک کریں"
+
+msgid "Our services"
+msgstr "ہماری خدمات"
+
+msgid "Clinic details"
+msgstr "کلینک کی تفصیلات"
+
+msgid "Timings"
+msgstr "اوقات"
+
+msgid "Morning and evening OPD. Exact hours announced before opening."
+msgstr "صبح اور شام کی OPD۔ صحیح اوقات افتتاح سے پہلے بتائے جائیں گے۔"
+
+msgid "Free sugar, BP and health check-up camp"
+msgstr "مفت شوگر، بی پی اور ہیلتھ چیک اپ کیمپ"
+
+msgid "Adults and children"
+msgstr "بالغ اور بچے"
+
+msgid "Chronic care"
+msgstr "پرانی بیماریوں کی دیکھ بھال"
+
+msgid "Diabetes and BP follow-ups"
+msgstr "شوگر اور بی پی کے فالو اپ"
+
+msgid "Two shifts"
+msgstr "دو شفٹیں"
+
+msgid "Morning and evening OPD"
+msgstr "صبح اور شام کی OPD"
+
+msgid "We call you back"
+msgstr "ہم آپ کو کال کریں گے"
+
+msgid "Leave your number online"
+msgstr "اپنا نمبر آن لائن دیں"
+
+msgid "Care for every day"
+msgstr "ہر دن کی دیکھ بھال"
+
+msgid "What we offer"
+msgstr "ہم کیا پیش کرتے ہیں"
+
+msgid "All services"
+msgstr "تمام خدمات"
+
+msgid "Opening-day special"
+msgstr "افتتاح کے دن خاص"
+
+msgid "See camp details"
+msgstr "کیمپ کی تفصیلات دیکھیں"
+
+msgid "Privacy Policy"
+msgstr "رازداری کی پالیسی"
+
+msgid "Last updated:"
+msgstr "آخری تازہ کاری:"
+
+msgid "23 December 2026"
+msgstr "23 دسمبر 2026"
+
+msgid "Ruby Health Care Center respects your privacy. This policy explains how information submitted through this website may be used."
+msgstr "Ruby Health Care Center آپ کی رازداری کا احترام کرتا ہے۔ یہ پالیسی بتاتی ہے کہ اس ویب سائٹ کے ذریعے دی گئی معلومات کیسے استعمال ہو سکتی ہیں۔"
+
+msgid "Information we collect"
+msgstr "ہم کون سی معلومات لیتے ہیں"
+
+msgid "We may collect contact details and information you choose to submit through call-back or enquiry forms, including name, phone number, email address and appointment-related preferences."
+msgstr "کال بیک یا پوچھ گچھ کے فارم کے ذریعے آپ جو رابطے کی تفصیلات اور معلومات دیتے ہیں، ہم وہ لے سکتے ہیں — جیسے نام، فون نمبر، ای میل پتہ اور اپائنٹمنٹ سے متعلق ترجیحات۔"
+
+msgid "How we use information"
+msgstr "ہم معلومات کیسے استعمال کرتے ہیں"
+
+msgid "Information is used to respond to enquiries, manage requested calls or appointments, improve clinic services and meet legal obligations."
+msgstr "معلومات پوچھ گچھ کا جواب دینے، مانگی گئی کالز یا اپائنٹمنٹس سنبھالنے، کلینک کی خدمات بہتر بنانے اور قانونی ذمہ داریاں پوری کرنے کے لیے استعمال ہوتی ہیں۔"
+
+msgid "Retention and deletion"
+msgstr "محفوظ رکھنا اور حذف کرنا"
+
+msgid "Personal information is retained only as long as reasonably necessary for the stated purpose or legal requirement. To request access, correction or deletion, contact info@rubyhealthcarecenter.com."
+msgstr "ذاتی معلومات صرف اتنی مدت رکھی جاتی ہیں جتنی بتائے گئے مقصد یا قانونی ضرورت کے لیے مناسب طور پر ضروری ہو۔ معلومات دیکھنے، درست کرانے یا حذف کرانے کے لیے info@rubyhealthcarecenter.com پر رابطہ کریں۔"
+
+msgid "Security"
+msgstr "حفاظت"
+
+msgid "Reasonable technical and organisational safeguards are used. No internet system is completely secure."
+msgstr "مناسب تکنیکی اور انتظامی حفاظتی اقدامات کیے جاتے ہیں۔ کوئی بھی انٹرنیٹ نظام مکمل طور پر محفوظ نہیں ہوتا۔"
+
+msgid "Clinic services"
+msgstr "کلینک کی خدمات"
+
+msgid "Complete everyday care"
+msgstr "روزمرہ کی مکمل دیکھ بھال"
+
+msgid "Appointments and available services are confirmed by the clinic team."
+msgstr "اپائنٹمنٹس اور دستیاب خدمات کی تصدیق کلینک کی ٹیم کرتی ہے۔"
+
+msgid "Terms of Use"
+msgstr "استعمال کی شرائط"
+
+msgid "By using this website, you agree to use it lawfully and not to disrupt or misuse its content or services."
+msgstr "اس ویب سائٹ کو استعمال کر کے آپ اتفاق کرتے ہیں کہ آپ اسے قانونی طور پر استعمال کریں گے اور اس کے مواد یا خدمات میں خلل نہیں ڈالیں گے یا ان کا غلط استعمال نہیں کریں گے۔"
+
+msgid "Information"
+msgstr "معلومات"
+
+msgid "Website information is provided for general guidance and may change. It does not replace an assessment by a qualified healthcare professional."
+msgstr "ویب سائٹ کی معلومات عام رہنمائی کے لیے ہیں اور بدل سکتی ہیں۔ یہ کسی مستند طبی ماہر کے معائنے کا متبادل نہیں ہیں۔"
+
+msgid "Appointments"
+msgstr "اپائنٹمنٹس"
+
+msgid "Website enquiries do not guarantee an appointment until confirmed by the clinic."
+msgstr "کلینک کی تصدیق سے پہلے ویب سائٹ پر کی گئی پوچھ گچھ اپائنٹمنٹ کی ضمانت نہیں ہے۔"
+
+msgid "Third-party services"
+msgstr "دوسری کمپنیوں کی خدمات"
+
+msgid "Maps, phone, WhatsApp, email and other third-party services are subject to their own terms and privacy policies."
+msgstr "نقشے، فون، WhatsApp، ای میل اور دوسری کمپنیوں کی خدمات پر ان کی اپنی شرائط اور رازداری کی پالیسیاں لاگو ہوتی ہیں۔"
+
+msgid "Opening hours:"
+msgstr "اوقاتِ کار:"
+
+msgid "Call clinic"
+msgstr "کلینک کو کال کریں"
+
+msgid "Gachibowli, Hyderabad"
+msgstr "گچی باؤلی، حیدرآباد"
+
+msgid "Staff area"
+msgstr "عملے کا حصہ"
+
+msgid "Staff login"
+msgstr "عملے کا لاگ ان"
+
+msgid "Primary navigation"
+msgstr "مرکزی مینو"
+
+msgid "Privacy policy"
+msgstr "رازداری کی پالیسی"
+
+msgid "Terms of use"
+msgstr "استعمال کی شرائط"
+
+msgid "Medical disclaimer"
+msgstr "طبی دستبرداری"
+
+msgid "Skip to main content"
+msgstr "مرکزی مواد پر جائیں"
+
+msgid "Not for emergencies. In an emergency call <a href=\"tel:108\">108</a> or <a href=\"tel:112\">112</a>, or go to the nearest hospital."
+msgstr "ایمرجنسی کے لیے نہیں۔ ایمرجنسی میں <a href=\"tel:108\">108</a> یا <a href=\"tel:112\">112</a> پر کال کریں، یا قریبی ہسپتال جائیں۔"
+
+msgid "Online booking opens soon. Until then, <a href=\":contact\">ask us to call you back</a> or walk in during OPD hours."
+msgstr "آن لائن بکنگ جلد شروع ہوگی۔ تب تک <a href=\":contact\">ہم سے کال بیک کی درخواست کریں</a> یا OPD کے اوقات میں سیدھے تشریف لائیں۔"
+
+msgid "All online places are taken for the coming days. You are welcome to walk in during OPD hours, or <a href=\":contact\">ask us to call you back</a>."
+msgstr "آنے والے دنوں کی تمام آن لائن جگہیں بھر گئی ہیں۔ آپ OPD کے اوقات میں سیدھے آ سکتے ہیں، یا <a href=\":contact\">ہم سے کال بیک کی درخواست کریں</a>۔"
+
+msgid "When would you like to come?"
+msgstr "آپ کب آنا چاہیں گے؟"
+
+msgid "You get your token number when you arrive. Patients are seen in token order, so please come at the start of the shift or a little later, not before."
+msgstr "ٹوکن نمبر آپ کو پہنچنے پر ملے گا۔ مریضوں کو ٹوکن کی ترتیب سے دیکھا جاتا ہے، اس لیے شفٹ شروع ہونے پر یا تھوڑی دیر بعد آئیں، پہلے نہیں۔"
+
+msgid "Type of visit"
+msgstr "آمد کی قسم"
+
+msgid "Patient's first name"
+msgstr "مریض کا پہلا نام"
+
+msgid "Surname"
+msgstr "خاندانی نام"
+
+msgid "Mobile number"
+msgstr "موبائل نمبر"
+
+msgid "10-digit Indian mobile. Reception uses it to find your booking."
+msgstr "10 ہندسوں کا ہندوستانی موبائل نمبر۔ ریسیپشن اسی سے آپ کی بکنگ تلاش کرے گا۔"
+
+msgid "Email (optional)"
+msgstr "ای میل (اختیاری)"
+
+msgid "For your confirmation and to find your bookings later. We never email medical details."
+msgstr "تصدیق کے لیے اور بعد میں اپنی بکنگ دیکھنے کے لیے۔ ہم کبھی بھی طبی تفصیلات ای میل نہیں کرتے۔"
+
+msgid "I have read the <a href=\":url\" target=\"_blank\">privacy notice</a> and agree to these details being kept for this booking and my care."
+msgstr "میں نے <a href=\":url\" target=\"_blank\">رازداری کا نوٹس</a> پڑھ لیا ہے اور اس بکنگ اور اپنے علاج کے لیے یہ تفصیلات رکھے جانے پر متفق ہوں۔"
+
+msgid "Book"
+msgstr "بک کریں"
+
+msgid "Already booked? <a href=\":url\">Find my bookings</a>."
+msgstr "پہلے سے بک کیا ہے؟ <a href=\":url\">میری بکنگ دیکھیں</a>۔"
+
+msgid "Enter a 10-digit Indian mobile number."
+msgstr "10 ہندسوں کا ہندوستانی موبائل نمبر درج کریں۔"
+
+msgid "Please choose one of the times shown."
+msgstr "دکھائے گئے اوقات میں سے ایک منتخب کریں۔"
+
+msgid "Please choose a type of visit."
+msgstr "براہ کرم آمد کی قسم منتخب کریں۔"
+
+msgid "Booked. Your reference is @ref. Bookmark this page: it is your private link to change or cancel."
+msgstr "بکنگ ہو گئی۔ آپ کا ریفرنس @ref ہے۔ یہ صفحہ محفوظ کر لیں: تبدیلی یا منسوخی کے لیے یہی آپ کا نجی لنک ہے۔"
+
+msgid "If there are bookings for @email, we have emailed a 6-digit code. It works for 15 minutes. Check your spam folder too."
+msgstr "اگر @email کے لیے بکنگ ہے تو ہم نے 6 ہندسوں کا کوڈ ای میل کیا ہے۔ یہ 15 منٹ تک کام کرے گا۔ اسپام فولڈر بھی دیکھیں۔"
+
+msgid "Code"
+msgstr "کوڈ"
+
+msgid "Show my bookings"
+msgstr "میری بکنگ دکھائیں"
+
+msgid "Use another email"
+msgstr "دوسرا ای میل استعمال کریں"
+
+msgid "Enter the email you gave when booking. We will send you a code to see your bookings."
+msgstr "بکنگ کے وقت دیا گیا ای میل درج کریں۔ بکنگ دیکھنے کے لیے ہم آپ کو ایک کوڈ بھیجیں گے۔"
+
+msgid "Send me a code"
+msgstr "مجھے کوڈ بھیجیں"
+
+msgid "Booked without an email? Use the link on your booking confirmation page, or call the clinic."
+msgstr "ای میل کے بغیر بک کیا؟ بکنگ کی تصدیق والے صفحے کا لنک استعمال کریں، یا کلینک کو کال کریں۔"
+
+msgid "That code is not right, or it has expired."
+msgstr "یہ کوڈ درست نہیں ہے، یا اس کی میعاد ختم ہو گئی ہے۔"
+
+msgid "Too many wrong codes. Please wait 15 minutes and ask for a new code."
+msgstr "بہت بار غلط کوڈ درج کیا گیا۔ 15 منٹ رک کر نیا کوڈ مانگیں۔"
+
+msgid "View, change or cancel"
+msgstr "دیکھیں، تبدیل کریں یا منسوخ کریں"
+
+msgid "View"
+msgstr "دیکھیں"
+
+msgid "Bookings made with @email."
+msgstr "@email سے کی گئی بکنگ۔"
+
+msgid "Reference"
+msgstr "ریفرنس"
+
+msgid "When"
+msgstr "کب"
+
+msgid "Status"
+msgstr "صورتحال"
+
+msgid "No bookings with this email."
+msgstr "اس ای میل سے کوئی بکنگ نہیں ہے۔"
+
+msgid "Done"
+msgstr "ہو گیا"
+
+msgid "This booking can no longer be cancelled. <a href=\":url\">Back to your booking</a>."
+msgstr "یہ بکنگ اب منسوخ نہیں کی جا سکتی۔ <a href=\":url\">اپنی بکنگ پر واپس جائیں</a>۔"
+
+msgid "Cancel booking @ref for @when? The place goes to someone else."
+msgstr "@when کی بکنگ @ref منسوخ کریں؟ یہ جگہ کسی اور کو مل جائے گی۔"
+
+msgid "Yes, cancel my booking"
+msgstr "ہاں، میری بکنگ منسوخ کریں"
+
+msgid "Keep it"
+msgstr "رہنے دیں"
+
+msgid "Your booking is cancelled."
+msgstr "آپ کی بکنگ منسوخ ہو گئی ہے۔"
+
+msgid "This booking cannot be moved online just now. <a href=\":url\">Back to your booking</a>."
+msgstr "یہ بکنگ ابھی آن لائن تبدیل نہیں کی جا سکتی۔ <a href=\":url\">اپنی بکنگ پر واپس جائیں</a>۔"
+
+msgid "Now booked for @when."
+msgstr "اب @when کے لیے بک ہے۔"
+
+msgid "Move to"
+msgstr "اس پر منتقل کریں"
+
+msgid "Move my booking"
+msgstr "میری بکنگ منتقل کریں"
+
+msgid "Keep it as it is"
+msgstr "جیسی ہے ویسی رہنے دیں"
+
+msgid "Your booking is moved."
+msgstr "آپ کی بکنگ منتقل کر دی گئی ہے۔"
+
+msgid "Patient"
+msgstr "مریض"
+
+msgid "Visit"
+msgstr "آمد"
+
+msgid "Come to Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, and give your reference at reception. You get your token number when you arrive."
+msgstr "Ruby Health Care Center، 2-76/7/A، C. Anjaiah Nagar، Gachibowli تشریف لائیں اور ریسیپشن پر اپنا ریفرنس بتائیں۔ پہنچنے پر آپ کو ٹوکن نمبر ملے گا۔"
+
+msgid "Book again"
+msgstr "دوبارہ بک کریں"
+
+msgid "Change day or time"
+msgstr "دن یا وقت تبدیل کریں"
+
+msgid "Cancel booking"
+msgstr "بکنگ منسوخ کریں"
+
+msgid "Your visit today is finished. Thank you for coming."
+msgstr "آج آپ کی آمد مکمل ہو گئی۔ آنے کا شکریہ۔"
+
+msgid "It is your turn now. Please go to the doctor."
+msgstr "اب آپ کی باری ہے۔ براہ کرم ڈاکٹر کے پاس جائیں۔"
+
+msgid "You are with the doctor."
+msgstr "آپ ڈاکٹر کے پاس ہیں۔"
+
+msgid "You are next. Please be at the clinic now."
+msgstr "اگلی باری آپ کی ہے۔ براہ کرم ابھی کلینک میں موجود رہیں۔"
+
+msgid "This page updates by itself. Times are a rough guide; emergencies are seen first. In an emergency call 108 or 112."
+msgstr "یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔ اوقات صرف اندازہ ہیں؛ ایمرجنسی کے مریض پہلے دیکھے جاتے ہیں۔ ایمرجنسی میں 108 یا 112 پر کال کریں۔"
+
+msgid "1 patient is ahead of you. About @min minutes."
+msgid_plural "@count patients are ahead of you. About @min minutes."
+msgstr[0] "آپ سے پہلے 1 مریض ہے۔ تقریباً @min منٹ۔"
+msgstr[1] "آپ سے پہلے @count مریض ہیں۔ تقریباً @min منٹ۔"
+
+msgid "Thank you. Your feedback goes only to the clinic owners."
+msgstr "شکریہ۔ آپ کی رائے صرف کلینک کے مالکان تک جاتی ہے۔"
+
+msgid "Leave a review on Google"
+msgstr "Google پر ریویو دیں"
+
+msgid "This goes only to the clinic owners, not to the doctor or reception, and is never published. Please do not write medical details here; for anything about your health, contact the clinic."
+msgstr "یہ صرف کلینک کے مالکان تک جاتا ہے، ڈاکٹر یا ریسیپشن تک نہیں، اور کبھی شائع نہیں ہوتا۔ یہاں طبی تفصیلات نہ لکھیں؛ اپنی صحت کے بارے میں کچھ بھی ہو تو کلینک سے رابطہ کریں۔"
+
+msgid "How was your visit?"
+msgstr "آپ کی آمد کیسی رہی؟"
+
+msgid "5 · Excellent"
+msgstr "5 · بہترین"
+
+msgid "4 · Good"
+msgstr "4 · اچھی"
+
+msgid "3 · Okay"
+msgstr "3 · ٹھیک"
+
+msgid "2 · Poor"
+msgstr "2 · خراب"
+
+msgid "1 · Very poor"
+msgstr "1 · بہت خراب"
+
+msgid "Anything we should know? (optional)"
+msgstr "کچھ اور بتانا چاہیں گے؟ (اختیاری)"
+
+msgid "Send"
+msgstr "بھیجیں"
+
+msgid "You can also <a href=\":url\" target=\"_blank\" rel=\"noopener\">leave a review on Google</a>."
+msgstr "آپ چاہیں تو <a href=\":url\" target=\"_blank\" rel=\"noopener\">Google پر ریویو</a> بھی دے سکتے ہیں۔"
+
+msgid "Please choose a rating."
+msgstr "براہ کرم ریٹنگ منتخب کریں۔"
+
+msgid "Too many bookings from this connection. Please call the clinic to book."
+msgstr "اس کنکشن سے بہت زیادہ بکنگ ہو چکی ہیں۔ بکنگ کے لیے کلینک کو کال کریں۔"
+
+msgid "Sorry, that shift has just filled up. Please choose another time."
+msgstr "معذرت، وہ شفٹ ابھی ابھی بھر گئی۔ کوئی اور وقت منتخب کریں۔"
+
+msgid "This mobile number already has a booking that day. Use the link in your confirmation to change it."
+msgstr "اس موبائل نمبر کی اس دن پہلے سے بکنگ ہے۔ تبدیلی کے لیے اپنی تصدیق والا لنک استعمال کریں۔"
+
+msgid "This booking can no longer be changed."
+msgstr "یہ بکنگ اب تبدیل نہیں کی جا سکتی۔"
+
+msgid "Sorry, that shift is full. Please choose another time."
+msgstr "معذرت، وہ شفٹ بھر گئی ہے۔ کوئی اور وقت منتخب کریں۔"
+
+msgid "This mobile number already has another booking that day."
+msgstr "اس موبائل نمبر کی اس دن پہلے سے دوسری بکنگ ہے۔"
+
+msgid "Too many codes asked for. Please wait an hour or call the clinic."
+msgstr "بہت زیادہ کوڈ مانگے گئے۔ ایک گھنٹہ انتظار کریں یا کلینک کو کال کریں۔"
+
+msgid "@day, @shift (@start to @end)"
+msgstr "@day، @shift (@start سے @end تک)"
+
+msgid "Evening OPD"
+msgstr "شام کی OPD"
+
+msgid "Morning OPD"
+msgstr "صبح کی OPD"
+
+msgid "@weekday @day @month"
+msgstr "@weekday @day @month"
+
+msgid "Today, @date"
+msgstr "آج، @date"
+
+msgid "Tomorrow, @date"
+msgstr "کل، @date"
+
+msgid "places available"
+msgstr "جگہ دستیاب ہے"
+
+msgid "only 1 left"
+msgid_plural "only @count left"
+msgstr[0] "صرف 1 باقی"
+msgstr[1] "صرف @count باقی"
+
+msgid "Booking is busy just now. Please try again."
+msgstr "بکنگ ابھی مصروف ہے۔ براہ کرم دوبارہ کوشش کریں۔"
+
+msgctxt "Abbreviated weekday"
+msgid "Mon"
+msgstr "پیر"
+
+msgctxt "Abbreviated weekday"
+msgid "Tue"
+msgstr "منگل"
+
+msgctxt "Abbreviated weekday"
+msgid "Wed"
+msgstr "بدھ"
+
+msgctxt "Abbreviated weekday"
+msgid "Thu"
+msgstr "جمعرات"
+
+msgctxt "Abbreviated weekday"
+msgid "Fri"
+msgstr "جمعہ"
+
+msgctxt "Abbreviated weekday"
+msgid "Sat"
+msgstr "ہفتہ"
+
+msgctxt "Abbreviated weekday"
+msgid "Sun"
+msgstr "اتوار"
+
+msgctxt "Abbreviated month name"
+msgid "Jan"
+msgstr "جنوری"
+
+msgctxt "Abbreviated month name"
+msgid "Feb"
+msgstr "فروری"
+
+msgctxt "Abbreviated month name"
+msgid "Mar"
+msgstr "مارچ"
+
+msgctxt "Abbreviated month name"
+msgid "Apr"
+msgstr "اپریل"
+
+msgctxt "Abbreviated month name"
+msgid "May"
+msgstr "مئی"
+
+msgctxt "Abbreviated month name"
+msgid "Jun"
+msgstr "جون"
+
+msgctxt "Abbreviated month name"
+msgid "Jul"
+msgstr "جولائی"
+
+msgctxt "Abbreviated month name"
+msgid "Aug"
+msgstr "اگست"
+
+msgctxt "Abbreviated month name"
+msgid "Sep"
+msgstr "ستمبر"
+
+msgctxt "Abbreviated month name"
+msgid "Oct"
+msgstr "اکتوبر"
+
+msgctxt "Abbreviated month name"
+msgid "Nov"
+msgstr "نومبر"
+
+msgctxt "Abbreviated month name"
+msgid "Dec"
+msgstr "دسمبر"
+
+msgid "General medicine"
+msgstr "جنرل میڈیسن"
+
+msgid "Child consultation"
+msgstr "بچے کا معائنہ"
+
+msgid "Diabetes or BP follow-up"
+msgstr "شوگر یا بی پی کا فالو اپ"
+
+msgid "Health check-up"
+msgstr "ہیلتھ چیک اپ"
+
+msgid "Follow-up visit"
+msgstr "فالو اپ کے لیے آمد"
+
+msgid "Booked"
+msgstr "بک ہے"
+
+msgid "Checked in"
+msgstr "چیک ان ہو گیا"
+
+msgid "Cancelled"
+msgstr "منسوخ"
+
+msgid "Did not come"
+msgstr "نہیں آئے"
+
+msgid "This code is not valid."
+msgstr "یہ کوڈ درست نہیں ہے۔"
+
+msgid "This code is not valid yet."
+msgstr "یہ کوڈ ابھی قابلِ استعمال نہیں ہے۔"
+
+msgid "This code has expired."
+msgstr "اس کوڈ کی میعاد ختم ہو گئی ہے۔"
+
+msgid "This code can only be used at the clinic."
+msgstr "یہ کوڈ صرف کلینک پر استعمال ہو سکتا ہے۔"
+
+msgid "This code is only for online bookings."
+msgstr "یہ کوڈ صرف آن لائن بکنگ کے لیے ہے۔"
+
+msgid "This offer has been fully used."
+msgstr "یہ آفر مکمل طور پر استعمال ہو چکی ہے۔"
+
+msgid "This offer was already used for this mobile number."
+msgstr "اس موبائل نمبر کے لیے یہ آفر پہلے ہی استعمال ہو چکی ہے۔"
+
+msgid "This code is for another patient."
+msgstr "یہ کوڈ کسی دوسرے مریض کے لیے ہے۔"
+
+msgid "You cannot use your own referral code. Share it with a friend."
+msgstr "آپ اپنا ریفرل کوڈ خود استعمال نہیں کر سکتے۔ اسے کسی دوست کو دیں۔"
+
+msgid "Referral codes are for a first visit only."
+msgstr "ریفرل کوڈ صرف پہلی آمد کے لیے ہیں۔"
+
+msgid "₹@amount off"
+msgstr "₹@amount رعایت"
+
+msgid "@percent% off"
+msgstr "@percent% رعایت"
+
+msgid "Health check-up packages are coming soon. You can <a href=\":url\">book a consultation</a> now."
+msgstr "ہیلتھ چیک اپ پیکجز جلد آ رہے ہیں۔ ابھی آپ <a href=\":url\">معائنہ بک کر سکتے ہیں</a>۔"
+
+msgid "Fixed-price check-ups with a doctor consultation. Pay at the clinic. For tests of sugar or cholesterol please come fasting (nothing to eat for 10 to 12 hours; water is fine)."
+msgstr "ڈاکٹر کے معائنے کے ساتھ مقررہ قیمت والی جانچ۔ ادائیگی کلینک پر۔ شوگر یا کولیسٹرول کی جانچ کے لیے خالی پیٹ آئیں (10 سے 12 گھنٹے کچھ نہ کھائیں؛ پانی پی سکتے ہیں)۔"
+
+msgid "Book this package"
+msgstr "یہ پیکج بک کریں"
+
+msgid "@name, ₹@price"
+msgstr "@name، ₹@price"
+
+msgid "Health check-up package"
+msgstr "ہیلتھ چیک اپ پیکج"
+
+msgid "No, a consultation only"
+msgstr "نہیں، صرف معائنہ"
+
+msgid "<a href=\":url\" target=\"_blank\">What each package includes</a>. Pay the package price at the clinic."
+msgstr "<a href=\":url\" target=\"_blank\">ہر پیکج میں کیا شامل ہے</a>۔ پیکج کی قیمت کلینک پر ادا کریں۔"
+
+msgid "Please choose one of the packages shown."
+msgstr "دکھائے گئے پیکجز میں سے ایک منتخب کریں۔"
+
+msgid "@name: pay ₹@price at the clinic. Please come fasting if the package includes sugar or cholesterol tests."
+msgstr "@name: کلینک پر ₹@price ادا کریں۔ اگر پیکج میں شوگر یا کولیسٹرول کی جانچ ہو تو خالی پیٹ آئیں۔"
+
+msgid "@name: ₹@price, paid at the clinic."
+msgstr "@name: ₹@price، ادائیگی کلینک پر۔"
+
+msgid "@name: @off your consultation. Pay ₹@due instead of ₹@fee at the clinic."
+msgstr "@name: آپ کے معائنے پر @off۔ کلینک پر ₹@fee کے بجائے ₹@due ادا کریں۔"
+
+msgid "@left of @max places left."
+msgstr "@max میں سے @left جگہیں باقی ہیں۔"
+
+msgid "Promo code (optional)"
+msgstr "پرومو کوڈ (اختیاری)"
+
+msgid "A valid code replaces the launch offer if it gives more off. Offers do not add up."
+msgstr "اگر درست کوڈ سے زیادہ رعایت ملے تو وہ افتتاحی آفر کی جگہ لاگو ہوگا۔ آفرز آپس میں نہیں جڑتیں۔"
+
+msgid "Offers and promo codes are for consultations. Check-up packages already have their own price."
+msgstr "آفرز اور پرومو کوڈ صرف معائنے کے لیے ہیں۔ چیک اپ پیکجز کی اپنی قیمت پہلے سے طے ہے۔"
+
+msgid "@problem You can leave the code empty and still book."
+msgstr "@problem آپ کوڈ خالی چھوڑ کر بھی بک کر سکتے ہیں۔"
+
+msgid "@name applied: pay ₹@due at the clinic instead of ₹@fee."
+msgstr "@name لاگو ہو گیا: کلینک پر ₹@fee کے بجائے ₹@due ادا کریں۔"
+
+msgid "@name: pay ₹@due at the clinic instead of ₹@fee."
+msgstr "@name: کلینک پر ₹@fee کے بجائے ₹@due ادا کریں۔"
+
+msgid "Offer"
+msgstr "آفر"
+
+msgid "Services"
+msgstr "خدمات"
+
+msgid "Doctors"
+msgstr "ڈاکٹر"
+
+msgid "Health Camp"
+msgstr "ہیلتھ کیمپ"
+
+msgid "Contact"
+msgstr "رابطہ"
+
+msgid "Book online"
+msgstr "آن لائن بک کریں"
+
+msgid "Health packages"
+msgstr "ہیلتھ پیکجز"
+
+msgid "Careers"
+msgstr "ملازمتیں"
+
+msgid "Ruby Health Care Center"
+msgstr "Ruby Health Care Center"
+
+msgid "Our Services"
+msgstr "ہماری خدمات"
+
+msgid "Our Doctors"
+msgstr "ہمارے ڈاکٹر"
+
+msgid "Opening-day Health Camp"
+msgstr "افتتاحی دن کا ہیلتھ کیمپ"
+
+msgid "Contact Us"
+msgstr "ہم سے رابطہ کریں"
+
+msgid "Book a consultation"
+msgstr "معائنہ بک کریں"
+
+msgid "Your booking"
+msgstr "آپ کی بکنگ"
+
+msgid "Cancel your booking"
+msgstr "اپنی بکنگ منسوخ کریں"
+
+msgid "Change your booking"
+msgstr "اپنی بکنگ تبدیل کریں"
+
+msgid "My bookings"
+msgstr "میری بکنگ"
+
+msgid "Health check-up packages"
+msgstr "ہیلتھ چیک اپ پیکجز"
+
+msgid "Your turn"
+msgstr "آپ کی باری"
+
+msgid "Home"
+msgstr "ہوم"
+
+msgid "@name field is required."
+msgstr "@name لازمی ہے۔"
+
+msgid "- Select -"
+msgstr "- منتخب کریں -"
+
+msgid "<p>Leave your number and we will call you back during clinic hours to answer questions or book a consultation.</p>"
+msgstr "<p>اپنا نمبر دیں؛ کلینک کے اوقات میں آپ کے سوالوں کے جواب دینے یا معائنہ بک کرنے کے لیے ہم آپ کو کال کریں گے۔</p>"
+
+msgid "Your name"
+msgstr "آپ کا نام"
+
+msgid "10-digit Indian mobile number, for example 98765 43210."
+msgstr "10 ہندسوں کا ہندوستانی موبائل نمبر، مثلاً 98765 43210۔"
+
+msgid "Please enter a valid 10-digit Indian mobile number."
+msgstr "براہ کرم درست 10 ہندسوں کا ہندوستانی موبائل نمبر درج کریں۔"
+
+msgid "Best time to call"
+msgstr "کال کرنے کا مناسب وقت"
+
+msgid "Morning"
+msgstr "صبح"
+
+msgid "Afternoon"
+msgstr "دوپہر"
+
+msgid "Evening"
+msgstr "شام"
+
+msgid "Any time"
+msgstr "کسی بھی وقت"
+
+msgid "What is it about?"
+msgstr "کس بارے میں؟"
+
+msgid "General consultation"
+msgstr "عام معائنہ"
+
+msgid "Child's consultation (pediatric)"
+msgstr "بچے کا معائنہ (اطفال)"
+
+msgid "Diabetes or blood pressure follow-up"
+msgstr "شوگر یا بلڈ پریشر کا فالو اپ"
+
+msgid "Opening-day health camp"
+msgstr "افتتاحی دن کا ہیلتھ کیمپ"
+
+msgid "Other"
+msgstr "دیگر"
+
+msgid "Anything else we should know? (optional)"
+msgstr "کچھ اور جو ہمیں جاننا چاہیے؟ (اختیاری)"
+
+msgid "Please do not share detailed medical information here. The doctor will discuss it with you in person."
+msgstr "یہاں تفصیلی طبی معلومات نہ لکھیں۔ ڈاکٹر آپ سے خود بات کریں گے۔"
+
+msgid "I agree that Ruby Health Care Center may call or message me on this number about my request, as described in the <a href=\"/privacy-policy\">privacy policy</a>."
+msgstr "میں متفق ہوں کہ <a href=\"/ur/privacy-policy\">رازداری کی پالیسی</a> کے مطابق Ruby Health Care Center میری درخواست کے بارے میں اس نمبر پر کال یا میسج کر سکتا ہے۔"
+
+msgid "Please agree so that we can contact you."
+msgstr "براہ کرم اتفاق کریں تاکہ ہم آپ سے رابطہ کر سکیں۔"
+
+msgid "<p><strong>Thank you, [webform_submission:values:name].</strong> We have received your request and will call you on [webform_submission:values:phone] during clinic hours.</p><p>For anything urgent, please call the clinic or visit us directly. In a medical emergency, call 108 or 112.</p>"
+msgstr "<p><strong>شکریہ، [webform_submission:values:name]۔</strong> آپ کی درخواست مل گئی ہے؛ ہم کلینک کے اوقات میں [webform_submission:values:phone] پر کال کریں گے۔</p><p>کوئی فوری بات ہو تو کلینک کو کال کریں یا سیدھے تشریف لائیں۔ طبی ایمرجنسی میں 108 یا 112 پر کال کریں۔</p>"
+
+msgid "Visit Ruby Health Care Center"
+msgstr "Ruby Health Care Center تشریف لائیں"

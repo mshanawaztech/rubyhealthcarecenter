@@ -135,7 +135,7 @@ final class MyBookingsForm extends FormBase {
         $this->bookings->sendCode($email, $ip);
       }
       catch (\RuntimeException $e) {
-        $this->messenger()->addError($e->getMessage());
+        $this->messenger()->addError($this->bookings->problemText($e));
         $form_state->setRebuild();
         return;
       }
@@ -194,7 +194,7 @@ final class MyBookingsForm extends FormBase {
       $rows[] = [
         $booking->label(),
         $when,
-        Booking::STATUSES[$booking->status()] ?? $booking->status(),
+        Booking::statusLabels()[$booking->status()] ?? $booking->status(),
         [
           'data' => [
             '#type' => 'link',

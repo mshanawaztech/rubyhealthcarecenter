@@ -68,6 +68,37 @@ final class Booking extends ContentEntityBase {
   ];
 
   /**
+   * The statuses in the page's language, same keys as STATUSES.
+   *
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup[]
+   *   Labels by key.
+   */
+  public static function statusLabels(): array {
+    return [
+      'booked' => new TranslatableMarkup('Booked'),
+      'checked_in' => new TranslatableMarkup('Checked in'),
+      'cancelled' => new TranslatableMarkup('Cancelled'),
+      'no_show' => new TranslatableMarkup('Did not come'),
+    ];
+  }
+
+  /**
+   * The visit types in the page's language, same keys as VISIT_TYPES.
+   *
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup[]
+   *   Labels by key.
+   */
+  public static function visitTypeLabels(): array {
+    return [
+      'general' => new TranslatableMarkup('General medicine'),
+      'pediatric' => new TranslatableMarkup('Child consultation'),
+      'chronic' => new TranslatableMarkup('Diabetes or BP follow-up'),
+      'checkup' => new TranslatableMarkup('Health check-up'),
+      'follow_up' => new TranslatableMarkup('Follow-up visit'),
+    ];
+  }
+
+  /**
    * Whether reception booked it for a caller.
    */
   public function isPhone(): bool {

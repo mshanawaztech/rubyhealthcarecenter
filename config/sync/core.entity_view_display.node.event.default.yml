@@ -10,6 +10,7 @@ dependencies:
   module:
     - datetime
     - text
+    - user
 id: node.event.default
 targetEntityType: node
 bundle: event
@@ -39,4 +40,5 @@ content:
     weight: 0
     region: content
 hidden:
+  langcode: true
   links: true

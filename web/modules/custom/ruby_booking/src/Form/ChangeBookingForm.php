@@ -110,7 +110,7 @@ final class ChangeBookingForm extends FormBase {
       $this->bookings->change($booking, $date, $shift);
     }
     catch (\RuntimeException $e) {
-      $this->messenger()->addError($e->getMessage());
+      $this->messenger()->addError($this->bookings->problemText($e));
       $form_state->setRebuild();
       return;
     }

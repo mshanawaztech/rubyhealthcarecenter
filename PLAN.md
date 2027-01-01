@@ -2,7 +2,7 @@
 
 > End-to-end plan for taking Ruby Health Care Center (OPD clinic, Gachibowli, Hyderabad) from a launch website to a patient portal, a mobile app and a marketing engine for online bookings.
 >
-> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.17.0` (1 Jan 2027): 10 of the 12 care and growth items are live. Next: Release 3 (two-step login, Telugu/Hindi/Urdu). See §5.1b and §14.
+> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.18.0` (1 Jan 2027): 11 of the 12 care and growth items are live; `v2.19.0` (Telugu, Hindi and Urdu website) is releasing. See §5.1b and §14.
 
 ---
 
@@ -156,6 +156,8 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.15.0` | Payroll handoff (Zoho Payroll export), filed emails on patient pages, uptime alerts, weekly encrypted off-server backup by email |
 | `v2.16.0` (1 Jan 2027) | Items 1, 2, 3, 5, 9, 10 and 12 of §5.1b |
 | `v2.17.0` (1 Jan 2027) | Items 6, 7 and 8 of §5.1b |
+| `v2.18.0` (1 Jan 2027) | Item 11 of §5.1b: two-step staff login |
+| `v2.19.0` (releasing) | Item 4 of §5.1b: Telugu, Hindi and Urdu website |
 
 
 
@@ -202,14 +204,14 @@ Twelve additions to bring patients back, grow bookings and show whether the clin
 | 1 | Email reminders: booking (day before) and doctor follow-up (2 days before, skipped if already booked) | v2.16.0 | `ruby_engage` | ✅ Live |
 | 2 | Live "your turn" link: place in queue and minutes, no names, 36-hour link; emailed on joining, WhatsApp button at reception | v2.16.0 | `ruby_engage` | ✅ Live |
 | 3 | Google review request in the after-visit email | v2.16.0 | `ruby_engage` | ✅ Live (needs the review URL in settings) |
-| 4 | Telugu, Hindi and Urdu website | Release 3 | to decide | ⏳ Planned |
+| 4 | Telugu, Hindi and Urdu website at `/te`, `/hi`, `/ur` (Urdu right to left): public pages, booking, packages, call-back form, services and camp; emails, Ask Ruby answers and staff screens stay English | v2.19.0 | core language modules; `ruby_site/translations/*.po` | 🔨 Releasing |
 | 5 | Referral codes: friend gets ₹50 off a first visit; referrer gets a THANKS code (₹50, 90 days, their mobile only) | v2.16.0 | `ruby_promotions` | ✅ Live |
 | 6 | BP and sugar tracker: BP chart from visit vitals, sugar and HbA1c readings, regular check-up plan with recall and "HbA1c due" at reception | v2.17.0 | `ruby_care` | ✅ Live |
 | 7 | Children's vaccination card (IAP ACVIP 2023 schedule) with due, overdue and given doses, and parent reminders 3 days ahead | v2.17.0 | `ruby_care` | ✅ Live |
 | 8 | Health check-up packages: public page, bookable online, price fixed at booking | v2.17.0 | `ruby_care` | ✅ Live |
 | 9 | Profit and break-even dashboard: collected, salaries, expenses, profit, patients a day needed | v2.16.0 | `ruby_finance` | ✅ Live |
 | 10 | Expense log with remove and restore | v2.16.0 | `ruby_finance` | ✅ Live |
-| 11 | Two-step staff login: authenticator app, 10 backup codes, trusted computer for 30 days; required for administrator, doctor and auditor roles after 5 grace sign-ins | v2.18.0 | contrib `tfa` 1.13 + `key`, `encrypt`, `real_aes`; key check in `ruby_site` | 🔨 Releasing |
+| 11 | Two-step staff login: authenticator app, 10 backup codes, trusted computer for 30 days; required for administrator, doctor and auditor roles after 5 grace sign-ins | v2.18.0 | contrib `tfa` 1.13 + `key`, `encrypt`, `real_aes`; key check in `ruby_site` | ✅ Live |
 | 12 | Private feedback page for every visit, admin feedback list | v2.16.0 | `ruby_engage` | ✅ Live |
 
 **Rules for these items**
@@ -220,7 +222,7 @@ Twelve additions to bring patients back, grow bookings and show whether the clin
 - Packages: the doctor sets contents and prices; offers and promo codes don't apply to packages; the price on the day of booking is kept.
 - Reminders use the existing switch and time in *Reminders and feedback* settings.
 - Everything can be removed and restored (soft delete); nothing is deleted for good from the screens.
-- Translations (item 4): drafted, then reviewed by a native speaker before any page goes live, especially medical wording; Urdu pages right to left.
+- Translations (item 4): the `.po` files in `web/modules/custom/ruby_site/translations/` are the source of truth and are imported on every deploy (edits in the site UI are overwritten). `TranslationsTest` fails if a public string lacks any of the three languages, a placeholder or HTML tag changes, or a file will not import. Legal pages say the English version applies. The clinic name, address, doctors' names, offer names typed by staff, emails and Ask Ruby answers stay English. Ruby, Malan and the doctor read the wording on staging; corrections go into the `.po` files.
 - Two-step login (item 11): required for the administrator, doctor and auditor roles (5 sign-ins of grace to set it up); authenticator-app codes (no SMS until DLT); 10 backup codes; "trust this computer" for 30 days; an administrator resets a lost phone (logged); the encryption key is a file outside the website and git on each site (`~/rhc-*/keys/tfa.key`).
 
 ### 5.2 Technical approach
@@ -441,11 +443,14 @@ For a complete clickable review of the public website and Phase 2 operational ro
 
 _Update this section at the end of every working session, so work can continue from any computer._
 
-**As of 1 Jan 2027 (end of day)**
-- **Production:** tag `v2.17.0`, deployed and checked (`/health-packages` shows "coming soon" until the doctor adds packages). All work is merged into `main`; no open branches.
+**As of 1 Jan 2027 (night)**
+- **Production:** tag `v2.18.0`: two-step login is on, and your account is set up with recovery codes.
+- **Open branch:** `feature/languages` (v2.19.0, item 4): Telugu, Hindi and Urdu public site, 266 strings per language; services and camp translated by deploy hook `ruby_site_deploy_10003`; setup in `scripts/languages-setup-local.php`.
 - **Next steps:**
-  1. On production: doctor adds the check-up packages (contents and prices), check-up plans for diabetes and BP patients, and vaccination cards. No sample data on production.
-  2. Paste the Google review link in *Reminders and feedback* settings once the Business Profile is live.
-  3. Update the staff and technical runbooks for v2.16 and v2.17.
-  4. Start Release 3: two-step staff login (item 11), then Telugu/Hindi/Urdu (item 4).
-- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md); start from `main`.
+  1. Finish v2.19.0: tests, phpcs, push, merge, check `/te`, `/hi`, `/ur` on staging, tag.
+  2. Ruby, Malan and the doctor read the three languages on staging; wording fixes go into the `.po` files.
+  3. Ruby and Malan set up two-step login; doctors when their accounts exist.
+  4. On production: packages, check-up plans, vaccination cards; Google review link when the Business Profile is live.
+  5. Small fix: full config sync path on production (status report error).
+- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md). A new computer makes its own local `keys/tfa.key` (technical runbook, Two-step login); never copy a server key.
+- **All 12 care and growth items are built** once v2.19.0 is tagged.

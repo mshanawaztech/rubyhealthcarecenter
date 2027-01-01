@@ -1,50 +1,50 @@
 <section class="ruby-hero">
   <div class="ruby-hero__inner ruby-wrap">
     <div>
-      <span class="ruby-tag">General medicine and pediatric OPD</span>
-      <h1>Care that fits your day, right here in Gachibowli</h1>
-      <p>Consultations for adults and children, diabetes and blood pressure follow-ups, and preventive health check-ups, in morning and evening shifts.</p>
+      <span class="ruby-tag">{{ 'General medicine and pediatric OPD'|t }}</span>
+      <h1>{{ 'Care that fits your day, right here in Gachibowli'|t }}</h1>
+      <p>{{ 'Consultations for adults and children, diabetes and blood pressure follow-ups, and preventive health check-ups, in morning and evening shifts.'|t }}</p>
       <div class="ruby-actions">
         {% if booking_open %}
-        <a class="button" href="/book">Book a visit</a>
-        <a class="button button--secondary" href="/contact#callback">Request a call back</a>
+        <a class="button" href="{{ path('ruby_booking.book') }}">{{ 'Book a visit'|t }}</a>
+        <a class="button button--secondary" href="{{ path('ruby_site.contact') }}#callback">{{ 'Request a call back'|t }}</a>
         {% else %}
-        <a class="button" href="/contact#callback">Request a call back</a>
-        <a class="button button--secondary" href="/services">Our services</a>
+        <a class="button" href="{{ path('ruby_site.contact') }}#callback">{{ 'Request a call back'|t }}</a>
+        <a class="button button--secondary" href="{{ path('ruby_site.services') }}">{{ 'Our services'|t }}</a>
         {% endif %}
       </div>
     </div>
-    <aside class="ruby-hero-card" aria-label="Clinic details">
+    <aside class="ruby-hero-card" aria-label="{{ 'Clinic details'|t }}">
       <h2>Ruby Health Care Center</h2>
       <dl>
-        <div><dt>Address</dt><dd><address>{{ address }}</address></dd></div>
-        <div><dt>Timings</dt><dd>{% if opening_hours %}{{ opening_hours|nl2br }}{% else %}Morning and evening OPD. Exact hours announced before opening.{% endif %}<span class="ruby-live-wait" data-ruby-wait="/queue/status.json" role="status" hidden></span></dd></div>
-        <div><dt>Opening day</dt><dd>Free sugar, BP and health check-up camp</dd></div>
+        <div><dt>{{ 'Address'|t }}</dt><dd><address>{{ address }}</address></dd></div>
+        <div><dt>{{ 'Timings'|t }}</dt><dd>{% if opening_hours %}{{ opening_hours|nl2br }}{% else %}{{ 'Morning and evening OPD. Exact hours announced before opening.'|t }}{% endif %}<span class="ruby-live-wait" data-ruby-wait="/queue/status.json" role="status" hidden></span></dd></div>
+        <div><dt>{{ 'Opening day'|t }}</dt><dd>{{ 'Free sugar, BP and health check-up camp'|t }}</dd></div>
       </dl>
       {% if booking_open %}
-      <a class="button" href="/book">Book a visit</a>
+      <a class="button" href="{{ path('ruby_booking.book') }}">{{ 'Book a visit'|t }}</a>
       {% else %}
-      <a class="button" href="/contact#callback">Request a call back</a>
+      <a class="button" href="{{ path('ruby_site.contact') }}#callback">{{ 'Request a call back'|t }}</a>
       {% endif %}
     </aside>
   </div>
 </section>
 
 <div class="ruby-trust" role="list">
-  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Adults and children</b>General medicine and pediatric OPD</span></div>
-  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><b>Chronic care</b>Diabetes and BP follow-ups</span></div>
-  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Two shifts</b>Morning and evening OPD</span></div>
-  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>We call you back</b>Leave your number online</span></div>
+  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>{{ 'Adults and children'|t }}</b>{{ 'General medicine and pediatric OPD'|t }}</span></div>
+  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><b>{{ 'Chronic care'|t }}</b>{{ 'Diabetes and BP follow-ups'|t }}</span></div>
+  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>{{ 'Two shifts'|t }}</b>{{ 'Morning and evening OPD'|t }}</span></div>
+  <div role="listitem"><span class="ruby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>{{ 'We call you back'|t }}</b>{{ 'Leave your number online'|t }}</span></div>
 </div>
 
 <section class="ruby-section">
   <div class="ruby-wrap">
     <div class="ruby-section__head">
       <div>
-        <p class="ruby-eyebrow">Care for every day</p>
-        <h2>What we offer</h2>
+        <p class="ruby-eyebrow">{{ 'Care for every day'|t }}</p>
+        <h2>{{ 'What we offer'|t }}</h2>
       </div>
-      <a class="button button--secondary" href="/services">All services</a>
+      <a class="button button--secondary" href="{{ path('ruby_site.services') }}">{{ 'All services'|t }}</a>
     </div>
   </div>
   <div class="ruby-listing ruby-listing--grid" style="padding:0">
@@ -55,9 +55,9 @@
 <div class="ruby-camp-banner-wrap">
   <section class="ruby-camp-banner">
     <div>
-      <p class="ruby-eyebrow">Opening-day special</p>
-      <h2>Free sugar, BP and health check-up camp</h2>
+      <p class="ruby-eyebrow">{{ 'Opening-day special'|t }}</p>
+      <h2>{{ 'Free sugar, BP and health check-up camp'|t }}</h2>
     </div>
-    <a class="button" href="/opening-day-health-camp">See camp details</a>
+    <a class="button" href="{{ path('ruby_site.health_camp') }}">{{ 'See camp details'|t }}</a>
   </section>
 </div>

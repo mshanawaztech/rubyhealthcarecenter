@@ -278,4 +278,20 @@ final class BookingManagerTest extends KernelTestBase {
     return array_values(array_filter($all, fn($mail) => ($mail['key'] ?? '') === $key));
   }
 
+  /**
+   * Labels shown to patients match the stored keys; slot labels read well.
+   */
+  public function testLabels(): void {
+    $this->assertSame(array_keys(Booking::VISIT_TYPES), array_keys(Booking::visitTypeLabels()));
+    $this->assertSame(array_keys(Booking::STATUSES), array_keys(Booking::statusLabels()));
+    foreach (Booking::VISIT_TYPES as $key => $label) {
+      $this->assertSame($label, (string) Booking::visitTypeLabels()[$key], 'English text is unchanged.');
+    }
+    $bookings = $this->container->get('ruby_booking.manager');
+    $today = $this->container->get('ruby_queue.manager')->today();
+    $label = $bookings->slotLabel($today, 'morning');
+    $this->assertStringStartsWith('Today, ', $label);
+    $this->assertMatchesRegularExpression('/^Today, (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \\d{1,2} [A-Z][a-z]{2}, Morning OPD \\(\\d{1,2}:\\d{2} (AM|PM) to \\d{1,2}:\\d{2} (AM|PM)\\)$/', $label);
+  }
+
 }

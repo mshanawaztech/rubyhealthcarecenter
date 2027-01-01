@@ -70,7 +70,7 @@ function _ruby_promotions_booking_validate(array &$form, FormStateInterface $for
   }
   $promotions = \Drupal::service('ruby_promotions.manager');
   $promotion = $promotions->byCode($code);
-  $problem = $promotion ? $promotions->problem($promotion, 'online', (string) $form_state->getValue('mobile')) : 'This code is not valid.';
+  $problem = $promotion ? $promotions->problem($promotion, 'online', (string) $form_state->getValue('mobile')) : (string) t('This code is not valid.');
   if ($problem !== NULL) {
     $form_state->setErrorByName('promo_code', t('@problem You can leave the code empty and still book.', ['@problem' => $problem]));
     return;
@@ -218,7 +218,7 @@ function _ruby_promotions_payment_validate(array &$form, FormStateInterface $for
   $visit = \Drupal::entityTypeManager()->getStorage('ruby_visit')->load($form_state->get('visit_id'));
   $mobile = $visit instanceof Visit ? (string) ($visit->patient()?->get('mobile')->value ?? '') : '';
   $promotion = $promotions->byCode($code);
-  $problem = $promotion ? $promotions->problem($promotion, 'desk', $mobile) : 'This code is not valid.';
+  $problem = $promotion ? $promotions->problem($promotion, 'desk', $mobile) : (string) t('This code is not valid.');
   if ($problem !== NULL) {
     $form_state->setErrorByName('promo_code', t('@problem', ['@problem' => $problem]));
     return;

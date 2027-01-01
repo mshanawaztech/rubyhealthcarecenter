@@ -1,6 +1,7 @@
 <article class="ruby-legal">
-<h1>Medical Disclaimer</h1>
-<p>Information on this website is educational and is not a substitute for personal medical advice, diagnosis or treatment.</p>
-<p>Always consult a registered medical professional regarding a medical condition or before changing treatment. In an emergency, seek immediate local emergency care.</p>
-<p>Descriptions of services do not guarantee outcomes or availability.</p>
+<h1>{{ 'Medical Disclaimer'|t }}</h1>
+{% if translated %}<p class="ruby-legal__note">{{ 'This is a translation for your convenience. If it differs from the English version, the English version applies.'|t }}</p>{% endif %}
+<p>{{ 'Information on this website is educational and is not a substitute for personal medical advice, diagnosis or treatment.'|t }}</p>
+<p>{{ 'Always consult a registered medical professional regarding a medical condition or before changing treatment. In an emergency, seek immediate local emergency care.'|t }}</p>
+<p>{{ 'Descriptions of services do not guarantee outcomes or availability.'|t }}</p>
 </article>

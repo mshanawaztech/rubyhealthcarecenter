@@ -15,6 +15,7 @@ dependencies:
   module:
     - image
     - text
+    - user
 id: node.doctor.default
 targetEntityType: node
 bundle: doctor
@@ -76,4 +77,5 @@ content:
     region: content
 hidden:
   field_details_verified: true
+  langcode: true
   links: true

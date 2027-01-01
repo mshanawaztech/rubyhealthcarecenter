@@ -15,6 +15,7 @@ dependencies:
     - node.type.doctor
   module:
     - image
+    - user
 id: node.doctor.card
 targetEntityType: node
 bundle: doctor
@@ -62,4 +63,5 @@ hidden:
   body: true
   field_details_verified: true
   field_registration_number: true
+  langcode: true
   links: true
