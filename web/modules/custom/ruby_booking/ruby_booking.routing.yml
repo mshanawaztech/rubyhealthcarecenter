@@ -56,7 +56,7 @@ ruby_booking.reception:
   path: '/reception/bookings'
   defaults:
     _controller: '\Drupal\ruby_booking\Controller\ReceptionBookingsController::list'
-    _title: 'Online bookings'
+    _title: 'Bookings'
   requirements:
     _permission: 'access reception desk'
   options:

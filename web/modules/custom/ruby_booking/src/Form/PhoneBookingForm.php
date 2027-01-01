@@ -88,7 +88,7 @@ final class PhoneBookingForm extends FormBase {
 
     $done = $this->entityTypeManager->getStorage('ruby_booking')->load((int) $query->get('done'));
     if ($done instanceof Booking && $done->isPhone()) {
-      $form['done'] = $this->confirmation($done);
+      $form['done'] = $this->confirmation($done) + ['#weight' => -100];
     }
     $form['today'] = ['#markup' => '<p>' . $this->todayLine() . '</p>'];
 
@@ -270,7 +270,8 @@ final class PhoneBookingForm extends FormBase {
    * People to call back, from other modules (follow-ups due).
    */
   private function calls(): array {
-    $build = [];
+    // Below the Book button.
+    $build = ['#weight' => 200];
     foreach ($this->moduleHandler->invokeAll('ruby_booking_phone_calls') as $key => $section) {
       $build[$key] = $section;
     }
