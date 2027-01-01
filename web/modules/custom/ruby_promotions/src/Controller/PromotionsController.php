@@ -54,6 +54,15 @@ final class PromotionsController extends ControllerBase {
       '#markup' => '<p>' . $this->t('An offer without a code applies by itself to online bookings. Promo codes are typed by the patient when booking online, or by reception when recording a payment. Offers never add up: the patient gets the one that gives most off.') . '</p>',
     ];
     $build['current'] = $this->table($this->promotions->all(), FALSE);
+    $referrals = $this->promotions->referralStats();
+    $build['referrals'] = [
+      '#markup' => '<p>' . $this->t("Friend referrals: every patient seen gets their own code in the after-visit email (₹@amount off a friend's first visit, and a ₹@amount thank-you code for them). So far @codes codes given, @friends used by friends, @thanks thank-you codes sent.", [
+        '@amount' => PromotionManager::REFERRAL_AMOUNT,
+        '@codes' => $referrals['codes'],
+        '@friends' => $referrals['friends'],
+        '@thanks' => $referrals['thanks'],
+      ]) . '</p>',
+    ];
     $removed = $this->promotions->all(TRUE);
     if ($removed) {
       $build['removed_title'] = ['#markup' => '<h2>' . $this->t('Removed (can be restored)') . '</h2>'];

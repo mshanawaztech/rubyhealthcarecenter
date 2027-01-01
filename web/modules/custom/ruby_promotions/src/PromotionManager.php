@@ -8,6 +8,7 @@ use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Lock\LockBackendInterface;
+use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\ruby_booking\Entity\Booking;
 use Drupal\ruby_payments\PaymentManager;
@@ -25,6 +26,16 @@ use Drupal\ruby_queue\Entity\Visit;
 final class PromotionManager {
 
   /**
+   * Rupees off for a friend's first visit, and for the referrer's thank-you.
+   */
+  public const REFERRAL_AMOUNT = 50;
+
+  /**
+   * Days a referral thank-you code lasts.
+   */
+  public const THANKS_DAYS = 90;
+
+  /**
    * Constructs the manager.
    */
   public function __construct(
@@ -33,6 +44,7 @@ final class PromotionManager {
     private readonly TimeInterface $time,
     private readonly LockBackendInterface $lock,
     private readonly AccountInterface $currentUser,
+    private readonly ?MailManagerInterface $mailManager = NULL,
   ) {}
 
   /**
@@ -109,6 +121,19 @@ final class PromotionManager {
     if ($mobile !== '' && $promotion->get('once_per_patient')->value && $this->usedBy($promotion, $mobile)) {
       return 'This offer was already used for this mobile number.';
     }
+    $only = (string) $promotion->get('only_mobile')->value;
+    if ($only !== '' && $mobile !== '' && $mobile !== $only) {
+      return 'This code is for another patient.';
+    }
+    $referrer = (string) $promotion->get('referrer_mobile')->value;
+    if ($referrer !== '' && $mobile !== '') {
+      if ($mobile === $referrer) {
+        return 'You cannot use your own referral code. Share it with a friend.';
+      }
+      if ($this->isKnownPatient($mobile)) {
+        return 'Referral codes are for a first visit only.';
+      }
+    }
     return NULL;
   }
 
@@ -162,6 +187,9 @@ final class PromotionManager {
         'created_by' => $this->currentUser->id() ?: NULL,
       ]);
       $use->save();
+      if ((string) $promotion->get('referrer_mobile')->value !== '') {
+        $this->thankReferrer($promotion);
+      }
       return $use;
     }
     finally {
@@ -242,7 +270,27 @@ final class PromotionManager {
   public function all(bool $removed = FALSE): array {
     $query = $this->storage('ruby_promotion')->getQuery()->accessCheck(FALSE)->sort('id', 'DESC');
     $removed ? $query->exists('removed') : $query->notExists('removed');
+    // Each patient's referral and thank-you codes are counted, not listed.
+    $query->notExists('referrer_mobile')->notExists('only_mobile');
     return $this->storage('ruby_promotion')->loadMultiple($query->execute());
+  }
+
+  /**
+   * Referral figures: codes given to patients, used by friends, thank-yous.
+   *
+   * @return array{codes: int, friends: int, thanks: int}
+   *   The counts.
+   */
+  public function referralStats(): array {
+    $promotions = $this->storage('ruby_promotion');
+    $codes = $promotions->getQuery()->accessCheck(FALSE)->exists('referrer_mobile')->execute();
+    $thanks = (int) $promotions->getQuery()->accessCheck(FALSE)->exists('only_mobile')->count()->execute();
+    $friends = $codes ? (int) $this->storage('ruby_promotion_use')->getQuery()->accessCheck(FALSE)
+      ->condition('promotion', array_values($codes), 'IN')
+      ->notExists('released')
+      ->count()
+      ->execute() : 0;
+    return ['codes' => count($codes), 'friends' => $friends, 'thanks' => $thanks];
   }
 
   /**
@@ -266,6 +314,93 @@ final class PromotionManager {
       'once_per_patient' => TRUE,
       'active' => TRUE,
     ])->save();
+  }
+
+  /**
+   * A patient's own referral code, made the first time it is needed.
+   */
+  public function referralCodeFor(string $mobile): ?Promotion {
+    $mobile = Patient::normaliseMobile($mobile);
+    if (!preg_match('/^[6-9]\d{9}$/', $mobile)) {
+      return NULL;
+    }
+    $found = $this->storage('ruby_promotion')->loadByProperties(['referrer_mobile' => $mobile]);
+    foreach ($found as $promotion) {
+      if ($promotion instanceof Promotion && !$promotion->isRemoved()) {
+        return $promotion;
+      }
+    }
+    /** @var \Drupal\ruby_promotions\Entity\Promotion $promotion */
+    $promotion = $this->storage('ruby_promotion')->create([
+      'label' => 'Friend referral',
+      'code' => $this->newCode('RUBY'),
+      'kind' => 'amount',
+      'value' => self::REFERRAL_AMOUNT,
+      'channel' => 'both',
+      'max_uses' => 0,
+      'once_per_patient' => TRUE,
+      'referrer_mobile' => $mobile,
+      'active' => TRUE,
+    ]);
+    $promotion->save();
+    return $promotion;
+  }
+
+  /**
+   * A one-time thank-you code for the patient whose referral was used.
+   */
+  private function thankReferrer(Promotion $referral): void {
+    $mobile = (string) $referral->get('referrer_mobile')->value;
+    /** @var \Drupal\ruby_promotions\Entity\Promotion $thanks */
+    $thanks = $this->storage('ruby_promotion')->create([
+      'label' => 'Referral thank-you',
+      'code' => $this->newCode('THANKS'),
+      'kind' => 'amount',
+      'value' => self::REFERRAL_AMOUNT,
+      'channel' => 'both',
+      'max_uses' => 1,
+      'once_per_patient' => TRUE,
+      'only_mobile' => $mobile,
+      'expires' => $this->time->getRequestTime() + self::THANKS_DAYS * 86400,
+      'active' => TRUE,
+    ]);
+    $thanks->save();
+    $email = '';
+    foreach ($this->storage('ruby_patient')->loadByProperties(['mobile' => $mobile]) as $patient) {
+      $email = (string) $patient->get('email')->value ?: $email;
+    }
+    if ($email !== '' && $this->mailManager) {
+      $this->mailManager->mail('ruby_promotions', 'referral_thanks', $email, 'en', [
+        'code' => $thanks->code(),
+        'amount' => self::REFERRAL_AMOUNT,
+        'days' => self::THANKS_DAYS,
+      ]);
+    }
+  }
+
+  /**
+   * Whether this mobile has already been seen at the clinic.
+   */
+  private function isKnownPatient(string $mobile): bool {
+    $patients = $this->storage('ruby_patient')->getQuery()->accessCheck(FALSE)->condition('mobile', $mobile)->execute();
+    if (!$patients) {
+      return FALSE;
+    }
+    return (bool) $this->storage('ruby_visit')->getQuery()->accessCheck(FALSE)
+      ->condition('patient', array_values($patients), 'IN')
+      ->condition('status', 'completed')
+      ->count()
+      ->execute();
+  }
+
+  /**
+   * A new unused code such as RUBY7KQ2.
+   */
+  private function newCode(string $prefix): string {
+    do {
+      $code = $prefix . substr(str_replace(['0', 'O', '1', 'I', 'L'], '', strtoupper(bin2hex(random_bytes(6)))), 0, 5);
+    } while (strlen($code) < strlen($prefix) + 4 || $this->byCode($code));
+    return $code;
   }
 
   /**

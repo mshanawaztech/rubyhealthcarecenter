@@ -1,0 +1,6 @@
+ruby_finance.dashboard:
+  title: 'Profit and expenses'
+  description: 'Monthly collections, salaries and expenses, profit, and patients a day needed to break even.'
+  route_name: ruby_finance.dashboard
+  parent: system.admin
+  weight: 35

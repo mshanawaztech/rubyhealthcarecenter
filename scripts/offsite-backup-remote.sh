@@ -27,7 +27,7 @@ if [ -n "$FILES" ] && [ -f "$FILES" ] && [ $(( $(stat -c %s "$DB") + $(stat -c %
   tar -rf "$IN" -C "$(dirname "$FILES")" "$(basename "$FILES")"
   NOTE="database and uploaded files"
 fi
-OUT="$IN.p7m"
+OUT="$IN.enc"
 "${PHP_BIN:-php}" -r '
 $ok = openssl_pkcs7_encrypt($argv[1], $argv[2], file_get_contents($argv[3]), [], PKCS7_BINARY, OPENSSL_CIPHER_AES_256_CBC);
 exit($ok ? 0 : 1);' "$IN" "$OUT" "$KEY" || { echo "Encryption failed: nothing sent." >&2; exit 1; }
@@ -52,10 +52,10 @@ $mail->send([
   'subject' => 'Weekly encrypted backup ' . getenv('STAMP') . ($big ? ' - NOT ATTACHED (too big)' : ''),
   'body' => $big
     ? 'This week the encrypted backup was over 25 MB, so it is not attached. It stays on the server in the backups folder.'
-    : 'Attached: the encrypted weekly backup (' . $note . ') of rubyhealthcarecenter.com. Only the private key kept on the owner\'s Mac can open it. Keep this email; older ones can be deleted after a few months.',
+    : 'Attached: the encrypted weekly backup (' . $note . ') of rubyhealthcarecenter.com. Only the private key kept on the owner\'s Mac can open it (see the runbook: openssl smime -decrypt). Keep this email; older ones can be deleted after a few months.',
   'attachments' => $big ? [] : [[
     'filename' => basename($file),
-    'type' => 'application/pkcs7-mime',
+    'type' => 'application/octet-stream',
     'contents' => file_get_contents($file),
   ],
   ],

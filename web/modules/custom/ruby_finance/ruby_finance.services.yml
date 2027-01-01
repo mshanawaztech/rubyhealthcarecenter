@@ -1,0 +1,4 @@
+services:
+  ruby_finance.finance:
+    class: Drupal\ruby_finance\Finance
+    arguments: ['@entity_type.manager', '@ruby_queue.manager', '@current_user', '@datetime.time', '@?ruby_payroll.manager']

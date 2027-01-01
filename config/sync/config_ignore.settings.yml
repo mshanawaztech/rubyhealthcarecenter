@@ -6,6 +6,7 @@ ignored_config_entities:
   - ruby_booking.settings
   - ruby_careers.settings
   - ruby_clinic.settings
+  - ruby_engage.settings
   - ruby_mail.settings
   - ruby_payments.settings
   - ruby_queue.settings

@@ -40,6 +40,8 @@ module:
   ruby_booking: 0
   ruby_careers: 0
   ruby_clinic: 0
+  ruby_engage: 0
+  ruby_finance: 0
   ruby_mail: 0
   ruby_payments: 0
   ruby_payroll: 0

@@ -25,3 +25,19 @@ function ruby_promotions_install(bool $is_syncing): void {
     $role->grantPermission('manage promotions')->save();
   }
 }
+
+/**
+ * Adds referral codes: whose code it is, and thank-you codes for one patient.
+ */
+function ruby_promotions_update_10001(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $fields = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('ruby_promotion');
+  $added = [];
+  foreach (['referrer_mobile', 'only_mobile'] as $name) {
+    if (!$manager->getFieldStorageDefinition($name, 'ruby_promotion')) {
+      $manager->installFieldStorageDefinition($name, 'ruby_promotion', 'ruby_promotions', $fields[$name]);
+      $added[] = $name;
+    }
+  }
+  return $added ? 'Added offer fields: ' . implode(', ', $added) . '.' : 'Offer fields already present.';
+}

@@ -1,0 +1,8 @@
+name: Ruby Finance
+type: module
+description: 'Clinic money at a glance: an expense log (rent, supplies, utilities), and a monthly profit and break-even dashboard from collections, payroll and expenses.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:user
+  - ruby_queue:ruby_queue

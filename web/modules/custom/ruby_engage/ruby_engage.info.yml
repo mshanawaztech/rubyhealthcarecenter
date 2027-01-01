@@ -1,0 +1,8 @@
+name: Ruby Engage
+type: module
+description: 'Keeps patients coming back: booking and follow-up reminders by email, a live "your turn" link, and one email after the visit for private feedback and a Google review.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - ruby_queue:ruby_queue
+  - ruby_booking:ruby_booking

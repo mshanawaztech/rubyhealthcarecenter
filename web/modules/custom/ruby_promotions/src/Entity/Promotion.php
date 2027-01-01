@@ -134,6 +134,14 @@ final class Promotion extends ContentEntityBase {
     $fields['active'] = BaseFieldDefinition::create('boolean')
       ->setLabel(t('On'))
       ->setDefaultValue(TRUE);
+    $fields['referrer_mobile'] = BaseFieldDefinition::create('string')
+      ->setLabel(t('Referral code of'))
+      ->setDescription(t("Set on a patient's own referral code: only new patients can use it, not the referrer."))
+      ->setSetting('max_length', 16);
+    $fields['only_mobile'] = BaseFieldDefinition::create('string')
+      ->setLabel(t('Only for this mobile'))
+      ->setDescription(t('Set on a thank-you code: only this patient can use it.'))
+      ->setSetting('max_length', 16);
     $fields['created_by'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Created by'))
       ->setSetting('target_type', 'user');
