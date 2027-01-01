@@ -2,7 +2,7 @@
 
 > End-to-end plan for taking Ruby Health Care Center (OPD clinic, Gachibowli, Hyderabad) from a launch website to a patient portal, a mobile app and a marketing engine for online bookings.
 >
-> **Owner:** Shahnawaz · **Last updated:** 30 Dec 2026 · **Status:** Phase 2 live up to the doctor desk and clinic mail (`v2.3.0`); online booking built (`v2.4.0`)
+> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.16.0` (reminders, feedback, referrals, profit and expenses). `v2.17.0` (BP and sugar, vaccinations, check-up packages) on branch `feature/care-release2`. Next: Release 3 (two-step login, Telugu/Hindi/Urdu). See §5.1b and §14.
 
 ---
 
@@ -140,10 +140,24 @@ Order agreed on 25 Dec 2026: run the clinic day from the portal first (reception
 
 **Quick wins alongside the releases:** call-back inbox with status, nightly summary email to the owner, uptime alerts, weekly off-server backup copy, deploy retry on SSH timeouts, live wait time on the website (with v2.1).
 
-**Build order:** ~~finish v2.0~~ (done) → ~~v2.1 monitor~~ → ~~v2.2 doctor desk~~ (live with release tag v2.3.0) → ~~v2.12 roster and doctor leave~~ → ~~v2.3 online booking~~ (built) → v2.11 messages hub → v2.4 payments → v2.13 careers → v2.14 payroll → v2.5–v2.10.
+**Build order (original plan):** ~~finish v2.0~~ (done) → ~~v2.1 monitor~~ → ~~v2.2 doctor desk~~ (live with release tag v2.3.0) → ~~v2.12 roster and doctor leave~~ → ~~v2.3 online booking~~ (built) → v2.11 messages hub → v2.4 payments → v2.13 careers → v2.14 payroll → v2.5–v2.10.
 
 
-#### Digital orders rules (v2.6)
+### 5.1a Release history (production tags)
+
+Tag numbers follow the order things shipped, not the feature numbers in the table above.
+
+| Tag | What shipped |
+|-----|--------------|
+| `v2.11.x` | Ask Ruby as a chat button on every page; staff login in the top bar |
+| `v2.12.0` | Promotions: online launch offer (10% off for the first 100 patients, once per mobile) and promo codes (10 days by default); Book a visit on the home page; consultation fee ₹500 |
+| `v2.13.x` | Phone booking for reception with follow-ups due; booking channel and "booked by"; doctor follow-up filled 10 days ahead; layout fixes |
+| `v2.14.0` | Nightly summary email to the owners; app shortcuts and offline emergency page (108/112) |
+| `v2.15.0` | Payroll handoff (Zoho Payroll export), filed emails on patient pages, uptime alerts, weekly encrypted off-server backup by email |
+| `v2.16.0` (1 Jan 2027) | Items 1, 2, 3, 5, 9, 10 and 12 of §5.1b |
+| `v2.17.0` (building) | Items 6, 7 and 8 of §5.1b |
+
+
 
 - The patient always receives every prescription and order on their phone and in the app, whether or not it is shared.
 - Nothing goes to a pharmacy, lab or X-ray centre without the patient's explicit consent for that order and that partner. Each consent and share is logged (who, what, when, which partner) and can be withdrawn before the partner opens it.
@@ -178,6 +192,36 @@ Order agreed on 25 Dec 2026: run the clinic day from the portal first (reception
 - If OCR or a document format is unavailable, staff can enter patient details manually; an identity verification state and staff audit record are still required.
 - Store the minimum identity field needed for patient matching. Do not retain an image of the ID or full Aadhaar/PAN number unless a documented, approved legal or operational need exists; restrict masked references and verification audit fields.
 - Identity must never affect queue priority. Matching is used only to identify the right patient record.
+
+### 5.1b Care and growth additions (agreed 1 Jan 2027)
+
+Twelve additions to bring patients back, grow bookings and show whether the clinic pays its way. The prototype shows every one of them under **Care and growth** (`prototype/index.html#care`).
+
+| # | Item | Release | Module | Status |
+|---|------|---------|--------|--------|
+| 1 | Email reminders: booking (day before) and doctor follow-up (2 days before, skipped if already booked) | v2.16.0 | `ruby_engage` | ✅ Live |
+| 2 | Live "your turn" link: place in queue and minutes, no names, 36-hour link; emailed on joining, WhatsApp button at reception | v2.16.0 | `ruby_engage` | ✅ Live |
+| 3 | Google review request in the after-visit email | v2.16.0 | `ruby_engage` | ✅ Live (needs the review URL in settings) |
+| 4 | Telugu, Hindi and Urdu website | Release 3 | to decide | ⏳ Planned |
+| 5 | Referral codes: friend gets ₹50 off a first visit; referrer gets a THANKS code (₹50, 90 days, their mobile only) | v2.16.0 | `ruby_promotions` | ✅ Live |
+| 6 | BP and sugar tracker: BP chart from visit vitals, sugar and HbA1c readings, regular check-up plan with recall and "HbA1c due" at reception | v2.17.0 | `ruby_care` | 🔨 Built, releasing |
+| 7 | Children's vaccination card (IAP ACVIP 2023 schedule) with due, overdue and given doses, and parent reminders 3 days ahead | v2.17.0 | `ruby_care` | 🔨 Built, releasing |
+| 8 | Health check-up packages: public page, bookable online, price fixed at booking | v2.17.0 | `ruby_care` | 🔨 Built, releasing |
+| 9 | Profit and break-even dashboard: collected, salaries, expenses, profit, patients a day needed | v2.16.0 | `ruby_finance` | ✅ Live |
+| 10 | Expense log with remove and restore | v2.16.0 | `ruby_finance` | ✅ Live |
+| 11 | Two-step staff login | Release 3 | to decide | ⏳ Planned |
+| 12 | Private feedback page for every visit, admin feedback list | v2.16.0 | `ruby_engage` | ✅ Live |
+
+**Rules for these items**
+- Emails carry no medical details: no condition, test, vaccine or result is named. Vaccination and check-up reminders give only the date.
+- Everyone seen gets the same after-visit email (private feedback + Google review). Reviews are never requested only from happy patients.
+- The vaccination card follows the IAP 2023 schedule as a reminder tool; the doctor decides each dose, brand and catch-up.
+- Chart guide lines (BP 140/90, sugar 126/200, HbA1c 6.5/8) are orientation only; targets are set by the doctor per patient.
+- Packages: the doctor sets contents and prices; offers and promo codes don't apply to packages; the price on the day of booking is kept.
+- Reminders use the existing switch and time in *Reminders and feedback* settings.
+- Everything can be removed and restored (soft delete); nothing is deleted for good from the screens.
+- Translations (item 4): drafted, then reviewed by a native speaker before any page goes live, especially medical wording; Urdu pages right to left.
+- Two-step login (item 11): required for admin, doctor, accounts and HR roles first; authenticator-app codes (no SMS until DLT); printed backup codes; admin reset is logged.
 
 ### 5.2 Technical approach
 - Built as **custom Drupal modules** (`ruby_queue` first, then `ruby_monitor`, `ruby_prescription`, `ruby_booking`, `ruby_payments`, `ruby_records`, `ruby_orders`, `ruby_assistant`, `ruby_promo`), with roles for Patient, Receptionist, Nurse, Telecaller, Doctor, Auditor and Admin
@@ -237,7 +281,8 @@ For the detailed queue and identity design, see [docs/QUEUE_AND_CHECKIN.md](docs
 - **Referrals:** "refer a friend" codes once the portal is live
 
 ### 7.2 Online-booking discount plan (5–10%)
-- **What:** 10% off the first consultation when booked online through the website or app (₹300 → ₹270), or 5% for repeat online bookings
+- **Live since v2.12.0:** consultation fee ₹500; online launch offer 10% off for the first 100 patients (once per mobile); promo codes per campaign (10 days by default); referral codes since v2.16.0 (see §5.1b)
+- **Original idea:** 10% off the first consultation when booked online through the website or app, or 5% for repeat online bookings
 - **How:** promo codes per campaign (e.g. `INSTA10`, `FB10`, `CAMP5`), each tied to UTM links so every booking is traced to its channel
 - **Rules:** one use per patient, consultation fee only (not medicines or tests), time-limited, can't be combined with other offers
 - **Measure:** cost per booking per campaign, and repeat visits from discounted patients
@@ -261,11 +306,11 @@ For the detailed queue and identity design, see [docs/QUEUE_AND_CHECKIN.md](docs
 
 | Branch | Purpose | Deploys to | Rules |
 |--------|---------|-----------|-------|
-| `main` | Production code, always releasable | **Production** `rubyhealthcarecenter.com` | Protected; merge only from `release/*` or `hotfix/*` via PR; every merge is tagged |
-| `develop` | Integration of finished features | **Staging** `staging.rubyhealthcarecenter.com` | Protected; merge via PR; CI must pass |
-| `feature/<short-name>` | One feature or change, e.g. `feature/doctor-profiles` | Local only | Branch from `develop`, PR back to `develop` |
-| `release/<x.y.z>` | Stabilise a release: final fixes, content, version bump | Staging | Branch from `develop`; merge to `main` (tag) and back to `develop` |
-| `hotfix/<x.y.z>` | Urgent production fix | Production | Branch from `main`; merge to `main` (tag) and back to `develop` |
+| `main` | Integration; always deployable | **Staging** `staging.rubyhealthcarecenter.com` on every merge | Merge via PR; CI (tests, phpcs) must pass |
+| tag `vX.Y.Z` on `main` | A release | **Production** `rubyhealthcarecenter.com` | Tag only after the merge is confirmed on `main` |
+| `feature/<short-name>`, `chore/<short-name>` | One feature or change | Local only | Branch from `main`, PR back to `main` |
+
+Simplified in Dec 2026: there is no `develop` branch; the diagram below shows the original Git Flow idea.
 
 ```
 main      ──●────────────────●──────────●───────▶  v1.0.0   v1.0.1   v1.1.0
@@ -291,8 +336,8 @@ feature       ●──●     ●──●
 | Environment | URL | Source | Data |
 |-------------|-----|--------|------|
 | Local | `https://ruby.ddev.site` | any branch | Sanitised copy of staging |
-| Staging | `https://staging.rubyhealthcarecenter.com` | `develop` / `release/*` | Test data only; password-protected |
-| Production | `https://rubyhealthcarecenter.com` | `main` (tags) | Real data |
+| Staging | `https://staging.rubyhealthcarecenter.com` | `main` | Test data only; password-protected |
+| Production | `https://rubyhealthcarecenter.com` | tags `v*` | Real data |
 
 **Real patient data never leaves production.** Copies for staging or local use are sanitised (names, phones and records replaced).
 
@@ -359,6 +404,12 @@ Dates move with the opening date and how much time is available each week; revie
 | 25 Dec 2026 | Guest booking plus optional email-code sign-in; SMS/WhatsApp codes after DLT | Ship booking without waiting 1–3 weeks for DLT |
 | 25 Dec 2026 | Payments through one gateway-neutral layer: clinic (cash/UPI), Razorpay, Cashfree, PhonePe PG | Keep options open; switch on each gateway as its KYC completes |
 | 25 Dec 2026 | Ask Ruby starts as a scripted FAQ | No AI cost or medical-advice risk; AI can be added later |
+| Dec 2026 | `main` deploys staging, version tags deploy production; no `develop` branch | One developer; fewer branches to keep in step |
+| 1 Jan 2027 | Add the 12 care and growth items in three releases (§5.1b) | Bring patients back, grow bookings, see profit and break-even |
+| 1 Jan 2027 | Same after-visit email for everyone; private feedback plus Google review | No review gating |
+| 1 Jan 2027 | Vaccination card from the IAP ACVIP 2023 schedule; doctor confirms each dose | Official Indian schedule; reminders only, not advice |
+| 1 Jan 2027 | Offers and promo codes don't apply to check-up packages | Packages already have a fixed price |
+| 1 Jan 2027 | Telugu, Hindi and Urdu drafts need a native speaker's review | Medical wording must be right |
 
 ---
 
@@ -375,5 +426,28 @@ Dates move with the opening date and how much time is available each week; revie
 - [ ] Staff count for year one, and how doctors are paid (fixed, per consultation, revenue share)
 - [ ] Check whether `careers@` / `hr@` aliases fit the Zoho plan; decide Zoho Payroll or the CA for salaries
 - [ ] Legal review: offer letter / stamp-paper agreement, privacy policy, discount wording
+- [ ] Google Business Profile live, then paste its review link in *Reminders and feedback* settings
+- [ ] Doctor to set the check-up packages (contents and prices) and start check-up plans and vaccination cards
+- [ ] Native speakers to review the Telugu, Hindi and Urdu drafts (Release 3)
+- [ ] Hostinger API token for the deploy cache purge (`HOSTINGER_API_TOKEN`, `HOSTINGER_ACCOUNT`, `SITE_DOMAIN`)
+- [ ] Razorpay test keys; lab email addresses; ABDM registration
+- [ ] Update the staff and technical runbooks for v2.16 and v2.17
 
 For a complete clickable review of the public website and Phase 2 operational roles, open `prototype/index.html` or follow [prototype/README.md](prototype/README.md). The prototype uses sample data and does not perform real identity verification or store patient information.
+
+---
+
+## 14. Where to pick up next
+
+_Update this section at the end of every working session, so work can continue from any computer._
+
+**As of 1 Jan 2027**
+- **Production:** tag `v2.16.0`.
+- **Open branch:** `feature/care-release2` holds `ruby_care` (v2.17.0: items 6, 7, 8), the prototype's *Care and growth* view and these plan updates. Tests pass locally; phpcs warning on the public packages route fixed.
+- **Next steps:**
+  1. Re-run phpcs, push, open the PR, merge when CI is green (staging), then tag `v2.17.0`.
+  2. On production: doctor adds packages, check-up plans and vaccination cards (no sample data on production).
+  3. Update the staff and technical runbooks for v2.16 and v2.17.
+  4. Start Release 3: two-step staff login (item 11), then Telugu/Hindi/Urdu (item 4).
+- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md).
+

@@ -28,6 +28,16 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 **Build order** (agreed 25 Dec 2026; details in [PLAN.md](PLAN.md#51-scope-by-release)):
 `v1.0.2` patient confirmation email → `v2.0` reception and live queue → `v2.1` waiting-room monitor → `v2.2` doctor desk → `v2.3` online booking (guest or email-code sign-in) → `v2.4` payments (clinic, Razorpay, Cashfree, PhonePe PG) → `v2.5` patient records → `v2.6` digital orders → `v2.7` Ask Ruby (scripted FAQ) → `v2.8` promotions → `v2.9` telecaller → `v2.10` ABDM.
 
+**Where we are (1 Jan 2027):** production runs tag `v2.16.0`. The 12 additions agreed on 1 Jan 2027 ship in three releases:
+
+| Release | Items | Module | Status |
+|---------|-------|--------|--------|
+| `v2.16.0` | Email reminders, live "your turn" link, Google review request and private feedback (no review gating), referral codes, profit and break-even dashboard, expense log | `ruby_engage`, `ruby_promotions`, `ruby_finance` | ✅ Live |
+| `v2.17.0` | BP and sugar tracker with HbA1c recall, children's vaccination card (IAP 2023) with reminders, health check-up packages bookable online | `ruby_care` | 🔨 Branch `feature/care-release2` |
+| Release 3 | Two-step staff login; Telugu, Hindi and Urdu website (drafts reviewed by a native speaker) | to be decided | ⏳ Planned |
+
+Full list with rules: [PLAN.md §5.1b](PLAN.md#51b-care-and-growth-additions-agreed-1-jan-2027). Prototype: **Care and growth** view.
+
 The patient portal is planned as a clinic operations system rather than a public queue board only:
 
 - Online and walk-in patients share a server-managed live queue.
@@ -53,7 +63,7 @@ Open `prototype/index.html` directly, or serve the repository root locally:
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080/prototype/`. The prototype includes public website, patient booking, reception check-in, walk-in squeeze-in, ID-assisted matching, doctor desk, telecaller and admin views, plus a full-screen waiting-room monitor.
+Then visit `http://localhost:8080/prototype/`. The prototype includes public website, patient booking, reception check-in, walk-in squeeze-in, ID-assisted matching, doctor desk, telecaller and admin views, plus a full-screen waiting-room monitor, and a **Care and growth** view (`prototype/index.html#care`) showing the 12 additions agreed on 1 Jan 2027.
 
 ---
 
@@ -100,7 +110,7 @@ rubyhealthcarecenter/
 ```bash
 git clone git@github.com:mshanawaztech/rubyhealthcarecenter.git
 cd rubyhealthcarecenter
-git checkout develop
+git checkout main
 
 ddev config --project-type=drupal11 --docroot=web --project-name=ruby --php-version=8.3
 ddev start
@@ -123,7 +133,7 @@ ddev drush deploy
 ### Daily workflow
 
 ```bash
-git checkout develop && git pull
+git checkout main && git pull
 git checkout -b feature/doctor-profiles
 
 # ...make changes in the Drupal UI and/or code...
@@ -132,7 +142,7 @@ ddev drush cex -y          # export config changes to config/sync
 git add -A
 git commit -m "feat: doctor profile content type and page"
 git push -u origin feature/doctor-profiles
-# open a PR into develop
+# open a PR into main; merging it deploys staging
 ```
 
 ### Useful commands
@@ -154,11 +164,11 @@ git push -u origin feature/doctor-profiles
 
 | Branch | Purpose | Deploys to |
 |--------|---------|-----------|
-| `main` | Production; protected; tagged releases only | Production (on tag `v*`) |
-| `develop` | Integration; protected | Staging (on push) |
-| `feature/<name>` | New work, branched from `develop` | — |
-| `release/<x.y.z>` | Release stabilisation, from `develop` | Staging |
-| `hotfix/<x.y.z>` | Urgent fixes, from `main` | Production (on tag) |
+| `main` | Integration; every merge is tested on staging | Staging (on merge) |
+| tag `v*` on `main` | A release | Production (on tag) |
+| `feature/<name>`, `chore/<name>` | New work, branched from `main`, merged by PR | — |
+
+Since Dec 2026 there is no `develop` branch: `main` plays that role and version tags are the production releases.
 
 - **Versions:** `1.x` website · `2.x` portal · `3.x` app (semantic versioning)
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `config:`)
@@ -167,15 +177,34 @@ git push -u origin feature/doctor-profiles
 
 Release steps:
 
+1. Build, test (`phpunit` kernel tests and `phpcs`), commit and push the feature branch.
+2. Merge the pull request when CI is green. That deploys staging; check it there.
+3. Tag only after the merge is on `main`, guarded so it refuses otherwise:
+
 ```bash
-git checkout develop && git pull
-git checkout -b release/1.0.0
-# final fixes, bump version notes, test on staging
-git checkout main && git merge --no-ff release/1.0.0
-git tag -a v1.0.0 -m "Website launch"
-git push origin main --tags          # triggers production deploy
-git checkout develop && git merge --no-ff release/1.0.0 && git push
+git checkout main && git pull \
+&& git log -1 --format=%s | grep -q "<words from the merged commit>" \
+&& git tag v2.17.0 && git push origin v2.17.0      # triggers production deploy
 ```
+
+---
+
+## Pick up on another computer
+
+Everything needed to continue is in this repo: code, exported config (`config/sync`), [PLAN.md](PLAN.md) (what is done and what is next), the prototype and `docs/`. Secrets are not in Git and are not needed to keep building locally.
+
+```bash
+git clone git@github.com:mshanawaztech/rubyhealthcarecenter.git   # first time only
+cd rubyhealthcarecenter && git fetch --all && git branch -a          # see all work branches
+git checkout feature/care-release2                                  # or main, or the branch PLAN.md §14 names
+ddev start && ddev composer install && ddev drush site:install --existing-config -y --account-name=admin
+ddev drush uli
+```
+
+- New Mac: follow [docs/MAC_SETUP.md](docs/MAC_SETUP.md) first (DDEV, Git, SSH key for GitHub).
+- Where to pick up: [PLAN.md §14](PLAN.md#14-where-to-pick-up-next).
+- Never copy the production database to a laptop; local data is test data only.
+- Push your branch before you leave one computer, so the other one can pull it.
 
 ---
 
@@ -258,7 +287,7 @@ Secrets live in GitHub **Environments** (`staging`, `production`). Environment v
 name: Deploy
 on:
   push:
-    branches: [develop]
+    branches: [main]
     tags: ['v*']
 jobs:
   deploy:

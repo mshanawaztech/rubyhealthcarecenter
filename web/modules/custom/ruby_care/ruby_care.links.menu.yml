@@ -1,0 +1,13 @@
+ruby_care.package_admin:
+  title: 'Check-up packages'
+  description: 'Fixed-price health check-up packages patients can book online or by phone.'
+  route_name: ruby_care.package_admin
+  parent: ruby_queue.reception
+  weight: 40
+ruby_care.packages_public:
+  title: 'Health packages'
+  route_name: ruby_care.packages
+  menu_name: main
+  weight: 25
+  # Shown only while there are packages to book (ruby_care.module).
+  enabled: false

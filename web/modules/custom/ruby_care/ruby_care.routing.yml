@@ -1,0 +1,84 @@
+ruby_care.chart:
+  path: '/patient/{ruby_patient}/care'
+  defaults:
+    _controller: '\Drupal\ruby_care\Controller\CareController::chart'
+    _title: 'BP and sugar'
+  requirements:
+    _permission: 'view clinical records'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_patient:
+        type: entity:ruby_patient
+
+ruby_care.vaccines:
+  path: '/patient/{ruby_patient}/vaccines'
+  defaults:
+    _controller: '\Drupal\ruby_care\Controller\CareController::vaccines'
+    _title: 'Vaccination card'
+  requirements:
+    _permission: 'view clinical records'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+    parameters:
+      ruby_patient:
+        type: entity:ruby_patient
+
+ruby_care.packages:
+  path: '/health-packages'
+  defaults:
+    _controller: '\Drupal\ruby_care\Controller\PackagesController::public'
+    _title: 'Health check-up packages'
+  requirements:
+    # Public on purpose: the list of packages and prices patients can book.
+    _access: 'TRUE'
+
+ruby_care.package_admin:
+  path: '/admin/clinic/packages'
+  defaults:
+    _controller: '\Drupal\ruby_care\Controller\PackagesController::admin'
+    _title: 'Check-up packages'
+  requirements:
+    _permission: 'manage check-up packages'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_care.package_add:
+  path: '/admin/clinic/packages/add'
+  defaults:
+    _form: '\Drupal\ruby_care\Form\PackageForm'
+    _title: 'Add a check-up package'
+  requirements:
+    _permission: 'manage check-up packages'
+  options:
+    _admin_route: TRUE
+
+ruby_care.package_edit:
+  path: '/admin/clinic/packages/{ruby_package}'
+  defaults:
+    _form: '\Drupal\ruby_care\Form\PackageForm'
+    _title: 'Change package'
+  requirements:
+    _permission: 'manage check-up packages'
+    ruby_package: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_package:
+        type: entity:ruby_package
+
+ruby_care.toggle:
+  path: '/admin/clinic/care/{type}/{id}/{action}'
+  defaults:
+    _controller: '\Drupal\ruby_care\Controller\CareController::toggle'
+  requirements:
+    _permission: 'view clinical records+manage check-up packages'
+    _csrf_token: 'TRUE'
+    type: 'reading|vaccination|package'
+    id: \d+
+    action: 'remove|restore'
+  options:
+    _admin_route: TRUE

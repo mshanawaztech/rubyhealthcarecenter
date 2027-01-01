@@ -60,6 +60,10 @@ function ruby_promotions_form_ruby_booking_book_alter(array &$form, FormStateInt
  * Checks a promo code typed on the booking form.
  */
 function _ruby_promotions_booking_validate(array &$form, FormStateInterface $form_state): void {
+  if ($form_state->getValue('package') && trim((string) $form_state->getValue('promo_code')) !== '') {
+    $form_state->setErrorByName('promo_code', t('Offers and promo codes are for consultations. Check-up packages already have their own price.'));
+    return;
+  }
   $code = PromotionManager::normaliseCode((string) $form_state->getValue('promo_code'));
   if ($code === '') {
     return;
@@ -79,7 +83,8 @@ function _ruby_promotions_booking_validate(array &$form, FormStateInterface $for
  */
 function _ruby_promotions_booking_submit(array &$form, FormStateInterface $form_state): void {
   $booking = $form_state->get('booking');
-  if (!$booking instanceof Booking) {
+  // Check-up packages have a fixed price: no offer on top.
+  if (!$booking instanceof Booking || $form_state->getValue('package')) {
     return;
   }
   $promotions = \Drupal::service('ruby_promotions.manager');

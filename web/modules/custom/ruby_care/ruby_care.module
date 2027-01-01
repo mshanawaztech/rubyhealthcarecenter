@@ -1,0 +1,295 @@
+<?php
+
+/**
+ * @file
+ * BP and sugar tracking, vaccination cards and check-up packages.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Drupal\ruby_booking\Entity\Booking;
+use Drupal\ruby_queue\Entity\Patient;
+use Drupal\ruby_queue\Entity\Visit;
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_cron().
+ */
+function ruby_care_cron(): void {
+  \Drupal::service('ruby_care.care')->cron();
+}
+
+/**
+ * Implements hook_menu_links_discovered_alter().
+ *
+ * The "Health packages" menu link shows only while packages are on offer.
+ */
+function ruby_care_menu_links_discovered_alter(array &$links): void {
+  if (!isset($links['ruby_care.packages_public'])) {
+    return;
+  }
+  try {
+    $links['ruby_care.packages_public']['enabled'] = (bool) \Drupal::service('ruby_care.care')->packages(FALSE, TRUE);
+  }
+  catch (\Throwable) {
+    // Tables not there yet while the module installs.
+    $links['ruby_care.packages_public']['enabled'] = FALSE;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for packages.
+ */
+function ruby_care_ruby_package_insert(): void {
+  \Drupal::service('plugin.manager.menu.link')->rebuild();
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for packages.
+ */
+function ruby_care_ruby_package_update(): void {
+  \Drupal::service('plugin.manager.menu.link')->rebuild();
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for visits.
+ *
+ * A patient on a regular check-up plan gets the next check-up date moved on
+ * when a visit is completed.
+ */
+function ruby_care_ruby_visit_update(Visit $visit): void {
+  $before = $visit->getOriginal();
+  if ($visit->status() === 'completed' && $before?->get('status')->value !== 'completed') {
+    \Drupal::service('ruby_care.care')->afterVisit($visit);
+  }
+}
+
+/**
+ * Implements hook_ruby_records_patient_page().
+ */
+function ruby_care_ruby_records_patient_page(Patient $patient): array {
+  if (!\Drupal::currentUser()->hasPermission('view clinical records')) {
+    return [];
+  }
+  $care = \Drupal::service('ruby_care.care');
+  $links = [
+    [
+      '#type' => 'link',
+      '#title' => t('BP and sugar chart'),
+      '#url' => Url::fromRoute('ruby_care.chart', ['ruby_patient' => $patient->id()]),
+    ],
+  ];
+  $year = (int) $patient->get('birth_year')->value;
+  if ($care->card($patient) || ($year && $year >= (int) date('Y') - 18)) {
+    $links[] = [
+      '#type' => 'link',
+      '#title' => t('Vaccination card'),
+      '#url' => Url::fromRoute('ruby_care.vaccines', ['ruby_patient' => $patient->id()]),
+    ];
+  }
+  return [
+    'care' => [
+      '#theme' => 'item_list',
+      '#title' => t('Care'),
+      '#items' => $links,
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ruby_queue_visit_links().
+ *
+ * Tells the desk when a regular patient's HbA1c or a child's vaccine is due.
+ */
+function ruby_care_ruby_queue_visit_links(Visit $visit): array {
+  $patient = $visit->patient();
+  if (!$patient || !in_array($visit->status(), Visit::ACTIVE, TRUE)) {
+    return [];
+  }
+  if (!\Drupal::currentUser()->hasPermission('view clinical records')) {
+    return [];
+  }
+  $care = \Drupal::service('ruby_care.care');
+  $notes = [];
+  if ($care->hba1cDue($patient)) {
+    $notes['ruby_care.chart'] = t('HbA1c due');
+  }
+  $due = array_filter($care->schedule($patient), fn($row) => in_array($row['status'], ['due', 'overdue'], TRUE));
+  if ($due) {
+    $notes['ruby_care.vaccines'] = t('Vaccines due: @count', ['@count' => count($due)]);
+  }
+  $links = [];
+  foreach ($notes as $route => $note) {
+    $links[] = [
+      '#type' => 'link',
+      '#title' => $note,
+      '#url' => Url::fromRoute($route, ['ruby_patient' => $patient->id()]),
+      '#attributes' => ['class' => ['button', 'button--small', 'rb-care-due']],
+    ];
+  }
+  return $links;
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the public booking form.
+ *
+ * Adds a choice of check-up package; /book?package=ID picks one.
+ */
+function ruby_care_form_ruby_booking_book_alter(array &$form, FormStateInterface $form_state): void {
+  if (!isset($form['actions'])) {
+    return;
+  }
+  $options = [];
+  foreach (\Drupal::service('ruby_care.care')->packages(FALSE, TRUE) as $package) {
+    $options[$package->id()] = t('@name, ₹@price', [
+      '@name' => $package->label(),
+      '@price' => number_format((float) $package->get('price')->value),
+    ]);
+  }
+  if (!$options) {
+    return;
+  }
+  $chosen = (string) \Drupal::request()->query->get('package', '');
+  $form['package'] = [
+    '#type' => 'select',
+    '#title' => t('Health check-up package'),
+    '#options' => ['' => t('No, a consultation only')] + $options,
+    '#default_value' => isset($options[$chosen]) ? $chosen : '',
+    '#description' => t('<a href=":url" target="_blank">What each package includes</a>. Pay the package price at the clinic.', [
+      ':url' => Url::fromRoute('ruby_care.packages')->toString(),
+    ]),
+    '#weight' => isset($form['visit_type']['#weight']) ? $form['visit_type']['#weight'] + 0.5 : NULL,
+  ];
+  // Keep it just after the type of visit.
+  $ordered = [];
+  foreach ($form as $key => $element) {
+    if ($key === 'package') {
+      continue;
+    }
+    $ordered[$key] = $element;
+    if ($key === 'visit_type') {
+      $ordered['package'] = $form['package'];
+    }
+  }
+  $form = $ordered + ['package' => $form['package']];
+  $form['#validate'][] = '_ruby_care_booking_validate';
+  $form['#submit'][] = '_ruby_care_booking_submit';
+}
+
+/**
+ * Checks the package chosen on the booking form.
+ */
+function _ruby_care_booking_validate(array &$form, FormStateInterface $form_state): void {
+  $id = (string) $form_state->getValue('package');
+  if ($id === '') {
+    return;
+  }
+  $package = \Drupal::entityTypeManager()->getStorage('ruby_package')->load($id);
+  if (!$package || $package->get('removed')->value || !$package->get('active')->value) {
+    $form_state->setErrorByName('package', t('Please choose one of the packages shown.'));
+  }
+}
+
+/**
+ * Records the package on the new booking.
+ */
+function _ruby_care_booking_submit(array &$form, FormStateInterface $form_state): void {
+  $booking = $form_state->get('booking');
+  $id = (string) $form_state->getValue('package');
+  if (!$booking instanceof Booking || $id === '') {
+    return;
+  }
+  $package = \Drupal::entityTypeManager()->getStorage('ruby_package')->load($id);
+  if ($package) {
+    \Drupal::service('ruby_care.care')->setPackage($booking, $package);
+    \Drupal::messenger()->addStatus(t('@name: pay ₹@price at the clinic. Please come fasting if the package includes sugar or cholesterol tests.', [
+      '@name' => $package->label(),
+      '@price' => number_format((float) $package->get('price')->value),
+    ]));
+  }
+}
+
+/**
+ * Implements hook_ruby_booking_page().
+ */
+function ruby_care_ruby_booking_page(Booking $booking): array {
+  $link = \Drupal::service('ruby_care.care')->packageFor($booking);
+  if (!$link) {
+    return [];
+  }
+  return [
+    'package' => [
+      '#markup' => '<p class="rb-offer"><strong>' . t('@name: ₹@price, paid at the clinic.', [
+        '@name' => $link->get('package')->entity->label(),
+        '@price' => number_format((float) $link->get('price')->value),
+      ]) . '</strong></p>',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ruby_booking_note().
+ */
+function ruby_care_ruby_booking_note(Booking $booking): array {
+  $link = \Drupal::service('ruby_care.care')->packageFor($booking);
+  if (!$link) {
+    return [];
+  }
+  return [(string) t('Package: @name, ₹@price', [
+    '@name' => $link->get('package')->entity->label(),
+    '@price' => number_format((float) $link->get('price')->value),
+  ]),
+  ];
+}
+
+/**
+ * Implements hook_ruby_payments_booking_amount_alter().
+ *
+ * Paying online for a package booking pays the package price.
+ */
+function ruby_care_ruby_payments_booking_amount_alter(float &$amount, Booking $booking): void {
+  $link = \Drupal::service('ruby_care.care')->packageFor($booking);
+  if ($link) {
+    $amount = (float) $link->get('price')->value;
+  }
+}
+
+/**
+ * Implements hook_mail().
+ *
+ * No medical details: no condition, test or vaccine is named.
+ */
+function ruby_care_mail(string $key, array &$message, array $params): void {
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $message['from'] = $from;
+    $message['headers']['From'] = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['headers']['Sender'] = $from;
+    $message['headers']['Reply-to'] = $from;
+  }
+  $name = trim((string) ($params['name'] ?? ''));
+  $message['body'][] = t('Hello @name,', ['@name' => $name !== '' ? $name : 'there']);
+  switch ($key) {
+    case 'check_up':
+      $message['subject'] = t('Your regular check-up is due, Ruby Health Care Center');
+      $message['body'][] = t('Your regular check-up with the doctor is due on @date. You can book a time here: @url', [
+        '@date' => $params['date'],
+        '@url' => $params['url'],
+      ]);
+      break;
+
+    case 'vaccination':
+      $message['subject'] = t('A vaccination visit is due, Ruby Health Care Center');
+      $message['body'][] = t("@name's next vaccination visit is due around @date. You can book a time here: @url", [
+        '@name' => $name,
+        '@date' => $params['date'],
+        '@url' => $params['url'],
+      ]);
+      $message['body'][] = t('Please bring the vaccination card.');
+      break;
+  }
+  $message['body'][] = t('You can also walk in during OPD hours.');
+  $message['body'][] = t('Ruby Health Care Center, Gachibowli');
+}

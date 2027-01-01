@@ -63,6 +63,7 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}button,i
       <button data-v="hr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7.5-3.4"/></svg>HR and payroll<span class="new">New</span></button>
       <button data-v="careers"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg>Careers<span class="new">New</span></button>
       <button data-v="messages"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Messages<span class="new">New</span></button>
+      <button data-v="care"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/></svg>Care and growth<span class="new">New</span></button>
       <button data-v="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Admin</button>
     </nav>
     <div class="sidebar-foot">Prototype · sample data only · nothing is really sent</div>
@@ -289,6 +290,127 @@ dialog{border:0;border-radius:20px;padding:0;width:min(860px,94vw);max-height:90
 .toast{position:fixed;z-index:70;right:18px;bottom:18px;max-width:380px;padding:12px 15px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:var(--sh);opacity:0;transform:translateY(16px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
 @media(max-width:820px){.toast{bottom:84px}}
 </style>
+<!-- ================= CARE AND GROWTH (items 1-12, Jan 2027) ================= -->
+<style>
+.cg-tabs{position:sticky;top:0;z-index:2}
+.cg-st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+.cg-live{background:var(--mint);color:var(--deep)}.cg-build{background:#fff4e0;color:#8a5300}.cg-plan{background:#efe8fb;color:#5b3c8f}
+.cg-mail{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfefe;font-size:14px}.cg-mail b{display:block;margin-bottom:6px}
+.cg-phone{max-width:300px;margin:0 auto;border:8px solid var(--night);border-radius:30px;padding:18px 14px;text-align:center;background:#fff}
+.cg-phone .big{font-size:44px}
+.cg-stars button{border:0;background:none;font-size:26px;color:#d0d7d8;cursor:pointer}.cg-stars button.on{color:#f0a400}
+.cg-vax tr.overdue td{background:#fef2f2}.cg-vax tr.due td{background:#fffbeb}.cg-vax tr.given td{color:var(--muted)}
+.cg-pk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.cg-pk .card{padding:16px;display:flex;flex-direction:column}.cg-pk ul{flex:1;padding-left:18px}
+.cg-code{display:flex;gap:6px;justify-content:center}.cg-code input{width:38px;height:46px;text-align:center;font:700 20px Manrope,sans-serif;border:1.5px solid var(--line);border-radius:10px}
+.cg-lang [dir=rtl]{text-align:right}
+</style>
+<section class="view" id="v-care" hidden>
+  <div class="notice" style="margin-bottom:12px">The 12 additions agreed on 1 Jan 2027. <span class="cg-st cg-live">Live</span> in v2.16.0 · <span class="cg-st cg-build">Building</span> v2.17.0 · <span class="cg-st cg-plan">Planned</span> Release 3. Sample data only.</div>
+  <div class="tabs cg-tabs" role="group" aria-label="Care and growth">
+    <button data-k="tab" data-v="remind" aria-pressed="true">1–2 Reminders, your turn</button>
+    <button data-k="tab" data-v="feedback">3, 12 Feedback and reviews</button>
+    <button data-k="tab" data-v="refer">5 Referrals</button>
+    <button data-k="tab" data-v="money">9–10 Profit and expenses</button>
+    <button data-k="tab" data-v="bp">6 BP and sugar</button>
+    <button data-k="tab" data-v="vax">7 Vaccinations</button>
+    <button data-k="tab" data-v="pkg">8 Check-up packages</button>
+    <button data-k="tab" data-v="login">11 Two-step login</button>
+    <button data-k="tab" data-v="lang">4 Languages</button>
+  </div>
+
+  <div class="cg-p" data-p="remind"><div class="grid g2">
+    <article class="card"><div class="card-head"><h2>1 · Email reminders</h2><span class="cg-st cg-live">Live v2.16</span></div><div class="card-body">
+      <p class="small muted">Sent once a day after 6 PM (time set in Reminders and feedback settings). No medical details in any email.</p>
+      <div class="cg-mail"><b>Reminder: your visit tomorrow, Ruby Health Care Center</b>Hello Ravi,<br>This is a reminder of your booking RB7K2Q for Sat 2 Jan, morning shift. Please give your reference at reception. If you cannot come, change or cancel here: <u>rubyhealthcarecenter.com/booking/…</u></div>
+      <div class="cg-mail" style="margin-top:10px"><b>Your follow-up visit is due</b>Hello Asha,<br>The doctor asked to see you again on Mon 4 Jan. You can book a time here: <u>/book</u>. You can also walk in during OPD hours.</div>
+      <p class="small muted">Follow-up reminders go 2 days ahead and are skipped when the patient has already booked.</p>
+    </div></article>
+    <article class="card"><div class="card-head"><h2>2 · Live "your turn" link</h2><span class="cg-st cg-live">Live v2.16</span></div><div class="card-body">
+      <div class="cg-phone"><div class="small muted">Ruby Health Care Center</div><div class="small">Your token</div><div class="big" style="color:var(--teal);font-weight:800">RHC014</div>
+      <p><b id="cg-ahead">3 patients ahead of you</b><br><span class="small muted" id="cg-mins">about 20 minutes</span></p><button class="btn small" data-k="next">Simulate: next patient called</button>
+      <p class="small muted" style="margin-top:10px">No names shown. Link works for 36 hours.</p></div>
+      <p class="small muted" style="margin-top:12px">Emailed when the patient joins the queue; reception also has a WhatsApp "Turn link" button on each visit.</p>
+    </div></article>
+  </div></div>
+
+  <div class="cg-p" data-p="feedback" hidden><div class="grid g2">
+    <article class="card"><div class="card-head"><h2>3 + 12 · After-visit email</h2><span class="cg-st cg-live">Live v2.16</span></div><div class="card-body">
+      <div class="cg-mail"><b>How was your visit? Ruby Health Care Center</b>Hello Imran,<br>Thank you for visiting today. Tell us privately how it went: <u>/feedback/…</u><br>If you're happy to, you can also review us on Google: <u>g.page/…</u></div>
+      <div class="notice warn" style="margin-top:10px">Everyone gets the same email. We never ask only happy patients for Google reviews (no review gating).</div>
+      <h3 style="margin-top:14px">Private feedback page</h3>
+      <div class="cg-stars" id="cg-stars"></div>
+      <div class="field"><textarea placeholder="Anything we should do better? (optional)"></textarea></div>
+      <button class="btn small" data-k="fb">Send feedback</button> <span class="small" id="cg-fbmsg"></span>
+    </div></article>
+    <article class="card"><div class="card-head"><h2>Admin: patient feedback</h2></div><div class="card-body scroll"><table><thead><tr><th>Date</th><th>Rating</th><th>Comment</th></tr></thead><tbody id="cg-fblist">
+      <tr><td>31 Dec</td><td>★★★★★</td><td>Doctor explained everything clearly.</td></tr><tr><td>31 Dec</td><td>★★★☆☆</td><td>Waited 40 minutes in the evening.</td></tr></tbody></table>
+      <p class="small muted">Average this month: 4.2 from 18 replies. Set the Google review link once the Business Profile is live.</p></div></article>
+  </div></div>
+
+  <div class="cg-p" data-p="refer" hidden><div class="grid g2">
+    <article class="card"><div class="card-head"><h2>5 · Refer a friend</h2><span class="cg-st cg-live">Live v2.16</span></div><div class="card-body">
+      <p>Every patient has a personal code, shown in their after-visit email:</p><div class="big" style="font-size:28px">RUBY7Q4M</div>
+      <ol class="small"><li>The friend gets ₹50 off their <b>first</b> visit (not the patient's own code).</li><li>When the friend's visit is completed, the patient gets a <b>THANKS</b> code: ₹50 off, valid 90 days, only for their mobile number.</li></ol>
+    </div></article>
+    <article class="card"><div class="card-head"><h2>Admin: offers</h2></div><div class="card-body"><table><tbody><tr><td>Referral codes used</td><td><b>7</b></td></tr><tr><td>Thank-you codes sent</td><td><b>5</b></td></tr><tr><td>Thank-you codes used</td><td><b>2</b></td></tr></tbody></table><p class="small muted">Referral codes don't appear in the promo code list.</p></div></article>
+  </div></div>
+
+  <div class="cg-p" data-p="money" hidden>
+    <div class="grid g4"><div class="card stat hi"><small>Collected (Dec)</small><strong>₹1,84,500</strong></div><div class="card stat"><small>Salaries (Payroll)</small><strong>₹1,10,000</strong></div><div class="card stat"><small>Expenses</small><strong id="cg-exp">₹48,200</strong></div><div class="card stat"><small>Profit</small><strong id="cg-profit">₹26,300</strong></div></div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><div class="card-head"><h2>9 · Break-even</h2><span class="cg-st cg-live">Live v2.16</span></div><div class="card-body"><table><tbody><tr><td>Patients seen</td><td>369</td></tr><tr><td>Days open</td><td>26</td></tr><tr><td>Patients a day (average)</td><td>14.2</td></tr><tr><td>Average fee collected</td><td>₹500</td></tr><tr><td><b>Patients a day needed to break even</b></td><td><b id="cg-be">13</b></td></tr></tbody></table><p class="small muted">(salaries + expenses) ÷ average fee ÷ days open. Free visits count nothing.</p></div></article>
+      <article class="card"><div class="card-head"><h2>10 · Expense log</h2><span class="cg-st cg-live">Live v2.16</span></div><div class="card-body">
+        <div class="actions" style="flex-wrap:wrap"><select class="in" id="cg-cat"><option>Rent</option><option>Electricity</option><option>Medicines and supplies</option><option>Printing</option><option>Other</option></select><input class="in" id="cg-amt" type="number" placeholder="₹" style="width:100px"><button class="btn small" data-k="exp">Add</button></div>
+        <table style="margin-top:8px"><tbody id="cg-explist"><tr><td>1 Dec</td><td>Rent</td><td>₹35,000</td><td><a href="#" data-k="rm">Remove</a></td></tr><tr><td>9 Dec</td><td>Electricity</td><td>₹6,400</td><td><a href="#" data-k="rm">Remove</a></td></tr><tr><td>14 Dec</td><td>Printing</td><td>₹6,800</td><td><a href="#" data-k="rm">Remove</a></td></tr></tbody></table>
+        <p class="small muted">Removed expenses can be restored.</p></div></article>
+    </div>
+  </div>
+
+  <div class="cg-p" data-p="bp" hidden><div class="grid g2">
+    <article class="card span2"><div class="card-head"><h2>6 · BP and sugar chart: Asha R.</h2><span class="cg-st cg-build">v2.17</span></div><div class="card-body">
+      <div class="notice warn">HbA1c is due: none recorded in the check-up interval.</div>
+      <svg viewBox="0 0 640 200" width="100%" style="max-width:640px;margin-top:10px" role="img" aria-label="BP chart"><line x1="40" x2="640" y1="62" y2="62" stroke="#9ca3af" stroke-dasharray="4 4"/><text x="4" y="66" font-size="11" fill="#6b7280">140</text><line x1="40" x2="640" y1="128" y2="128" stroke="#9ca3af" stroke-dasharray="4 4"/><text x="4" y="132" font-size="11" fill="#6b7280">90</text>
+      <polyline fill="none" stroke="#b91c1c" stroke-width="2" points="40,40 190,48 340,58 490,66 630,72"/><polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="40,118 190,121 340,126 490,131 630,134"/><text x="40" y="194" font-size="11" fill="#6b7280">Oct</text><text x="630" y="194" font-size="11" fill="#6b7280" text-anchor="end">Dec</text></svg>
+      <p class="small"><span style="color:#b91c1c">● Systolic</span> &nbsp; <span style="color:#1d4ed8">● Diastolic</span> (from vitals at each visit)</p>
+    </div></article>
+    <article class="card"><div class="card-head"><h3>Add a reading</h3></div><div class="card-body"><div class="actions" style="flex-wrap:wrap"><select class="in"><option>Fasting sugar (mg/dL)</option><option>After-meal sugar</option><option>Random sugar</option><option>HbA1c (%)</option></select><input class="in" type="number" value="132" style="width:90px"><button class="btn small" data-k="toast" data-v="Reading added (sample)">Add</button></div><p class="small muted">Values outside a sensible range are refused to catch typing mistakes. Readings can be removed and restored.</p></div></article>
+    <article class="card"><div class="card-head"><h3>Regular check-up plan</h3></div><div class="card-body"><label><input type="checkbox" checked> Diabetes (HbA1c recall)</label><br><label><input type="checkbox" checked> Blood pressure</label><p>Every <b>3 months</b> · next check-up <b>2 Apr 2027</b></p><p class="small muted">Moves on by itself at each completed visit. Reminder email 3 days before ("your regular check-up is due", nothing medical). Reception sees "HbA1c due".</p></div></article>
+  </div></div>
+
+  <div class="cg-p" data-p="vax" hidden><div class="grid g2">
+    <article class="card span2"><div class="card-head"><h2>7 · Vaccination card: Zoya (born 14 Jul 2026)</h2><span class="cg-st cg-build">v2.17</span></div><div class="card-body">
+      <p class="small muted">Schedule: IAP ACVIP 2023. The doctor decides each dose; brands, catch-up and high-risk doses can differ.</p>
+      <div class="scroll"><table class="cg-vax"><thead><tr><th>Dose</th><th>Due from</th><th>Status</th><th>Given on</th></tr></thead><tbody id="cg-vax"></tbody></table></div>
+      <p class="small muted">Parent gets an email 3 days before a dose is due; it names no vaccine, only the date. Reception sees "Vaccines due: N".</p>
+    </div></article>
+  </div></div>
+
+  <div class="cg-p" data-p="pkg" hidden>
+    <p class="small muted"><span class="cg-st cg-build">v2.17</span> Public page /health-packages. Sample names and prices: the doctor sets the real list and prices.</p>
+    <div class="cg-pk">
+      <div class="card"><h3>Basic health check</h3><p class="small muted">Adults who want a yearly check</p><div class="big" style="font-size:26px">₹999</div><ul class="small"><li>Doctor consultation</li><li>BP, pulse, weight, BMI</li><li>Fasting blood sugar</li><li>Lipid profile</li></ul><button class="btn small" data-k="toast" data-v="Opens /book?package=1 with the package chosen (sample)">Book this package</button></div>
+      <div class="card"><h3>Diabetes check</h3><p class="small muted">For people with diabetes, every 3 months</p><div class="big" style="font-size:26px">₹1,299</div><ul class="small"><li>Doctor consultation</li><li>Fasting and after-meal sugar</li><li>HbA1c</li><li>Foot check</li></ul><button class="btn small" data-k="toast" data-v="Opens /book?package=2 (sample)">Book this package</button></div>
+      <div class="card"><h3>Child wellness</h3><p class="small muted">Growth and vaccination review</p><div class="big" style="font-size:26px">₹699</div><ul class="small"><li>Pediatric consultation</li><li>Height, weight, growth chart</li><li>Vaccination card review</li></ul><button class="btn small" data-k="toast" data-v="Opens /book?package=3 (sample)">Book this package</button></div>
+    </div>
+    <div class="notice" style="margin-top:12px">Price is fixed on the day of booking. Offers and promo codes don't apply to packages. Reception's booking list shows "Package: name, ₹price"; paying online charges the package price.</div>
+  </div>
+
+  <div class="cg-p" data-p="login" hidden><div class="grid g2">
+    <article class="card"><div class="card-head"><h2>11 · Two-step staff login</h2><span class="cg-st cg-plan">Release 3</span></div><div class="card-body" style="text-align:center">
+      <p>Password accepted. Enter the 6-digit code from your authenticator app.</p><div class="cg-code"><input maxlength="1" value="4"><input maxlength="1" value="8"><input maxlength="1" value="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></div>
+      <p class="small muted" style="margin-top:10px"><label><input type="checkbox"> Trust this clinic computer for 30 days</label></p><button class="btn small" data-k="toast" data-v="Signed in (sample)">Verify</button>
+    </div></article>
+    <article class="card"><div class="card-head"><h3>Rules (planned)</h3></div><div class="card-body small"><ul><li>Required for admin, doctor, accounts and HR roles; optional for others at first.</li><li>Authenticator app codes (no SMS until DLT is done); one-time backup codes printed once.</li><li>Admin can reset a lost phone; every reset is logged.</li></ul></div></article>
+  </div></div>
+
+  <div class="cg-p" data-p="lang" hidden><div class="grid g2">
+    <article class="card span2 cg-lang"><div class="card-head"><h2>4 · Telugu, Hindi and Urdu website</h2><span class="cg-st cg-plan">Release 3</span></div><div class="card-body">
+      <div class="actions"><button class="btn small" data-k="lang" data-v="en">English</button><button class="btn outline small" data-k="lang" data-v="te">తెలుగు</button><button class="btn outline small" data-k="lang" data-v="hi">हिन्दी</button><button class="btn outline small" data-k="lang" data-v="ur">اردو</button></div>
+      <div id="cg-langbox" style="margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:14px"></div>
+      <div class="notice warn" style="margin-top:10px">Draft translations by Claude. A native speaker must review every page before it goes live, especially medical wording. Urdu pages read right to left.</div>
+    </div></article>
+  </div></div>
+</section>
 <section class="monitor" id="monitor" hidden aria-label="Waiting-room monitor">
   <header style="display:flex;justify-content:space-between;align-items:center"><div><h1 style="font-size:28px;color:#fff">Ruby Health Care Center</h1><span style="color:#9fd3cd">Live OPD queue · please wait for your token</span></div><span id="clock" style="font-size:22px"></span></header>
   <div class="mon-main"><div class="mon-box mon-now"><div class="lbl">Now serving</div><div class="nm" id="m-name"></div><div class="tk" id="m-token"></div><p>Please go to the consultation room</p></div><div class="grid" style="align-content:start"><div class="mon-box"><h2 style="color:#fff">Next</h2><div id="m-next"></div></div><div class="mon-box"><h2 style="color:#fff">Waiting</h2><div id="m-wait"></div></div></div></div>
@@ -437,8 +559,8 @@ function renderMessages(){$('#mb').innerHTML=Object.entries(BOX).map(([k,[l]])=>
  $('#mb-title').textContent=BOX[H.box][0];const list=H.mails.filter(m=>H.box==='all'||m.box===H.box);
  $('#mails').innerHTML=list.map(m=>`<div class="mailrow ${m.dir}" data-a="openmail" data-v="${H.mails.indexOf(m)}"><div><span class="pill ${BOX[m.box][1]}">${esc(BOX[m.box][0].split(' ')[0])}</span><br><small>${esc(m.dir==='in'?m.from:'to patient / staff')}</small></div><div><b>${esc(m.subj)}</b><br><small>${esc(m.snip)}</small><br><span class="tag" style="margin-top:4px">${esc(m.link)}</span></div><small>${esc(m.t)}</small></div>`).join('')||'<p class="muted" style="padding:14px">No mail here.</p>'}
 const nowT=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
-const TITLES={public:'Public website',patient:'Patient app',reception:'Reception and check-in',doctor:'Doctor desk',partner:'Partner view: pharmacy, lab, X-ray',telecaller:'Telecaller console',admin:'Clinic admin',staff:'Staff app',hr:'HR, attendance and payroll',careers:'Careers and hiring',messages:'Messages: all clinic email in one place'};
-const R={public(){},patient:renderPatient,reception:renderQueues,doctor(){renderQueues();renderConsult();renderInbox()},partner:renderPartner,telecaller(){},admin:renderAdmin,staff:()=>typeof renderStaff==='function'&&renderStaff(),hr:()=>typeof renderHR==='function'&&renderHR(),careers:()=>typeof renderCareers==='function'&&renderCareers(),messages:()=>typeof renderMessages==='function'&&renderMessages()};
+const TITLES={public:'Public website',patient:'Patient app',reception:'Reception and check-in',doctor:'Doctor desk',partner:'Partner view: pharmacy, lab, X-ray',telecaller:'Telecaller console',admin:'Clinic admin',staff:'Staff app',hr:'HR, attendance and payroll',careers:'Careers and hiring',messages:'Messages: all clinic email in one place',care:'Care and growth: the 12 additions'};
+const R={public(){},patient:renderPatient,reception:renderQueues,doctor(){renderQueues();renderConsult();renderInbox()},partner:renderPartner,telecaller(){},admin:renderAdmin,staff:()=>typeof renderStaff==='function'&&renderStaff(),hr:()=>typeof renderHR==='function'&&renderHR(),careers:()=>typeof renderCareers==='function'&&renderCareers(),messages:()=>typeof renderMessages==='function'&&renderMessages(),care:()=>typeof renderCare==='function'&&renderCare()};
 function go(v){if(!TITLES[v])v='public';document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));$('#title').textContent=TITLES[v];R[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -682,6 +804,31 @@ setInterval(()=>{if(!$('#v-staff').hidden)qrDraw()},60000);
 if(['staff','hr','careers','messages'].includes(location.hash.slice(1)))go(location.hash.slice(1));
 
 }
+</script>
+<script>
+/* Care and growth view (items 1-12). Sample data only. */
+(function(){
+const q=s=>document.querySelector(s);
+let ahead=3,stars=0,expTotal=48200;
+const VAX=[['BCG','14 Jul 2026','given','14 Jul 2026'],['Hepatitis B 1','14 Jul 2026','given','14 Jul 2026'],['DTwP/DTaP 1, IPV 1, Hib 1, PCV 1, Rotavirus 1','25 Aug 2026','given','26 Aug 2026'],['DTwP/DTaP 2, IPV 2, Hib 2, PCV 2, Rotavirus 2','22 Sep 2026','given','24 Sep 2026'],['DTwP/DTaP 3, IPV 3, Hib 3, PCV 3','20 Oct 2026','overdue',''],['Influenza 1','12 Jan 2027','due',''],['Typhoid conjugate','12 Jan 2027','due',''],['MMR 1','14 Apr 2027','upcoming',''],['Hepatitis A 1','14 Jul 2027','upcoming','']];
+const LANG={en:['ltr','Book a visit','Clinic timings','Emergency? Call 108 or 112.'],te:['ltr','అపాయింట్‌మెంట్ బుక్ చేయండి','క్లినిక్ సమయాలు','అత్యవసరమా? 108 లేదా 112కి కాల్ చేయండి.'],hi:['ltr','अपॉइंटमेंट बुक करें','क्लिनिक का समय','आपातकाल? 108 या 112 पर कॉल करें।'],ur:['rtl','اپوائنٹمنٹ بک کریں','کلینک کے اوقات','ایمرجنسی؟ 108 یا 112 پر کال کریں۔']};
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+function lang(v){const [dir,a,b,c]=LANG[v];q('#cg-langbox').innerHTML=`<div dir="${dir}"><button class="btn">${a}</button><h3 style="margin-top:12px">${b}</h3><p class="notice ruby">${c}</p></div>`;document.querySelectorAll('[data-k="lang"]').forEach(x=>x.classList.toggle('outline',x.dataset.v!==v))}
+function money(){q('#cg-exp').textContent=inr(expTotal);const p=184500-110000-expTotal;q('#cg-profit').textContent=(p<0?'−':'')+inr(Math.abs(p));q('#cg-be').textContent=Math.ceil((110000+expTotal)/500/26)}
+function render(){q('#cg-vax').innerHTML=VAX.map(r=>`<tr class="${r[2]}"><td>${r[0]}</td><td>${r[1]}</td><td>${{given:'Given',overdue:'<b style="color:#b91c1c">Overdue</b>',due:'<b style="color:#b45309">Due now</b>',upcoming:'Upcoming'}[r[2]]}</td><td>${r[3]}</td></tr>`).join('');
+ q('#cg-stars').innerHTML=[1,2,3,4,5].map(i=>`<button data-k="star" data-v="${i}" class="${i<=stars?'on':''}" aria-label="${i} stars">★</button>`).join('');lang('en');money()}
+window.renderCare=render;
+const K={tab:v=>{document.querySelectorAll('[data-k="tab"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));document.querySelectorAll('.cg-p').forEach(p=>p.hidden=p.dataset.p!==v)},
+ next:()=>{ahead=Math.max(0,ahead-1);q('#cg-ahead').textContent=ahead?`${ahead} patient${ahead>1?'s':''} ahead of you`:'It\'s your turn: please go to the doctor\'s room';q('#cg-mins').textContent=ahead?`about ${ahead*7} minutes`:''},
+ star:v=>{stars=+v;render()},
+ fb:()=>{q('#cg-fbmsg').textContent=stars?'Thank you. Only the clinic sees this.':'Choose a rating first.';if(stars)q('#cg-fblist').insertAdjacentHTML('afterbegin',`<tr><td>Today</td><td>${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</td><td>(new)</td></tr>`)},
+ exp:()=>{const a=+q('#cg-amt').value;if(a>0){expTotal+=a;q('#cg-explist').insertAdjacentHTML('beforeend',`<tr><td>Today</td><td>${q('#cg-cat').value}</td><td>${inr(a)}</td><td><a href="#" data-k="rm">Remove</a></td></tr>`);q('#cg-amt').value='';money()}},
+ rm:(v,b)=>{const row=b.closest('tr');const amt=+row.children[2].textContent.replace(/[^\d]/g,'');const removed=row.classList.toggle('muted');row.style.opacity=removed?.45:1;b.textContent=removed?'Restore':'Remove';expTotal+=removed?-amt:amt;money()},
+ lang:v=>lang(v),
+ toast:v=>toast(v)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();K[b.dataset.k]?.(b.dataset.v,b)});
+if(location.hash==='#care')render();
+})();
 </script>
 
 

@@ -13,6 +13,7 @@ dependencies:
     - navigation
     - node
     - path
+    - ruby_care
     - ruby_clinic
     - ruby_queue
     - ruby_records
@@ -35,9 +36,11 @@ permissions:
   - 'edit any service content'
   - 'edit own doctor content'
   - 'order tests'
+  - 'record care readings'
   - 'record consultations'
   - 'record data requests'
   - 'record own attendance'
+  - 'record vaccinations'
   - 'request attendance correction'
   - 'request own staff leave'
   - 'review results'

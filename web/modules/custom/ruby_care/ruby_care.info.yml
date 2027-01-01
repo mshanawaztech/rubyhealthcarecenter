@@ -1,0 +1,9 @@
+name: Ruby Care
+type: module
+description: 'Care that brings patients back: BP and sugar tracking with check-up recalls, the children''s vaccination schedule (IAP 2023) with reminders, and health check-up packages.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - ruby_queue:ruby_queue
+  - ruby_booking:ruby_booking
+  - ruby_clinic:ruby_clinic

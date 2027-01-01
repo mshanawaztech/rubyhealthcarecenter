@@ -1,0 +1,11 @@
+.rb-vaccine--overdue td { background: #fef2f2; }
+.rb-vaccine--overdue td:nth-child(3) { color: #b91c1c; font-weight: 600; }
+.rb-vaccine--due td { background: #fffbeb; }
+.rb-vaccine--due td:nth-child(3) { color: #b45309; font-weight: 600; }
+.rb-vaccine--given td { color: #4b5563; }
+.rb-care-chart-wrap { margin: 0.5rem 0 1rem; }
+.rb-packages { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1rem 0; }
+.rb-package { border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem 1.25rem; background: #fff; display: flex; flex-direction: column; }
+.rb-package h2 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+.rb-package__price { font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0 0.75rem; }
+.rb-package ul { margin: 0 0 1rem; padding-left: 1.2rem; flex: 1; }
