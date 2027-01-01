@@ -47,6 +47,7 @@ module:
   ruby_queue: 0
   ruby_records: 0
   ruby_site: 0
+  ruby_summary: 0
   schema_metatag: 0
   shield: 0
   simple_sitemap: 0

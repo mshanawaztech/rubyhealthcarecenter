@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'ruby-clinic-v1';
+const CACHE_NAME = 'ruby-clinic-v2';
 const OFFLINE_URL = '/offline.html';
 const THEME_ASSET_PREFIX = '/themes/custom/ruby/';
 const STATIC_ASSET = /\.(?:css|js|png|jpe?g|svg|webp|woff2?)$/i;

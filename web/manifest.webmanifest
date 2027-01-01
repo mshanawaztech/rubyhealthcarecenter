@@ -1,12 +1,15 @@
 {
   "name": "Ruby Health Care Center",
   "short_name": "Ruby Clinic",
-  "description": "Ruby Health Care Center appointments, reception and clinic portal.",
-  "start_url": "/",
+  "description": "Book a visit at Ruby Health Care Center, Gachibowli: general medicine and pediatric OPD.",
+  "id": "/",
+  "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f7fbfa",
   "theme_color": "#0b6f72",
+  "lang": "en-IN",
+  "categories": ["health", "medical"],
   "icons": [
     {
       "src": "/themes/custom/ruby/images/icon-192.png",
@@ -17,6 +20,18 @@
       "src": "/themes/custom/ruby/images/logo-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a visit",
+      "url": "/book?source=app",
+      "icons": [{"src": "/themes/custom/ruby/images/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    },
+    {
+      "name": "Contact the clinic",
+      "url": "/contact?source=app",
+      "icons": [{"src": "/themes/custom/ruby/images/icon-192.png", "sizes": "192x192", "type": "image/png"}]
     }
   ]
 }
