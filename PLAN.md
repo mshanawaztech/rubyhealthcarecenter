@@ -2,7 +2,7 @@
 
 > End-to-end plan for taking Ruby Health Care Center (OPD clinic, Gachibowli, Hyderabad) from a launch website to a patient portal, a mobile app and a marketing engine for online bookings.
 >
-> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.18.0` (1 Jan 2027): 11 of the 12 care and growth items are live; `v2.19.0` (Telugu, Hindi and Urdu website) is releasing. See §5.1b and §14.
+> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.19.0` (1 Jan 2027): all 12 care and growth items are live, including the Telugu, Hindi and Urdu website. See §5.1b and §14.
 
 ---
 
@@ -157,7 +157,8 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.16.0` (1 Jan 2027) | Items 1, 2, 3, 5, 9, 10 and 12 of §5.1b |
 | `v2.17.0` (1 Jan 2027) | Items 6, 7 and 8 of §5.1b |
 | `v2.18.0` (1 Jan 2027) | Item 11 of §5.1b: two-step staff login |
-| `v2.19.0` (releasing) | Item 4 of §5.1b: Telugu, Hindi and Urdu website |
+| `v2.19.0` (1 Jan 2027) | Item 4 of §5.1b: Telugu, Hindi and Urdu website |
+| `v2.19.1` (releasing) | Opening hours per language; config sync path fixed for production's status report |
 
 
 
@@ -204,7 +205,7 @@ Twelve additions to bring patients back, grow bookings and show whether the clin
 | 1 | Email reminders: booking (day before) and doctor follow-up (2 days before, skipped if already booked) | v2.16.0 | `ruby_engage` | ✅ Live |
 | 2 | Live "your turn" link: place in queue and minutes, no names, 36-hour link; emailed on joining, WhatsApp button at reception | v2.16.0 | `ruby_engage` | ✅ Live |
 | 3 | Google review request in the after-visit email | v2.16.0 | `ruby_engage` | ✅ Live (needs the review URL in settings) |
-| 4 | Telugu, Hindi and Urdu website at `/te`, `/hi`, `/ur` (Urdu right to left): public pages, booking, packages, call-back form, services and camp; emails, Ask Ruby answers and staff screens stay English | v2.19.0 | core language modules; `ruby_site/translations/*.po` | 🔨 Releasing |
+| 4 | Telugu, Hindi and Urdu website at `/te`, `/hi`, `/ur` (Urdu right to left): public pages, booking, packages, call-back form, services and camp; emails, Ask Ruby answers and staff screens stay English | v2.19.0 | core language modules; `ruby_site/translations/*.po` | ✅ Live |
 | 5 | Referral codes: friend gets ₹50 off a first visit; referrer gets a THANKS code (₹50, 90 days, their mobile only) | v2.16.0 | `ruby_promotions` | ✅ Live |
 | 6 | BP and sugar tracker: BP chart from visit vitals, sugar and HbA1c readings, regular check-up plan with recall and "HbA1c due" at reception | v2.17.0 | `ruby_care` | ✅ Live |
 | 7 | Children's vaccination card (IAP ACVIP 2023 schedule) with due, overdue and given doses, and parent reminders 3 days ahead | v2.17.0 | `ruby_care` | ✅ Live |
@@ -443,14 +444,12 @@ For a complete clickable review of the public website and Phase 2 operational ro
 
 _Update this section at the end of every working session, so work can continue from any computer._
 
-**As of 1 Jan 2027 (night)**
-- **Production:** tag `v2.18.0`: two-step login is on, and your account is set up with recovery codes.
-- **Open branch:** `feature/languages` (v2.19.0, item 4): Telugu, Hindi and Urdu public site, 266 strings per language; services and camp translated by deploy hook `ruby_site_deploy_10003`; setup in `scripts/languages-setup-local.php`.
+**As of 1 Jan 2027 (late night)**
+- **Production:** tag `v2.19.0`. All 12 care and growth items are live; `/te`, `/hi` and `/ur` checked on production.
+- **Open branch:** `fix/timings-config-path` (v2.19.1): opening hours in Telugu, Hindi and Urdu under **Clinic details** (pre-filled by deploy hook `ruby_site_deploy_10004`, English when a box is empty); absolute config sync path so the production status report has no error.
 - **Next steps:**
-  1. Finish v2.19.0: tests, phpcs, push, merge, check `/te`, `/hi`, `/ur` on staging, tag.
-  2. Ruby, Malan and the doctor read the three languages on staging; wording fixes go into the `.po` files.
+  1. Release v2.19.1, then check the status report on production and the timings on `/hi`.
+  2. Ruby, Malan and the doctor read `/te`, `/hi` and `/ur`; wording fixes go into the `.po` files.
   3. Ruby and Malan set up two-step login; doctors when their accounts exist.
   4. On production: packages, check-up plans, vaccination cards; Google review link when the Business Profile is live.
-  5. Small fix: full config sync path on production (status report error).
-- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md). A new computer makes its own local `keys/tfa.key` (technical runbook, Two-step login); never copy a server key.
-- **All 12 care and growth items are built** once v2.19.0 is tagged.
+- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md). A new computer makes its own local `keys/tfa.key`; never copy a server key.

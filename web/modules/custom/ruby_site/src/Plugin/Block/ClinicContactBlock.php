@@ -5,6 +5,7 @@ namespace Drupal\ruby_site\Plugin\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\ruby_site\ClinicHours;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -26,11 +27,19 @@ class ClinicContactBlock extends BlockBase implements ContainerFactoryPluginInte
   protected $configFactory;
 
   /**
+   * The language manager.
+   *
+   * @var \Drupal\Core\Language\LanguageManagerInterface
+   */
+  protected $languageManager;
+
+  /**
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     $instance = new static($configuration, $plugin_id, $plugin_definition);
     $instance->configFactory = $container->get('config.factory');
+    $instance->languageManager = $container->get('language_manager');
     return $instance;
   }
 
@@ -112,7 +121,7 @@ class ClinicContactBlock extends BlockBase implements ContainerFactoryPluginInte
       '#phone' => $value('phone'),
       '#whatsapp' => $value('whatsapp'),
       '#email' => $value('email'),
-      '#opening_hours' => $value('opening_hours'),
+      '#opening_hours' => ClinicHours::forLanguage($clinic, $this->languageManager->getCurrentLanguage()->getId()) ?: ($this->configuration['opening_hours'] ?? ''),
       '#attached' => ['library' => ['ruby_site/clinic-actions']],
       '#cache' => ['tags' => $clinic->getCacheTags()],
     ];

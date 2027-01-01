@@ -259,3 +259,47 @@ function ruby_site_deploy_10003_translate_services() {
   }
   return $added . ' translations added.' . ($skipped ? ' Changed since launch, so left in English: ' . implode(', ', $skipped) . '.' : '');
 }
+
+/**
+ * Fills the Telugu, Hindi and Urdu opening hours from the English ones.
+ *
+ * Only the shift names are translated ("Morning OPD", "Evening OPD" and a few
+ * day words); times stay as typed. A box staff already filled in is kept.
+ */
+function ruby_site_deploy_10004_translated_hours() {
+  $words = [
+    'te' => [
+      'Morning OPD' => 'ఉదయం OPD',
+      'Evening OPD' => 'సాయంత్రం OPD',
+      'Sunday closed' => 'ఆదివారం సెలవు',
+      'Closed' => 'సెలవు',
+    ],
+    'hi' => [
+      'Morning OPD' => 'सुबह की OPD',
+      'Evening OPD' => 'शाम की OPD',
+      'Sunday closed' => 'रविवार बंद',
+      'Closed' => 'बंद',
+    ],
+    'ur' => [
+      'Morning OPD' => 'صبح کی OPD',
+      'Evening OPD' => 'شام کی OPD',
+      'Sunday closed' => 'اتوار بند',
+      'Closed' => 'بند',
+    ],
+  ];
+  $clinic = \Drupal::configFactory()->getEditable('ruby_site.settings');
+  $english = (string) $clinic->get('opening_hours');
+  $filled = [];
+  foreach ($words as $langcode => $map) {
+    $key = 'opening_hours_' . $langcode;
+    if (trim((string) $clinic->get($key)) !== '') {
+      continue;
+    }
+    $clinic->set($key, $english === '' ? '' : strtr($english, $map));
+    if ($english !== '') {
+      $filled[] = $langcode;
+    }
+  }
+  $clinic->save();
+  return $filled ? 'Opening hours filled for: ' . implode(', ', $filled) . '.' : 'Nothing to fill.';
+}

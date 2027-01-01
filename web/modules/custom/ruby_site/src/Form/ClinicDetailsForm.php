@@ -11,6 +11,15 @@ use Drupal\Core\Form\FormStateInterface;
 class ClinicDetailsForm extends ConfigFormBase {
 
   /**
+   * The other languages of the public site, labelled in their own script.
+   */
+  private const LANGUAGES = [
+    'te' => 'తెలుగు (Telugu)',
+    'hi' => 'हिन्दी (Hindi)',
+    'ur' => 'اردو (Urdu)',
+  ];
+
+  /**
    * {@inheritdoc}
    */
   public function getFormId() {
@@ -63,6 +72,21 @@ class ClinicDetailsForm extends ConfigFormBase {
       '#rows' => 3,
       '#default_value' => $config->get('opening_hours'),
     ];
+    $form['opening_hours_translated'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Opening hours in Telugu, Hindi and Urdu'),
+      '#description' => $this->t('Shown on those language pages. Leave a box empty to show the English hours there. Change these when you change the English hours.'),
+      '#open' => TRUE,
+    ];
+    foreach (self::LANGUAGES as $langcode => $label) {
+      $form['opening_hours_translated']['opening_hours_' . $langcode] = [
+        '#type' => 'textarea',
+        '#title' => $label,
+        '#rows' => 3,
+        '#default_value' => $config->get('opening_hours_' . $langcode),
+        '#attributes' => ['lang' => $langcode, 'dir' => $langcode === 'ur' ? 'rtl' : 'ltr'],
+      ];
+    }
     return parent::buildForm($form, $form_state);
   }
 
@@ -84,7 +108,11 @@ class ClinicDetailsForm extends ConfigFormBase {
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $config = $this->config('ruby_site.settings');
-    foreach (['phone', 'whatsapp', 'email', 'address', 'opening_hours'] as $key) {
+    $keys = ['phone', 'whatsapp', 'email', 'address', 'opening_hours'];
+    foreach (array_keys(self::LANGUAGES) as $langcode) {
+      $keys[] = 'opening_hours_' . $langcode;
+    }
+    foreach ($keys as $key) {
       $config->set($key, trim((string) $form_state->getValue($key)));
     }
     $config->save();

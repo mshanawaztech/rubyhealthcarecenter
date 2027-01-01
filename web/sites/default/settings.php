@@ -21,6 +21,13 @@ if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
   require $ddev_settings;
 }
 
+// The config folder is given relative to the web folder. Production serves the
+// site from public_html, so a relative path points at the wrong place there;
+// make it absolute (this also covers settings.local.php).
+if (!str_starts_with($settings['config_sync_directory'], '/')) {
+  $settings['config_sync_directory'] = $app_root . '/' . $settings['config_sync_directory'];
+}
+
 // Two-step login (TFA): its encryption key is a file outside the website and
 // outside git, next to the private files folder: ~/rhc-prod/keys/tfa.key on
 // production, keys/tfa.key in the repo folder locally. See the technical
