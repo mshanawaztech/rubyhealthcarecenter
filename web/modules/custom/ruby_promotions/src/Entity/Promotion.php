@@ -87,8 +87,8 @@ final class Promotion extends ContentEntityBase {
   public function describe(): string {
     $value = (float) $this->get('value')->value;
     return $this->get('kind')->value === 'amount'
-      ? '₹' . number_format($value) . ' off'
-      : rtrim(rtrim(number_format($value, 1), '0'), '.') . '% off';
+      ? (string) new TranslatableMarkup('₹@amount off', ['@amount' => number_format($value)])
+      : (string) new TranslatableMarkup('@percent% off', ['@percent' => rtrim(rtrim(number_format($value, 1), '0'), '.')]);
   }
 
   /**

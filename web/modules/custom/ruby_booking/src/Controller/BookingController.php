@@ -84,8 +84,8 @@ final class BookingController extends ControllerBase {
         $this->t('When'),
         $this->bookings->slotLabel((string) $booking->get('booking_date')->value, (string) $booking->get('shift')->value),
       ],
-      [$this->t('Visit'), Booking::VISIT_TYPES[$booking->get('visit_type')->value] ?? ''],
-      [$this->t('Status'), Booking::STATUSES[$booking->status()] ?? $booking->status()],
+      [$this->t('Visit'), Booking::visitTypeLabels()[$booking->get('visit_type')->value] ?? ''],
+      [$this->t('Status'), Booking::statusLabels()[$booking->status()] ?? $booking->status()],
     ];
     $items = [];
     foreach ($rows as [$label, $value]) {

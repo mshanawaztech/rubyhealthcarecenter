@@ -1,0 +1,10 @@
+display:
+  default:
+    display_options:
+      fields:
+        status:
+          label: स्थिति
+      filters:
+        status:
+          group_info:
+            label: स्थिति

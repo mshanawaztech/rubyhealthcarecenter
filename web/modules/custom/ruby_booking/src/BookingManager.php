@@ -18,6 +18,7 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
 use Drupal\ruby_booking\Entity\Booking;
 use Drupal\ruby_queue\Entity\Patient;
@@ -33,6 +34,8 @@ use Psr\Log\LoggerInterface;
  * share of each shift can be booked online, so walk-ins always have room.
  */
 final class BookingManager {
+
+  use StringTranslationTrait;
 
   /**
    * Bookings allowed per address per hour.
@@ -142,7 +145,9 @@ final class BookingManager {
       if ($slot['remaining'] < 1) {
         continue;
       }
-      $left = $slot['remaining'] <= 5 ? sprintf('only %d left', $slot['remaining']) : 'places available';
+      $left = $slot['remaining'] <= 5
+        ? $this->formatPlural($slot['remaining'], 'only 1 left', 'only @count left')
+        : $this->t('places available');
       $options[$slot['date'] . '|' . $slot['shift']] = $slot['label'] . ' · ' . $left;
     }
     return $options;
@@ -458,17 +463,36 @@ final class BookingManager {
   }
 
   /**
+   * A booking problem in the page's language, for showing to the patient.
+   *
+   * Exceptions carry English for the logs; this gives the words to show.
+   */
+  public function problemText(\RuntimeException $problem): string {
+    $message = $problem->getMessage();
+    return (string) match ($message) {
+      'Too many bookings from this connection. Please call the clinic to book.' => $this->t('Too many bookings from this connection. Please call the clinic to book.'),
+      'Sorry, that shift has just filled up. Please choose another time.' => $this->t('Sorry, that shift has just filled up. Please choose another time.'),
+      'This mobile number already has a booking that day. Use the link in your confirmation to change it.' => $this->t('This mobile number already has a booking that day. Use the link in your confirmation to change it.'),
+      'This booking can no longer be changed.' => $this->t('This booking can no longer be changed.'),
+      'Sorry, that shift is full. Please choose another time.' => $this->t('Sorry, that shift is full. Please choose another time.'),
+      'This mobile number already has another booking that day.' => $this->t('This mobile number already has another booking that day.'),
+      'Too many codes asked for. Please wait an hour or call the clinic.' => $this->t('Too many codes asked for. Please wait an hour or call the clinic.'),
+      'Booking is busy just now. Please try again.' => $this->t('Booking is busy just now. Please try again.'),
+      default => $message,
+    };
+  }
+
+  /**
    * A slot as "Wed 31 Dec, Morning OPD (9:00 AM to 1:00 PM)".
    */
   public function slotLabel(string $date, string $shift): string {
     [$start, $end] = $this->queue->shiftWindow($shift);
-    return sprintf(
-      '%s, %s (%s to %s)',
-      $this->dayLabel($date),
-      $shift === 'evening' ? 'Evening OPD' : 'Morning OPD',
-      self::clock($start),
-      self::clock($end),
-    );
+    return (string) $this->t('@day, @shift (@start to @end)', [
+      '@day' => $this->dayLabel($date),
+      '@shift' => $shift === 'evening' ? $this->t('Evening OPD') : $this->t('Morning OPD'),
+      '@start' => self::clock($start),
+      '@end' => self::clock($end),
+    ]);
   }
 
   /**
@@ -477,13 +501,55 @@ final class BookingManager {
   public function dayLabel(string $date): string {
     $today = $this->queue->today();
     $day = new \DateTimeImmutable($date, new \DateTimeZone(QueueManager::TIMEZONE));
+    $label = (string) $this->t('@weekday @day @month', [
+      '@weekday' => $this->weekdays()[$day->format('D')],
+      '@day' => $day->format('j'),
+      '@month' => $this->months()[$day->format('M')],
+    ]);
     if ($date === $today) {
-      return 'Today, ' . $day->format('D j M');
+      return (string) $this->t('Today, @date', ['@date' => $label]);
     }
     if ($date === (new \DateTimeImmutable($today))->modify('+1 day')->format('Y-m-d')) {
-      return 'Tomorrow, ' . $day->format('D j M');
+      return (string) $this->t('Tomorrow, @date', ['@date' => $label]);
     }
-    return $day->format('D j M');
+    return $label;
+  }
+
+  /**
+   * Short weekday names in the page's language.
+   */
+  private function weekdays(): array {
+    $context = ['context' => 'Abbreviated weekday'];
+    return [
+      'Mon' => $this->t('Mon', [], $context),
+      'Tue' => $this->t('Tue', [], $context),
+      'Wed' => $this->t('Wed', [], $context),
+      'Thu' => $this->t('Thu', [], $context),
+      'Fri' => $this->t('Fri', [], $context),
+      'Sat' => $this->t('Sat', [], $context),
+      'Sun' => $this->t('Sun', [], $context),
+    ];
+  }
+
+  /**
+   * Short month names in the page's language.
+   */
+  private function months(): array {
+    $context = ['context' => 'Abbreviated month name'];
+    return [
+      'Jan' => $this->t('Jan', [], $context),
+      'Feb' => $this->t('Feb', [], $context),
+      'Mar' => $this->t('Mar', [], $context),
+      'Apr' => $this->t('Apr', [], $context),
+      'May' => $this->t('May', [], $context),
+      'Jun' => $this->t('Jun', [], $context),
+      'Jul' => $this->t('Jul', [], $context),
+      'Aug' => $this->t('Aug', [], $context),
+      'Sep' => $this->t('Sep', [], $context),
+      'Oct' => $this->t('Oct', [], $context),
+      'Nov' => $this->t('Nov', [], $context),
+      'Dec' => $this->t('Dec', [], $context),
+    ];
   }
 
   /**

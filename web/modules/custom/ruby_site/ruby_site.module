@@ -57,9 +57,9 @@ function ruby_site_theme() {
       ],
       'template' => 'pages/ruby-contact',
     ],
-    'ruby_privacy' => ['variables' => [], 'template' => 'pages/ruby-privacy'],
-    'ruby_terms' => ['variables' => [], 'template' => 'pages/ruby-terms'],
-    'ruby_disclaimer' => ['variables' => [], 'template' => 'pages/ruby-disclaimer'],
+    'ruby_privacy' => ['variables' => ['translated' => FALSE], 'template' => 'pages/ruby-privacy'],
+    'ruby_terms' => ['variables' => ['translated' => FALSE], 'template' => 'pages/ruby-terms'],
+    'ruby_disclaimer' => ['variables' => ['translated' => FALSE], 'template' => 'pages/ruby-disclaimer'],
   ];
 }
 

@@ -10,6 +10,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Lock\LockBackendInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\ruby_booking\Entity\Booking;
 use Drupal\ruby_payments\PaymentManager;
 use Drupal\ruby_promotions\Entity\Promotion;
@@ -24,6 +25,8 @@ use Drupal\ruby_queue\Entity\Visit;
  * cancelled booking releases its use, so the place goes back to the offer.
  */
 final class PromotionManager {
+
+  use StringTranslationTrait;
 
   /**
    * Rupees off for a friend's first visit, and for the referrer's thank-you.
@@ -103,35 +106,35 @@ final class PromotionManager {
     $starts = (int) $promotion->get('starts')->value;
     $expires = (int) $promotion->get('expires')->value;
     if ($promotion->isRemoved() || !$promotion->get('active')->value) {
-      return 'This code is not valid.';
+      return (string) $this->t('This code is not valid.');
     }
     if ($starts && $now < $starts) {
-      return 'This code is not valid yet.';
+      return (string) $this->t('This code is not valid yet.');
     }
     if ($expires && $now > $expires) {
-      return 'This code has expired.';
+      return (string) $this->t('This code has expired.');
     }
     if (!$promotion->allows($channel)) {
-      return $channel === 'online' ? 'This code can only be used at the clinic.' : 'This code is only for online bookings.';
+      return $channel === 'online' ? (string) $this->t('This code can only be used at the clinic.') : (string) $this->t('This code is only for online bookings.');
     }
     if ($this->remaining($promotion) === 0) {
-      return 'This offer has been fully used.';
+      return (string) $this->t('This offer has been fully used.');
     }
     $mobile = Patient::normaliseMobile($mobile);
     if ($mobile !== '' && $promotion->get('once_per_patient')->value && $this->usedBy($promotion, $mobile)) {
-      return 'This offer was already used for this mobile number.';
+      return (string) $this->t('This offer was already used for this mobile number.');
     }
     $only = (string) $promotion->get('only_mobile')->value;
     if ($only !== '' && $mobile !== '' && $mobile !== $only) {
-      return 'This code is for another patient.';
+      return (string) $this->t('This code is for another patient.');
     }
     $referrer = (string) $promotion->get('referrer_mobile')->value;
     if ($referrer !== '' && $mobile !== '') {
       if ($mobile === $referrer) {
-        return 'You cannot use your own referral code. Share it with a friend.';
+        return (string) $this->t('You cannot use your own referral code. Share it with a friend.');
       }
       if ($this->isKnownPatient($mobile)) {
-        return 'Referral codes are for a first visit only.';
+        return (string) $this->t('Referral codes are for a first visit only.');
       }
     }
     return NULL;

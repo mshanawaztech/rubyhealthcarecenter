@@ -1,0 +1,20 @@
+uuid: 984a8e1e-401c-493a-9ca8-39dfc55026e2
+langcode: en
+status: true
+dependencies:
+  module:
+    - language
+  theme:
+    - ruby
+id: ruby_language_switcher
+theme: ruby
+region: header
+weight: 20
+provider: null
+plugin: 'language_block:language_interface'
+settings:
+  id: 'language_block:language_interface'
+  label: Language
+  label_display: '0'
+  provider: language
+visibility: {  }

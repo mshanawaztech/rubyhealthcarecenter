@@ -1,0 +1,10 @@
+display:
+  default:
+    display_options:
+      fields:
+        status:
+          label: صورتحال
+      filters:
+        status:
+          group_info:
+            label: صورتحال

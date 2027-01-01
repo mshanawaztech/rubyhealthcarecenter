@@ -7,11 +7,11 @@
 #}
 <div class="layout-container">
   <div class="site-topbar">
-    <span>Ruby Health Care Center · Gachibowli, Hyderabad</span>
+    <span>Ruby Health Care Center · {{ 'Gachibowli, Hyderabad'|t }}</span>
     {% if logged_in %}
-      <a class="site-topbar__staff" href="/user" rel="nofollow">Staff area</a>
+      <a class="site-topbar__staff" href="{{ path('user.page') }}" rel="nofollow">{{ 'Staff area'|t }}</a>
     {% else %}
-      <a class="site-topbar__staff" href="/user/login" rel="nofollow">Staff login</a>
+      <a class="site-topbar__staff" href="{{ path('user.login') }}" rel="nofollow">{{ 'Staff login'|t }}</a>
     {% endif %}
   </div>
   {% if page.header or page.primary_menu %}
@@ -34,11 +34,11 @@
   <footer class="site-footer" role="contentinfo">
     {{ page.footer }}
     <div class="site-footer-bottom">
-      <span>© {{ 'now'|date('Y') }} Ruby Health Care Center, Gachibowli, Hyderabad</span>
+      <span>© {{ 'now'|date('Y') }} Ruby Health Care Center, {{ 'Gachibowli, Hyderabad'|t }}</span>
       <ul>
-        <li><a href="/privacy-policy">Privacy policy</a></li>
-        <li><a href="/terms-of-use">Terms of use</a></li>
-        <li><a href="/medical-disclaimer">Medical disclaimer</a></li>
+        <li><a href="{{ path('ruby_site.privacy') }}">{{ 'Privacy policy'|t }}</a></li>
+        <li><a href="{{ path('ruby_site.terms') }}">{{ 'Terms of use'|t }}</a></li>
+        <li><a href="{{ path('ruby_site.disclaimer') }}">{{ 'Medical disclaimer'|t }}</a></li>
       </ul>
     </div>
   </footer>

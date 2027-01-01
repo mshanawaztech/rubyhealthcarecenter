@@ -1,0 +1,9 @@
+uuid: b2f9d6c7-d7a0-4539-9165-12bddfae7578
+langcode: en
+status: true
+dependencies: {  }
+id: ur
+label: اردو
+direction: rtl
+weight: 3
+locked: false
