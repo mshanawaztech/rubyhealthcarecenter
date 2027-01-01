@@ -269,3 +269,12 @@ function _ruby_promotions_insert(array &$form, string $next_to, string $key, arr
   }
   $form = isset($out[$key]) ? $out : $form + [$key => $element];
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the reception phone booking form.
+ *
+ * Callers get the same launch offer and codes as online bookings.
+ */
+function ruby_promotions_form_ruby_booking_phone_alter(array &$form, FormStateInterface $form_state): void {
+  ruby_promotions_form_ruby_booking_book_alter($form, $form_state);
+}

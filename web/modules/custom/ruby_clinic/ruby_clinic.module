@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Url;
 use Symfony\Component\Mime\Address;
 
 /**
@@ -35,4 +36,49 @@ function ruby_clinic_mail(string $key, array &$message, array $params): void {
   $message['body'][] = t('Open it with the 6-digit code printed on the prescription slip you received at the clinic. The link works until @date.', ['@date' => $params['until'] ?? '']);
   $message['body'][] = t('For your privacy this email contains no medical details. If you did not visit Ruby Health Care Center, please ignore it.');
   $message['body'][] = t('Ruby Health Care Center, Gachibowli');
+}
+
+/**
+ * Implements hook_ruby_booking_phone_calls().
+ *
+ * Follow-ups due, so reception can call and book. Names and numbers only,
+ * never why the doctor asked them back.
+ */
+function ruby_clinic_ruby_booking_phone_calls(): array {
+  $records = \Drupal::service('ruby_clinic.records');
+  $today = \Drupal::service('ruby_queue.manager')->today();
+  $rows = [];
+  foreach ($records->followUpsDue() as $item) {
+    $patient = $item['patient'];
+    $mobile = (string) $patient->get('mobile')->value;
+    $when = match (TRUE) {
+      $item['date'] < $today => t('Overdue (@date)', ['@date' => date('j M', strtotime($item['date']))]),
+      $item['date'] === $today => t('Today'),
+      default => t('@date', ['@date' => date('D j M', strtotime($item['date']))]),
+    };
+    $rows[] = [
+      $patient->label(),
+      ['data' => ['#type' => 'link', '#title' => $mobile, '#url' => Url::fromUri('tel:+91' . $mobile)]],
+      $when,
+      [
+        'data' => [
+          '#type' => 'link',
+          '#title' => t('Book'),
+          '#url' => Url::fromRoute('ruby_booking.phone', [], ['query' => ['patient' => $patient->id()]]),
+          '#attributes' => ['class' => ['button', 'button--small']],
+        ],
+      ],
+    ];
+  }
+  return [
+    'follow_ups' => [
+      'title' => ['#markup' => '<h2>' . t('Follow-ups due') . '</h2><p>' . t('Patients the doctor asked to come back, from 3 days ago to 3 days ahead, who have not been seen again or booked.') . '</p>'],
+      'table' => [
+        '#type' => 'table',
+        '#header' => [t('Patient'), t('Mobile'), t('Follow-up'), ''],
+        '#rows' => $rows,
+        '#empty' => t('No follow-ups due.'),
+      ],
+    ],
+  ];
 }

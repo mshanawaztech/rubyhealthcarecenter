@@ -200,24 +200,35 @@ final class BookingManager {
   }
 
   /**
+   * Today's date at the clinic.
+   */
+  public function today(): string {
+    return $this->queue->today();
+  }
+
+  /**
    * Books a place.
    *
    * @param array $values
    *   Keys first_name, last_name, mobile, email, visit_type, date, shift.
    * @param string $ip
    *   The visitor's address, for flood control.
+   * @param string $channel
+   *   'online', or 'phone' when reception books for a caller. Phone
+   *   bookings are not limited per address and record who booked them.
    *
    * @throws \RuntimeException
    *   With a message safe to show the patient.
    */
-  public function book(array $values, string $ip): Booking {
-    if (!$this->flood->isAllowed('ruby_booking.book', self::BOOKINGS_PER_HOUR, 3600, $ip)) {
+  public function book(array $values, string $ip, string $channel = 'online'): Booking {
+    $phone = $channel === 'phone';
+    if (!$phone && !$this->flood->isAllowed('ruby_booking.book', self::BOOKINGS_PER_HOUR, 3600, $ip)) {
       throw new \RuntimeException('Too many bookings from this connection. Please call the clinic to book.');
     }
     $mobile = Patient::normaliseMobile((string) $values['mobile']);
     $date = (string) $values['date'];
     $shift = (string) $values['shift'];
-    $booking = $this->withLock($date, $shift, function () use ($values, $mobile, $date, $shift): Booking {
+    $booking = $this->withLock($date, $shift, function () use ($values, $mobile, $date, $shift, $phone): Booking {
       if ($this->remaining($date, $shift) < 1) {
         throw new \RuntimeException('Sorry, that shift has just filled up. Please choose another time.');
       }
@@ -237,12 +248,17 @@ final class BookingManager {
         'shift' => $shift,
         'status' => 'booked',
         'privacy_consent' => $this->time->getRequestTime(),
+        'channel' => $phone ? 'phone' : 'online',
+        'booked_by' => $phone ? $this->currentUser->id() : NULL,
       ]);
       $booking->save();
       return $booking;
     });
-    $this->flood->register('ruby_booking.book', 3600, $ip);
-    $this->logger->notice('Online booking @ref for @date @shift.', [
+    if (!$phone) {
+      $this->flood->register('ruby_booking.book', 3600, $ip);
+    }
+    $this->logger->notice('@how booking @ref for @date @shift.', [
+      '@how' => $phone ? 'Phone' : 'Online',
       '@ref' => $booking->label(),
       '@date' => $date,
       '@shift' => $shift,
@@ -314,7 +330,7 @@ final class BookingManager {
     $visit = $this->queue->addToQueue($patient, [
       'shift' => $booking->get('shift')->value,
       'visit_type' => $booking->get('visit_type')->value,
-      'source' => 'online',
+      'source' => $booking->isPhone() ? 'phone' : 'online',
     ]);
     $booking->set('status', 'checked_in')
       ->set('visit', $visit->id())

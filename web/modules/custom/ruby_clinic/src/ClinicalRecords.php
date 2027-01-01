@@ -73,6 +73,60 @@ final class ClinicalRecords {
   public const LINK_WINDOW = 3600;
 
   /**
+   * Patients whose follow-up is due, for reception to call.
+   *
+   * Finished consultations with a follow-up date from a few days ago to a
+   * few days ahead. Left out: patients seen again since, and patients who
+   * already have a booking from today on. No clinical details are returned.
+   *
+   * @return array<int, array{patient: \Drupal\ruby_queue\Entity\Patient, date: string}>
+   *   Patient and follow-up date, soonest first.
+   */
+  public function followUpsDue(int $back = 3, int $ahead = 3): array {
+    $today = new \DateTimeImmutable($this->queue->today());
+    $ids = $this->entityTypeManager->getStorage('ruby_consultation')->getQuery()->accessCheck(FALSE)
+      ->condition('status', 'final')
+      ->condition('follow_up', $today->modify("-$back day")->format('Y-m-d'), '>=')
+      ->condition('follow_up', $today->modify("+$ahead day")->format('Y-m-d'), '<=')
+      ->sort('follow_up')
+      ->range(0, 200)
+      ->execute();
+    $due = [];
+    foreach ($this->entityTypeManager->getStorage('ruby_consultation')->loadMultiple($ids) as $consultation) {
+      $patient = $consultation->get('patient')->entity;
+      if (!$patient instanceof Patient || isset($due[(int) $patient->id()])) {
+        continue;
+      }
+      $later = $this->entityTypeManager->getStorage('ruby_consultation')->getQuery()->accessCheck(FALSE)
+        ->condition('patient', $patient->id())
+        ->condition('id', $consultation->id(), '>')
+        ->count()
+        ->execute();
+      if ($later || $this->hasBookingAhead($patient, $today->format('Y-m-d'))) {
+        continue;
+      }
+      $due[(int) $patient->id()] = ['patient' => $patient, 'date' => (string) $consultation->get('follow_up')->value];
+    }
+    return array_values($due);
+  }
+
+  /**
+   * Whether a patient's mobile has an open booking from a date on.
+   */
+  private function hasBookingAhead(Patient $patient, string $date): bool {
+    $mobile = (string) $patient->get('mobile')->value;
+    if ($mobile === '' || !$this->entityTypeManager->hasDefinition('ruby_booking')) {
+      return FALSE;
+    }
+    return (bool) $this->entityTypeManager->getStorage('ruby_booking')->getQuery()->accessCheck(FALSE)
+      ->condition('mobile', $mobile)
+      ->condition('booking_date', $date, '>=')
+      ->condition('status', ['booked', 'checked_in'], 'IN')
+      ->count()
+      ->execute();
+  }
+
+  /**
    * The consultation for a visit, optionally starting one.
    */
   public function forVisit(Visit $visit, bool $create = FALSE): ?Consultation {

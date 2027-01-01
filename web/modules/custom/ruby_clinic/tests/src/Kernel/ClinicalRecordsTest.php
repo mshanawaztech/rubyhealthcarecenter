@@ -124,6 +124,38 @@ final class ClinicalRecordsTest extends KernelTestBase {
   }
 
   /**
+   * Follow-ups due list patients to call, until they are seen again.
+   */
+  public function testFollowUpsDue(): void {
+    $today = new \DateTimeImmutable($this->queue->today());
+    $visit = $this->visitWithDoctor('9811111111');
+    $consultation = $this->records->forVisit($visit, TRUE);
+    $this->records->save($consultation, [
+      'diagnosis' => 'Review',
+      'follow_up' => $today->modify('+1 day')->format('Y-m-d'),
+      'medicines' => [],
+    ], TRUE);
+    $far = $this->records->forVisit($this->visitWithDoctor('9822222222'), TRUE);
+    $this->records->save($far, [
+      'diagnosis' => 'Check',
+      'follow_up' => $today->modify('+20 day')->format('Y-m-d'),
+      'medicines' => [],
+    ], TRUE);
+
+    $due = $this->records->followUpsDue();
+    $this->assertCount(1, $due, 'Only follow-ups in the next few days.');
+    $this->assertSame('9811111111', $due[0]['patient']->get('mobile')->value);
+    $this->assertSame(['patient', 'date'], array_keys($due[0]), 'No clinical details.');
+
+    // Seen again: no longer due.
+    $again = $this->queue->addToQueue($visit->patient(), []);
+    $this->queue->moveTo($again, 'called');
+    $this->queue->moveTo($again, 'with_doctor');
+    $this->records->forVisit($again, TRUE)->save();
+    $this->assertSame([], $this->records->followUpsDue());
+  }
+
+  /**
    * Corrections are appended with a date and name; the original stays.
    */
   public function testCorrectionsOnlyAppend(): void {

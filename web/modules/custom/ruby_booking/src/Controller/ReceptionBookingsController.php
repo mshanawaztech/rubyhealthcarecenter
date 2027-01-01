@@ -71,7 +71,7 @@ final class ReceptionBookingsController extends ControllerBase {
       '#type' => 'table',
       '#header' => $this->header(TRUE),
       '#rows' => $rows,
-      '#empty' => $this->t('No online bookings for today.'),
+      '#empty' => $this->t('No bookings for today.'),
       '#attributes' => ['class' => ['rb-table']],
     ];
 
@@ -143,6 +143,7 @@ final class ReceptionBookingsController extends ControllerBase {
       $today ? ($shift === 'evening' ? $this->t('Evening') : $this->t('Morning')) : $this->bookings->slotLabel($date, $shift),
       implode(' · ', array_merge(
         [Booking::STATUSES[$booking->status()] ?? $booking->status()],
+        $booking->isPhone() ? [(string) $this->t('By phone')] : [],
         $this->moduleHandler()->invokeAll('ruby_booking_note', [$booking]),
       )),
     ];

@@ -1,8 +1,14 @@
 ruby_booking.reception:
-  title: 'Online bookings'
-  description: 'Today''s and upcoming online bookings, and check-in.'
+  title: 'Bookings'
+  description: 'Today''s and upcoming bookings, online and by phone, and check-in.'
   route_name: ruby_booking.reception
   parent: ruby_queue.reception
+ruby_booking.phone:
+  title: 'Phone booking'
+  description: 'Book a caller into a shift, and call patients whose follow-up is due.'
+  route_name: ruby_booking.phone
+  parent: ruby_queue.reception
+  weight: 5
 ruby_booking.settings:
   title: 'Online booking settings'
   description: 'Turn online booking on or off, days ahead and the online share of each shift.'

@@ -49,6 +49,14 @@ final class Booking extends ContentEntityBase {
   ];
 
   /**
+   * How a booking was made.
+   */
+  public const CHANNELS = [
+    'online' => 'Online',
+    'phone' => 'By phone',
+  ];
+
+  /**
    * Visit types patients can choose online.
    */
   public const VISIT_TYPES = [
@@ -58,6 +66,13 @@ final class Booking extends ContentEntityBase {
     'checkup' => 'Health check-up',
     'follow_up' => 'Follow-up visit',
   ];
+
+  /**
+   * Whether reception booked it for a caller.
+   */
+  public function isPhone(): bool {
+    return $this->get('channel')->value === 'phone';
+  }
 
   /**
    * The patient's full name.
@@ -133,6 +148,14 @@ final class Booking extends ContentEntityBase {
       ->setSetting('target_type', 'ruby_visit');
     $fields['checked_in_by'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Checked in by'))
+      ->setSetting('target_type', 'user');
+    $fields['channel'] = BaseFieldDefinition::create('list_string')
+      ->setLabel(t('Booked'))
+      ->setDefaultValue('online')
+      ->setSetting('allowed_values', self::CHANNELS);
+    $fields['booked_by'] = BaseFieldDefinition::create('entity_reference')
+      ->setLabel(t('Booked by staff'))
+      ->setDescription(t('Set for phone bookings.'))
       ->setSetting('target_type', 'user');
     $fields['created'] = BaseFieldDefinition::create('created')->setLabel(t('Booked'));
     $fields['changed'] = BaseFieldDefinition::create('changed')->setLabel(t('Changed'));

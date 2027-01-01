@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\ruby_booking\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\ruby_booking\BookingManager;
 use Drupal\ruby_booking\Entity\Booking;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -80,6 +81,33 @@ final class BookingManagerTest extends KernelTestBase {
     $this->bookings->cancel($first);
     $this->assertSame('cancelled', $first->status());
     $this->assertSame(1, $this->bookings->remaining($this->tomorrow, 'morning'));
+  }
+
+  /**
+   * Reception's phone bookings use the same places, without the flood limit.
+   */
+  public function testPhoneBooking(): void {
+    $values = [
+      'first_name' => 'Caller',
+      'mobile' => '',
+      'visit_type' => 'general',
+      'date' => $this->tomorrow,
+      'shift' => 'morning',
+    ];
+    $booking = $this->bookings->book(['mobile' => '9800000001'] + $values, '', 'phone');
+    $this->assertTrue($booking->isPhone());
+    $this->assertSame(1, $this->bookings->remaining($this->tomorrow, 'morning'), 'Phone bookings take the same places.');
+    // Online bookings are limited per address; phone bookings are not.
+    for ($i = 2; $i <= BookingManager::BOOKINGS_PER_HOUR + 1; $i++) {
+      $day = (new \DateTimeImmutable($this->tomorrow))->modify('+' . ($i - 1) . ' day')->format('Y-m-d');
+      $mobile = '98000000' . str_pad((string) $i, 2, '0', STR_PAD_LEFT);
+      $this->bookings->book(['mobile' => $mobile, 'date' => $day] + $values, '', 'phone');
+    }
+    $this->assertFalse($this->book('Asha', '9876543210')->isPhone());
+
+    $today = $this->container->get('ruby_queue.manager')->today();
+    $call = $this->booking(['booking_date' => $today, 'channel' => 'phone']);
+    $this->assertSame('phone', $this->bookings->checkIn($call)->get('source')->value);
   }
 
   /**
