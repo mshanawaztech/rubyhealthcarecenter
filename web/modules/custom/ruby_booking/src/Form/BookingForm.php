@@ -133,7 +133,8 @@ final class BookingForm extends FormBase {
     ];
     $form['consent'] = [
       '#type' => 'checkbox',
-      '#title' => $this->t('I have read the <a href=":url" target="_blank">privacy notice</a> and agree to these details being kept for this booking and my care.', [
+      '#title' => $this->t('I have read the privacy notice and agree to these details being kept for this booking and my care.'),
+      '#description' => $this->t('<a href=":url" target="_blank">Read the privacy notice</a> (opens in a new tab).', [
         ':url' => Url::fromUserInput('/privacy-policy')->toString(),
       ]),
       '#required' => TRUE,

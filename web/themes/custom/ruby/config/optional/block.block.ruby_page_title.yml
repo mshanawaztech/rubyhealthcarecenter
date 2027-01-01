@@ -20,4 +20,4 @@ visibility:
   request_path:
     id: request_path
     negate: true
-    pages: "<front>\n/home\n/services\n/doctors\n/opening-day-health-camp\n/contact\n/privacy-policy\n/terms-of-use\n/medical-disclaimer"
+    pages: "<front>\n/home\n/services\n/doctors\n/opening-day-health-camp\n/contact\n/privacy-policy\n/terms-of-use\n/medical-disclaimer\n/accessibility"

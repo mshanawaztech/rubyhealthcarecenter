@@ -52,6 +52,27 @@
       }
     });
 
+    // Form errors: screen readers read each field's error with the field,
+    // and keyboard users start at the list of errors.
+    document.querySelectorAll('.form-item--error').forEach(function (item, i) {
+      var message = item.querySelector('.form-item--error-message');
+      var field = item.querySelector('input, select, textarea');
+      if (message && field) {
+        message.id = message.id || 'ruby-error-' + i;
+        var ids = (field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+        if (ids.indexOf(message.id) === -1) {
+          ids.unshift(message.id);
+          field.setAttribute('aria-describedby', ids.join(' '));
+        }
+      }
+    });
+    var alertBox = document.querySelector('[data-drupal-messages] [role="alert"]');
+    var errors = alertBox ? alertBox.parentElement : null;
+    if (errors && document.querySelector('.form-item--error')) {
+      errors.setAttribute('tabindex', '-1');
+      errors.focus();
+    }
+
     var menus = document.querySelectorAll('.site-translate, .site-banner__trust');
     document.addEventListener('click', function (event) {
       menus.forEach(function (menu) {

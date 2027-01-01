@@ -391,8 +391,11 @@ msgstr "ఈమెయిల్ (ఐచ్ఛికం)"
 msgid "For your confirmation and to find your bookings later. We never email medical details."
 msgstr "మీ నిర్ధారణ కోసం మరియు తర్వాత మీ బుకింగ్‌లను చూసుకోవడానికి. మేము ఎప్పుడూ వైద్య వివరాలను ఈమెయిల్ చేయము."
 
-msgid "I have read the <a href=\":url\" target=\"_blank\">privacy notice</a> and agree to these details being kept for this booking and my care."
-msgstr "నేను <a href=\":url\" target=\"_blank\">గోప్యతా నోటీసు</a> చదివాను, ఈ బుకింగ్ మరియు నా వైద్యం కోసం ఈ వివరాలను ఉంచడానికి అంగీకరిస్తున్నాను."
+msgid "I have read the privacy notice and agree to these details being kept for this booking and my care."
+msgstr "నేను గోప్యతా నోటీసు చదివాను, ఈ బుకింగ్ మరియు నా వైద్యం కోసం ఈ వివరాలను ఉంచడానికి అంగీకరిస్తున్నాను."
+
+msgid "<a href=\":url\" target=\"_blank\">Read the privacy notice</a> (opens in a new tab)."
+msgstr "<a href=\":url\" target=\"_blank\">గోప్యతా నోటీసు చదవండి</a> (కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)."
 
 msgid "Book"
 msgstr "బుక్ చేయండి"
@@ -864,6 +867,20 @@ msgstr "@name తప్పనిసరి."
 msgid "- Select -"
 msgstr "- ఎంచుకోండి -"
 
+msgid "Error message"
+msgstr "లోపం సందేశం"
+
+msgid "Status message"
+msgstr "స్థితి సందేశం"
+
+msgid "Warning message"
+msgstr "హెచ్చరిక సందేశం"
+
+msgid "1 error has been found: "
+msgid_plural "@count errors have been found: "
+msgstr[0] "1 లోపం కనుగొనబడింది: "
+msgstr[1] "@count లోపాలు కనుగొనబడ్డాయి: "
+
 msgid "<p>Leave your number and we will call you back during clinic hours to answer questions or book a consultation.</p>"
 msgstr "<p>మీ నంబర్ ఇవ్వండి; క్లినిక్ సమయాల్లో మీ ప్రశ్నలకు జవాబివ్వడానికి లేదా కన్సల్టేషన్ బుక్ చేయడానికి మేమే మీకు కాల్ చేస్తాము.</p>"
 
@@ -915,8 +932,11 @@ msgstr "మాకు ఇంకేమైనా తెలియాలా? (ఐచ�
 msgid "Please do not share detailed medical information here. The doctor will discuss it with you in person."
 msgstr "ఇక్కడ వివరమైన వైద్య సమాచారం ఇవ్వకండి. డాక్టర్ మీతో నేరుగా మాట్లాడతారు."
 
-msgid "I agree that Ruby Health Care Center may call or message me on this number about my request, as described in the <a href=\"/privacy-policy\">privacy policy</a>."
-msgstr "<a href=\"/te/privacy-policy\">గోప్యతా విధానం</a>లో చెప్పినట్లు, నా అభ్యర్థన గురించి Ruby Health Care Center ఈ నంబర్‌కు కాల్ లేదా మెసేజ్ చేయడానికి నేను అంగీకరిస్తున్నాను."
+msgid "I agree that Ruby Health Care Center may call or message me on this number about my request."
+msgstr "నా అభ్యర్థన గురించి Ruby Health Care Center ఈ నంబర్‌కు కాల్ లేదా మెసేజ్ చేయడానికి నేను అంగీకరిస్తున్నాను."
+
+msgid "<a href=\"/privacy-policy\">Read the privacy policy</a>."
+msgstr "<a href=\"/te/privacy-policy\">గోప్యతా విధానం చదవండి</a>."
 
 msgid "Please agree so that we can contact you."
 msgstr "మేము మిమ్మల్ని సంప్రదించడానికి దయచేసి అంగీకరించండి."

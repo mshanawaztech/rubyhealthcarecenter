@@ -31,3 +31,7 @@ links:
     path: /medical-disclaimer
     priority: '0.2'
     changefreq: yearly
+  -
+    path: /accessibility
+    priority: '0.2'
+    changefreq: yearly
