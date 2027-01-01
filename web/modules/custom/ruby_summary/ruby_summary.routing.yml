@@ -1,0 +1,7 @@
+ruby_summary.settings:
+  path: '/admin/config/system/daily-summary'
+  defaults:
+    _form: '\Drupal\ruby_summary\Form\SummarySettingsForm'
+    _title: 'Daily summary email'
+  requirements:
+    _permission: 'administer site configuration'

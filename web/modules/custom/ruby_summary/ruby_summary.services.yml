@@ -1,0 +1,7 @@
+services:
+  ruby_summary.summary:
+    class: Drupal\ruby_summary\DailySummary
+    arguments: ['@entity_type.manager', '@ruby_queue.manager', '@config.factory', '@state', '@plugin.manager.mail', '@logger.channel.ruby_summary']
+  logger.channel.ruby_summary:
+    parent: logger.channel_base
+    arguments: ['ruby_summary']

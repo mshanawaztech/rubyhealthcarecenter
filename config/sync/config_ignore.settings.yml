@@ -11,3 +11,4 @@ ignored_config_entities:
   - ruby_queue.settings
   - ruby_records.settings
   - ruby_site.settings
+  - ruby_summary.settings

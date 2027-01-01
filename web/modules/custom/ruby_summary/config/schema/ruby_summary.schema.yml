@@ -1,0 +1,13 @@
+ruby_summary.settings:
+  type: config_object
+  label: 'Daily summary settings'
+  mapping:
+    recipients:
+      type: string
+      label: 'Who gets the summary (comma-separated)'
+    send_after:
+      type: string
+      label: 'Send after (clinic time, HH:MM)'
+    mail_from:
+      type: email
+      label: 'From address'

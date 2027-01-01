@@ -1,0 +1,8 @@
+name: Ruby Daily Summary
+type: module
+description: 'A nightly email to the clinic with the day in numbers: visits, bookings, collections, offers and tomorrow. No patient names or medical details.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - ruby_queue:ruby_queue
+  - ruby_booking:ruby_booking

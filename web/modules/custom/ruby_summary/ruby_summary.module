@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * The nightly summary email.
+ */
+
+declare(strict_types=1);
+
+use Symfony\Component\Mime\Address;
+
+/**
+ * Implements hook_cron().
+ *
+ * Sends the day's summary once, after the evening shift.
+ */
+function ruby_summary_cron(): void {
+  \Drupal::service('ruby_summary.summary')->sendIfDue();
+}
+
+/**
+ * Implements hook_mail().
+ */
+function ruby_summary_mail(string $key, array &$message, array $params): void {
+  if ($key !== 'daily') {
+    return;
+  }
+  $from = (string) ($params['from'] ?? '');
+  if ($from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $message['from'] = $from;
+    $message['headers']['From'] = (new Address($from, 'Ruby Health Care Center'))->toString();
+    $message['headers']['Sender'] = $from;
+  }
+  $message['subject'] = $params['subject'];
+  foreach ($params['lines'] as $line) {
+    $message['body'][] = $line;
+  }
+}
