@@ -10,6 +10,8 @@
 /web/sites/*/files/
 web/sites/default/settings.local.php
 /private/
+# Two-step login encryption key (never in git)
+/keys/
 *.sql
 *.sql.gz
 *.log
