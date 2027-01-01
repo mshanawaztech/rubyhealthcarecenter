@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for Ruby Site.
+ */
+
+/**
+ * Adds any missing clinic settings from each module's defaults.
+ */
+function ruby_site_update_10001() {
+  $added = ruby_site_fill_settings(array_keys(\Drupal::moduleHandler()->getModuleList()));
+  if (!$added) {
+    return t('All clinic settings were complete.');
+  }
+  $lines = [];
+  foreach ($added as $module => $keys) {
+    $lines[] = $module . ': ' . implode(', ', $keys);
+  }
+  return t('Filled missing settings: @list', ['@list' => implode('; ', $lines)]);
+}

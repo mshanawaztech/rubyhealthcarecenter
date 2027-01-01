@@ -9,6 +9,7 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Flood\FloodInterface;
+use Drupal\Core\Serialization\Yaml;
 use Drupal\ruby_assistant\Entity\Faq;
 
 /**
@@ -67,6 +68,24 @@ final class Assistant {
   }
 
   /**
+   * A safety word list, never empty.
+   *
+   * If the saved list is missing or empty, the module's built-in list is
+   * used, so emergency and medicine questions are always caught.
+   *
+   * @return string[]
+   *   The words or phrases.
+   */
+  public function words(string $key): array {
+    $words = array_filter((array) $this->configFactory->get('ruby_assistant.settings')->get($key));
+    if (!$words) {
+      $defaults = Yaml::decode((string) file_get_contents(__DIR__ . '/../config/install/ruby_assistant.settings.yml'));
+      $words = array_filter((array) ($defaults[$key] ?? []));
+    }
+    return array_values(array_map('strval', $words));
+  }
+
+  /**
    * Answers a question.
    *
    * @return array{type: string, text: string, question?: string, related?: array<int, string>}
@@ -79,8 +98,7 @@ final class Assistant {
     if ($text === '') {
       return ['type' => 'empty', 'text' => ''];
     }
-    $settings = $this->configFactory->get('ruby_assistant.settings');
-    foreach ((array) $settings->get('emergency_words') as $phrase) {
+    foreach (array_merge($this->words('emergency_words'), self::SELF_HARM) as $phrase) {
       if ($this->has($text, (string) $phrase)) {
         $harm = (bool) array_filter(self::SELF_HARM, fn($p) => $this->has($text, $p));
         return [
@@ -90,7 +108,7 @@ final class Assistant {
         ];
       }
     }
-    foreach ((array) $settings->get('medicine_words') as $phrase) {
+    foreach ($this->words('medicine_words') as $phrase) {
       if ($this->has($text, (string) $phrase)) {
         return [
           'type' => 'medical',

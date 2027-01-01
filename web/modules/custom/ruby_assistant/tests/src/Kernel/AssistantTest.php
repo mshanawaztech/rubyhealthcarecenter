@@ -63,6 +63,16 @@ final class AssistantTest extends KernelTestBase {
   }
 
   /**
+   * Empty saved word lists fall back to the built-in lists.
+   */
+  public function testEmptyWordListsStillSafe(): void {
+    $this->config('ruby_assistant.settings')->clear('emergency_words')->set('medicine_words', [])->save();
+    $this->assertSame('emergency', $this->assistant->answer('He has chest pain')['type']);
+    $this->assertSame('self_harm', $this->assistant->answer('I want to end my life')['type']);
+    $this->assertSame('medical', $this->assistant->answer('What dose of paracetamol?')['type']);
+  }
+
+  /**
    * Medicine and diagnosis questions always go to the doctor.
    */
   public function testNoMedicalAdvice(): void {
