@@ -84,3 +84,14 @@ ruby_booking.settings:
     _permission: 'administer online booking'
   options:
     _admin_route: TRUE
+
+ruby_booking.phone:
+  path: '/reception/phone-booking'
+  defaults:
+    _form: '\Drupal\ruby_booking\Form\PhoneBookingForm'
+    _title: 'Phone booking'
+  requirements:
+    _permission: 'access reception desk'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

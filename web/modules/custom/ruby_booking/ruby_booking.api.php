@@ -52,3 +52,13 @@ function hook_ruby_booking_page($booking): array {
 function hook_ruby_booking_note($booking): array {
   return [];
 }
+
+/**
+ * Adds lists of people to call to the reception phone booking page.
+ *
+ * @return array
+ *   Render arrays keyed by name, such as follow-ups due.
+ */
+function hook_ruby_booking_phone_calls(): array {
+  return [];
+}

@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for Ruby Booking.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Adds phone bookings: how a booking was made and who booked it.
+ */
+function ruby_booking_update_10001(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $fields = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('ruby_booking');
+  $added = [];
+  foreach (['channel', 'booked_by'] as $name) {
+    if (!$manager->getFieldStorageDefinition($name, 'ruby_booking')) {
+      $manager->installFieldStorageDefinition($name, 'ruby_booking', 'ruby_booking', $fields[$name]);
+      $added[] = $name;
+    }
+  }
+  return $added ? 'Added booking fields: ' . implode(', ', $added) . '.' : 'Booking fields already present.';
+}
