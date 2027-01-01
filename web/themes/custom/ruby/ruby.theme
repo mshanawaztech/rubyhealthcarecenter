@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * @file
+ * Universal banner, translate menu, website alerts and footer for Ruby.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+use Drupal\ruby_site\ClinicHours;
+
+/**
+ * Implements hook_theme().
+ */
+function ruby_theme(): array {
+  return [
+    'ruby_translate' => [
+      'variables' => ['links' => [], 'current' => ''],
+      'template' => 'components/ruby-translate',
+    ],
+    'ruby_site_alerts' => [
+      'variables' => ['alerts' => []],
+      'template' => 'components/ruby-site-alerts',
+    ],
+    'ruby_footer' => [
+      'variables' => ['clinic' => [], 'links' => [], 'year' => ''],
+      'template' => 'components/ruby-footer',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page templates.
+ */
+function ruby_preprocess_page(array &$variables): void {
+  $languages = \Drupal::languageManager();
+  $langcode = $languages->getCurrentLanguage()->getId();
+
+  // Translate menu: this same page in each language.
+  $links = [];
+  if ($languages->isMultilingual()) {
+    foreach ($languages->getLanguages() as $language) {
+      $url = Url::fromRoute('<current>', [], ['language' => $language]);
+      $links[] = [
+        'title' => $language->getName(),
+        'url' => $url->toString(),
+        'langcode' => $language->getId(),
+        'dir' => $language->getDirection(),
+        'active' => $language->getId() === $langcode,
+      ];
+    }
+  }
+  $variables['translate'] = [
+    '#theme' => 'ruby_translate',
+    '#links' => $links,
+    '#current' => $languages->getCurrentLanguage()->getName(),
+    '#cache' => ['contexts' => ['url.path', 'url.query_args', 'languages:language_interface']],
+  ];
+
+  // Website alerts under the header.
+  $variables['site_alerts'] = [];
+  if (\Drupal::moduleHandler()->moduleExists('ruby_alerts')) {
+    $alerts = \Drupal::service('ruby_alerts.manager');
+    $variables['site_alerts'] = [
+      '#theme' => 'ruby_site_alerts',
+      '#alerts' => $alerts->current($langcode),
+      '#attached' => ['library' => ['ruby/universal']],
+      '#cache' => [
+        'tags' => ['ruby_alert_list'],
+        'contexts' => ['languages:language_interface'],
+        'max-age' => $alerts->secondsToMidnight(),
+      ],
+    ];
+  }
+
+  // One footer for every page.
+  $clinic = \Drupal::config('ruby_site.settings');
+  $footer_links = [];
+  $routes = [
+    'ruby_booking.book' => t('Book an appointment'),
+    'ruby_booking.mine' => t('My bookings'),
+    'ruby_care.packages' => t('Health packages'),
+    'ruby_site.services' => t('Services'),
+    'ruby_site.doctors' => t('Doctors'),
+    'ruby_site.health_camp' => t('Health Camp'),
+    'ruby_site.contact' => t('Contact'),
+    'ruby_careers.careers' => t('Careers'),
+  ];
+  $provider = \Drupal::service('router.route_provider');
+  foreach ($routes as $route => $title) {
+    if (count($provider->getRoutesByNames([$route])) === 1) {
+      $footer_links[] = ['title' => $title, 'url' => Url::fromRoute($route)->toString()];
+    }
+  }
+  $variables['site_footer'] = [
+    '#theme' => 'ruby_footer',
+    '#clinic' => [
+      'address' => (string) $clinic->get('address'),
+      'phone' => (string) $clinic->get('phone'),
+      'email' => (string) $clinic->get('email'),
+      'hours' => ClinicHours::forLanguage($clinic, $langcode),
+    ],
+    '#links' => $footer_links,
+    '#year' => date('Y'),
+    '#cache' => [
+      'tags' => $clinic->getCacheTags(),
+      'contexts' => ['languages:language_interface'],
+    ],
+  ];
+}

@@ -1,0 +1,7 @@
+services:
+  ruby_alerts.manager:
+    class: Drupal\ruby_alerts\AlertManager
+    arguments: ['@entity_type.manager', '@ruby_queue.manager', '@current_user', '@datetime.time', '@logger.channel.ruby_alerts']
+  logger.channel.ruby_alerts:
+    parent: logger.channel_base
+    arguments: ['ruby_alerts']

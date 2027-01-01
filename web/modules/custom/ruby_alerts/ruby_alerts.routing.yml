@@ -1,0 +1,46 @@
+ruby_alerts.list:
+  path: '/admin/clinic/alerts'
+  defaults:
+    _controller: '\Drupal\ruby_alerts\Controller\AlertsController::list'
+    _title: 'Website alerts'
+  requirements:
+    _permission: 'manage website alerts'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_alerts.add:
+  path: '/admin/clinic/alerts/add'
+  defaults:
+    _form: '\Drupal\ruby_alerts\Form\AlertForm'
+    _title: 'Add a website alert'
+  requirements:
+    _permission: 'manage website alerts'
+  options:
+    _admin_route: TRUE
+
+ruby_alerts.edit:
+  path: '/admin/clinic/alerts/{ruby_alert}'
+  defaults:
+    _form: '\Drupal\ruby_alerts\Form\AlertForm'
+    _title: 'Change website alert'
+  requirements:
+    _permission: 'manage website alerts'
+    ruby_alert: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_alert:
+        type: entity:ruby_alert
+
+ruby_alerts.toggle:
+  path: '/admin/clinic/alerts/{id}/{action}'
+  defaults:
+    _controller: '\Drupal\ruby_alerts\Controller\AlertsController::toggle'
+  requirements:
+    _permission: 'manage website alerts'
+    _csrf_token: 'TRUE'
+    id: \d+
+    action: 'remove|restore'
+  options:
+    _admin_route: TRUE

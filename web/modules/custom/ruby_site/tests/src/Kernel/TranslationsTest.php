@@ -40,9 +40,13 @@ final class TranslationsTest extends KernelTestBase {
     'modules/custom/ruby_site/templates/pages/ruby-privacy.html.twig',
     'modules/custom/ruby_site/templates/pages/ruby-terms.html.twig',
     'modules/custom/ruby_site/templates/pages/ruby-disclaimer.html.twig',
+    'modules/custom/ruby_site/templates/pages/ruby-accessibility.html.twig',
     'modules/custom/ruby_site/templates/ruby-clinic-contact.html.twig',
     'themes/custom/ruby/templates/page.html.twig',
     'themes/custom/ruby/templates/html.html.twig',
+    'themes/custom/ruby/templates/components/ruby-translate.html.twig',
+    'themes/custom/ruby/templates/components/ruby-site-alerts.html.twig',
+    'themes/custom/ruby/templates/components/ruby-footer.html.twig',
   ];
 
   /**
@@ -56,6 +60,7 @@ final class TranslationsTest extends KernelTestBase {
     'modules/custom/ruby_booking/src/Controller/BookingController.php',
     'modules/custom/ruby_engage/src/Controller/TurnController.php',
     'modules/custom/ruby_engage/src/Form/FeedbackForm.php',
+    'themes/custom/ruby/ruby.theme',
   ];
 
   /**
@@ -148,7 +153,7 @@ final class TranslationsTest extends KernelTestBase {
       $this->assertSame(0, $report['skips'], "$langcode.po: no entry refused as unsafe HTML.");
       $translator = $this->container->get('string_translation');
       $translator->reset();
-      $this->assertSame($samples[$langcode], (string) $translator->translate('Book a visit', [], ['langcode' => $langcode]));
+      $this->assertSame($samples[$langcode], (string) $translator->translate('Book an appointment', [], ['langcode' => $langcode]));
     }
     $telugu = ['langcode' => 'te'];
     $this->assertSame('ఈరోజు, @date', (string) $translator->translate('Today, @date', [], $telugu));

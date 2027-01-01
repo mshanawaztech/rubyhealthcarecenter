@@ -60,6 +60,7 @@ function ruby_site_theme() {
     'ruby_privacy' => ['variables' => ['translated' => FALSE], 'template' => 'pages/ruby-privacy'],
     'ruby_terms' => ['variables' => ['translated' => FALSE], 'template' => 'pages/ruby-terms'],
     'ruby_disclaimer' => ['variables' => ['translated' => FALSE], 'template' => 'pages/ruby-disclaimer'],
+    'ruby_accessibility' => ['variables' => [], 'template' => 'pages/ruby-accessibility'],
   ];
 }
 
@@ -121,6 +122,7 @@ function _ruby_site_page_descriptions() {
     'ruby_site.privacy' => 'How Ruby Health Care Center collects, uses and protects your personal information.',
     'ruby_site.terms' => 'Terms of use for the Ruby Health Care Center website.',
     'ruby_site.disclaimer' => 'Medical disclaimer for information on the Ruby Health Care Center website.',
+    'ruby_site.accessibility' => 'How the Ruby Health Care Center website works for people with disabilities, and how to tell us about a problem.',
   ];
 }
 

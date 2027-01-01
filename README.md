@@ -36,6 +36,7 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 | `v2.17.0` | BP and sugar tracker with HbA1c recall, children's vaccination card (IAP 2023) with reminders, health check-up packages bookable online | `ruby_care` | ✅ Live |
 | `v2.18.0` | Two-step staff login (authenticator app, backup codes) | contrib `tfa` | ✅ Live |
 | `v2.19.0` | Telugu, Hindi and Urdu website at `/te`, `/hi`, `/ur` (Urdu right to left) | core language modules + `ruby_site/translations/*.po` | ✅ Live |
+| `v2.20.0` | Universal banner and Translate menu, website alerts, one footer, new logo, accessibility (WCAG 2.2 AA) | `ruby_alerts` + Ruby theme | 🔨 Releasing |
 
 Full list with rules: [PLAN.md §5.1b](PLAN.md#51b-care-and-growth-additions-agreed-1-jan-2027). Prototype: **Care and growth** view.
 

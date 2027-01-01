@@ -112,4 +112,11 @@ class ClinicPagesController extends ControllerBase {
     return $this->page('ruby_disclaimer', ['translated' => $this->languageManager()->getCurrentLanguage()->getId() !== 'en']);
   }
 
+  /**
+   * Accessibility statement.
+   */
+  public function accessibility() {
+    return $this->page('ruby_accessibility');
+  }
+
 }

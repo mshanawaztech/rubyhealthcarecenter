@@ -6,6 +6,7 @@ description: 'Custom responsive theme for Ruby Health Care Center.'
 package: Ruby
 libraries:
   - ruby/global
+  - ruby/universal
 regions:
   header: Header
   primary_menu: Primary menu

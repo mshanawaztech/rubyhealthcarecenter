@@ -70,7 +70,8 @@ elements: |-
     '#maxlength': 500
   consent:
     '#type': checkbox
-    '#title': 'I agree that Ruby Health Care Center may call or message me on this number about my request, as described in the <a href="/privacy-policy">privacy policy</a>.'
+    '#title': 'I agree that Ruby Health Care Center may call or message me on this number about my request.'
+    '#description': '<a href="/privacy-policy">Read the privacy policy</a>.'
     '#required': true
     '#required_error': 'Please agree so that we can contact you.'
   actions:
