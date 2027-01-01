@@ -3,6 +3,7 @@
 namespace Drupal\ruby_site\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\ruby_site\ClinicHours;
 
 /**
  * Provides the Ruby public launch pages.
@@ -34,7 +35,7 @@ class ClinicPagesController extends ControllerBase {
     $booking = $this->config('ruby_booking.settings');
     $build = $this->page('ruby_home', [
       'address' => $clinic->get('address'),
-      'opening_hours' => $clinic->get('opening_hours'),
+      'opening_hours' => ClinicHours::forLanguage($clinic, $this->languageManager()->getCurrentLanguage()->getId()),
       'services' => $this->listing('ruby_services'),
       'booking_open' => (bool) $booking->get('enabled'),
     ]);
@@ -82,7 +83,7 @@ class ClinicPagesController extends ControllerBase {
       'address' => $clinic->get('address'),
       'email' => $clinic->get('email'),
       'phone' => $clinic->get('phone'),
-      'opening_hours' => $clinic->get('opening_hours'),
+      'opening_hours' => ClinicHours::forLanguage($clinic, $this->languageManager()->getCurrentLanguage()->getId()),
       'callback_form' => [
         '#type' => 'webform',
         '#webform' => 'callback_request',

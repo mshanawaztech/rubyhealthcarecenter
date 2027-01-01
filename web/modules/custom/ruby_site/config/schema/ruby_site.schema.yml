@@ -17,3 +17,12 @@ ruby_site.settings:
     opening_hours:
       type: text
       label: 'Opening hours'
+    opening_hours_te:
+      type: text
+      label: 'Opening hours in Telugu'
+    opening_hours_hi:
+      type: text
+      label: 'Opening hours in Hindi'
+    opening_hours_ur:
+      type: text
+      label: 'Opening hours in Urdu'
