@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Drupal\Tests\ruby_assistant\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\ruby_assistant\Controller\AskController;
 use Drupal\ruby_assistant\Entity\Faq;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Ask Ruby answers only from approved text, and puts safety first.
@@ -142,6 +145,36 @@ final class AssistantTest extends KernelTestBase {
     $faq->set('published', FALSE)->save();
     $this->assertNotSame($faq->get('question')->value, $this->assistant->answer('where is the clinic address')['question'] ?? '');
     $this->assertNotNull(Faq::load($faq->id()));
+  }
+
+  /**
+   * The chat button gets answers as JSON, and nothing while switched off.
+   */
+  public function testChatAnswers(): void {
+    $ask = function (array $query): array {
+      $stack = $this->container->get('request_stack');
+      $request = Request::create('/ask/answer', 'GET', $query);
+      $request->setSession($stack->getCurrentRequest()->getSession());
+      $stack->push($request);
+      try {
+        return json_decode((string) AskController::create($this->container)->answer()->getContent(), TRUE);
+      }
+      finally {
+        $stack->pop();
+      }
+    };
+
+    $this->config('ruby_assistant.settings')->set('enabled', TRUE)->save();
+    $this->assertSame('emergency', $ask(['q' => 'my father has chest pain'])['type']);
+    $answer = $ask(['q' => 'where is the clinic address']);
+    $this->assertSame('answer', $answer['type']);
+    $this->assertStringContainsString('Gachibowli', $answer['text']);
+    $this->assertIsArray($answer['related']);
+    $this->assertSame('empty', $ask([])['type']);
+
+    $this->config('ruby_assistant.settings')->set('enabled', FALSE)->save();
+    $this->expectException(NotFoundHttpException::class);
+    $ask(['q' => 'timings']);
   }
 
 }

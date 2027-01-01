@@ -6,6 +6,14 @@
  */
 #}
 <div class="layout-container">
+  <div class="site-topbar">
+    <span>Ruby Health Care Center · Gachibowli, Hyderabad</span>
+    {% if logged_in %}
+      <a class="site-topbar__staff" href="/user" rel="nofollow">Staff area</a>
+    {% else %}
+      <a class="site-topbar__staff" href="/user/login" rel="nofollow">Staff login</a>
+    {% endif %}
+  </div>
   {% if page.header or page.primary_menu %}
     <header class="site-header" role="banner">
       {{ page.header }}
@@ -31,11 +39,6 @@
         <li><a href="/privacy-policy">Privacy policy</a></li>
         <li><a href="/terms-of-use">Terms of use</a></li>
         <li><a href="/medical-disclaimer">Medical disclaimer</a></li>
-        {% if logged_in %}
-        <li><a href="/user" rel="nofollow">Staff area</a></li>
-        {% else %}
-        <li><a href="/user/login" rel="nofollow">Staff login</a></li>
-        {% endif %}
       </ul>
     </div>
   </footer>

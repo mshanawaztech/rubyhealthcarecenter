@@ -10,6 +10,17 @@ ruby_assistant.ask:
   options:
     no_cache: TRUE
 
+ruby_assistant.answer:
+  path: '/ask/answer'
+  defaults:
+    _controller: '\Drupal\ruby_assistant\Controller\AskController::answer'
+  methods: [GET]
+  requirements:
+    # Public on purpose: the chat button asks here. Same rules as /ask.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
 ruby_assistant.settings:
   path: '/admin/config/system/ask-ruby'
   defaults:

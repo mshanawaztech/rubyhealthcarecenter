@@ -7,15 +7,36 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Url;
+
 /**
- * Implements hook_menu_links_discovered_alter().
+ * Implements hook_page_attachments().
  *
- * "Ask Ruby" shows in the website menu only while it is switched on.
+ * Adds the Ask Ruby chat button to public website pages while it is on.
+ * Visitors only: staff screens and admin pages stay clear.
  */
-function ruby_assistant_menu_links_discovered_alter(array &$links): void {
-  if (isset($links['ruby_assistant.public'])) {
-    $links['ruby_assistant.public']['enabled'] = (int) (bool) \Drupal::config('ruby_assistant.settings')->get('enabled');
+function ruby_assistant_page_attachments(array &$attachments): void {
+  $attachments['#cache']['tags'][] = 'config:ruby_assistant.settings';
+  $attachments['#cache']['contexts'][] = 'user.roles:anonymous';
+  $assistant = \Drupal::service('ruby_assistant.manager');
+  $route = \Drupal::routeMatch()->getRouteName();
+  if (!$assistant->enabled() || !\Drupal::currentUser()->isAnonymous()
+    || \Drupal::service('router.admin_context')->isAdminRoute()
+    || in_array($route, ['ruby_assistant.ask', 'system.403', 'system.404'], TRUE)) {
+    return;
   }
+  $attachments['#cache']['tags'][] = 'ruby_faq_list';
+  $attachments['#cache']['tags'][] = 'config:ruby_site.settings';
+  $suggestions = [];
+  foreach ($assistant->suggestions(6) as $id => $text) {
+    $suggestions[] = ['id' => $id, 'text' => $text];
+  }
+  $attachments['#attached']['library'][] = 'ruby_assistant/chat';
+  $attachments['#attached']['drupalSettings']['rubyAsk'] = [
+    'url' => Url::fromRoute('ruby_assistant.answer')->toString(),
+    'page' => Url::fromRoute('ruby_assistant.ask')->toString(),
+    'suggestions' => $suggestions,
+  ];
 }
 
 /**
