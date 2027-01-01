@@ -12,12 +12,18 @@ use Drupal\Core\Url;
 use Drupal\ruby_clinic\ClinicalRecords;
 use Drupal\ruby_clinic\Entity\Consultation;
 use Drupal\ruby_queue\Entity\Visit;
+use Drupal\ruby_queue\QueueManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * The doctor's consultation: notes, diagnosis, prescription and follow-up.
  */
 final class ConsultationForm extends FormBase {
+
+  /**
+   * Days ahead the follow-up date is filled in for a new consultation.
+   */
+  public const FOLLOW_UP_DAYS = 10;
 
   /**
    * When to take a medicine: offered as suggestions, free text allowed.
@@ -179,10 +185,18 @@ final class ConsultationForm extends FormBase {
       '#rows' => 2,
       '#default_value' => $consultation->get('advice')->value,
     ];
+    $follow_up = $consultation->get('follow_up')->value;
+    if ($consultation->isNew() && !$follow_up) {
+      $clinic_today = new \DateTimeImmutable('now', new \DateTimeZone(QueueManager::TIMEZONE));
+      $follow_up = $clinic_today->modify('+' . self::FOLLOW_UP_DAYS . ' day')->format('Y-m-d');
+    }
     $form['follow_up'] = [
       '#type' => 'date',
       '#title' => $this->t('Follow-up date'),
-      '#default_value' => $consultation->get('follow_up')->value,
+      '#description' => $this->t('Filled in @days days ahead. Change it, or clear it if no follow-up is needed. Reception calls patients whose follow-up is due.', [
+        '@days' => self::FOLLOW_UP_DAYS,
+      ]),
+      '#default_value' => $follow_up,
     ];
 
     $form['actions'] = ['#type' => 'actions'];
