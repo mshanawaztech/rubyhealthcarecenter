@@ -156,7 +156,6 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.15.0` | Payroll handoff (Zoho Payroll export), filed emails on patient pages, uptime alerts, weekly encrypted off-server backup by email |
 | `v2.16.0` (1 Jan 2027) | Items 1, 2, 3, 5, 9, 10 and 12 of §5.1b |
 | `v2.17.0` (1 Jan 2027) | Items 6, 7 and 8 of §5.1b |
-| `v2.18.0` (releasing) | Item 11 of §5.1b: two-step staff login |
 
 
 
@@ -442,12 +441,11 @@ For a complete clickable review of the public website and Phase 2 operational ro
 
 _Update this section at the end of every working session, so work can continue from any computer._
 
-**As of 1 Jan 2027 (evening)**
-- **Production:** tag `v2.17.0`. Staff and technical runbooks updated for v2.16 and v2.17.
-- **Open branch:** `feature/two-step-login` (v2.18.0, item 11): TFA modules, `scripts/tfa-setup-local.php`, key path in `settings.php`, key check on the status report.
+**As of 1 Jan 2027 (end of day)**
+- **Production:** tag `v2.17.0`, deployed and checked (`/health-packages` shows "coming soon" until the doctor adds packages). All work is merged into `main`; no open branches.
 - **Next steps:**
-  1. Finish v2.18.0: push, create `keys/tfa.key` on staging and production, merge, check staging, tag.
-  2. After release: set up your own two-step login first, then Ruby and Malan, then the doctors (5 grace sign-ins each).
-  3. On production: doctor adds packages, check-up plans and vaccination cards; paste the Google review link when the Business Profile is live.
-  4. Then Telugu, Hindi and Urdu (item 4).
-- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md). A new computer makes its own local `keys/tfa.key` (technical runbook, Two-step login); never copy a server key.
+  1. On production: doctor adds the check-up packages (contents and prices), check-up plans for diabetes and BP patients, and vaccination cards. No sample data on production.
+  2. Paste the Google review link in *Reminders and feedback* settings once the Business Profile is live.
+  3. Update the staff and technical runbooks for v2.16 and v2.17.
+  4. Start Release 3: two-step staff login (item 11), then Telugu/Hindi/Urdu (item 4).
+- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md); start from `main`.
