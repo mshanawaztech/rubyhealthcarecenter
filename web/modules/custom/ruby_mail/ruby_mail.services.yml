@@ -2,6 +2,9 @@ services:
   ruby_mail.mailbox:
     class: Drupal\ruby_mail\MailboxClient
     arguments: ['@config.factory', '@current_user', '@logger.channel.ruby_mail', '@state']
+  ruby_mail.filer:
+    class: Drupal\ruby_mail\MailFiler
+    arguments: ['@ruby_mail.mailbox', '@entity_type.manager', '@state', '@logger.channel.ruby_mail']
   logger.channel.ruby_mail:
     parent: logger.channel_base
     arguments: ['ruby_mail']

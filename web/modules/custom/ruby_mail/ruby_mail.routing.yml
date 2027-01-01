@@ -20,6 +20,17 @@ ruby_mail.sent:
   options:
     _admin_route: TRUE
     no_cache: TRUE
+ruby_mail.filed:
+  path: '/admin/mail/filed'
+  defaults:
+    _controller: '\Drupal\ruby_mail\Controller\FiledController::list'
+    _title: 'Filed emails'
+  requirements:
+    _permission: 'use clinic mail'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
 ruby_mail.message:
   path: '/admin/mail/{box}/{uid}'
   defaults:

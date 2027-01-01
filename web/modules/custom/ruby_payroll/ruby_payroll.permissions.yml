@@ -1,0 +1,4 @@
+manage payroll:
+  title: 'Manage payroll'
+  description: 'See salaries and the monthly pay sheet, change pay profiles and adjustments, and export to Zoho Payroll. Every view is logged.'
+  restrict access: true

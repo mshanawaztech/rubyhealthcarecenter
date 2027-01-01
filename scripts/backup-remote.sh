@@ -16,3 +16,8 @@ mkdir -p "$DEST"
 tar -czf "$DEST/files-$STAMP.tar.gz" -C "$(pwd)/web/sites/default" files -C "$(cd .. && pwd)" private
 find "$DEST" -maxdepth 1 -type f \( -name 'db-*.sql.gz' -o -name 'files-*.tar.gz' \) -mtime +14 -delete
 echo "Backup written: $DEST/db-$STAMP.sql.gz"
+# Sundays: an encrypted copy off the server (see offsite-backup-remote.sh).
+# A failure here never stops the nightly backup.
+if [ "$(date +%u)" = 7 ]; then
+  bash scripts/offsite-backup-remote.sh "$DEST/db-$STAMP.sql.gz" "$DEST/files-$STAMP.tar.gz" || echo "Off-server copy skipped." >&2
+fi
