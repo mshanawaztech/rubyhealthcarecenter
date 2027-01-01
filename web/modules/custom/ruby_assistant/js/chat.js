@@ -134,6 +134,7 @@
               }
               bubble('bot', data.text, data.type, data.question || '');
               showChips(data.related && data.related.length ? data.related : settings.suggestions);
+              log.scrollTop = log.scrollHeight;
             })
             .catch(function () {
               typing.remove();
