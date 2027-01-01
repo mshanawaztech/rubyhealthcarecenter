@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for Ruby Care.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function ruby_care_install(): void {
+  // Nurses record sugar readings; doctors set plans and record doses.
+  $roles = \Drupal::entityTypeManager()->getStorage('user_role');
+  foreach (['doctor', 'nurse'] as $role) {
+    if ($roles->load($role)) {
+      user_role_grant_permissions($role, ['record care readings', 'record vaccinations']);
+    }
+  }
+}

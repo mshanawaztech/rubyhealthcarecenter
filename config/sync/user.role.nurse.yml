@@ -5,6 +5,7 @@ dependencies:
   module:
     - navigation
     - node
+    - ruby_care
     - ruby_clinic
     - ruby_queue
     - ruby_records
@@ -17,8 +18,10 @@ permissions:
   - 'access content overview'
   - 'access navigation'
   - 'access reception desk'
+  - 'record care readings'
   - 'record data requests'
   - 'record own attendance'
+  - 'record vaccinations'
   - 'record vitals'
   - 'request attendance correction'
   - 'request own staff leave'

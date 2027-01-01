@@ -1,0 +1,9 @@
+record care readings:
+  title: 'Record sugar and HbA1c readings'
+  description: 'Add glucometer and HbA1c results to a patient''s care chart.'
+record vaccinations:
+  title: 'Record vaccinations'
+  description: 'Mark a vaccine dose as given on a child''s vaccination card.'
+manage check-up packages:
+  title: 'Manage check-up packages'
+  description: 'Add, change, remove and restore the health check-up packages patients can book.'

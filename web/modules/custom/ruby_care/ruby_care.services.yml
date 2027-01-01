@@ -1,0 +1,7 @@
+services:
+  ruby_care.care:
+    class: Drupal\ruby_care\Care
+    arguments: ['@entity_type.manager', '@ruby_queue.manager', '@current_user', '@config.factory', '@state', '@plugin.manager.mail', '@logger.channel.ruby_care', '@datetime.time']
+  logger.channel.ruby_care:
+    parent: logger.channel_base
+    arguments: ['ruby_care']
