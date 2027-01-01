@@ -9,6 +9,7 @@ use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Serialization\Yaml;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 
@@ -184,4 +185,52 @@ function ruby_site_page_attachments(array &$attachments) {
     ],
     'ruby_site_clinic_schema',
   ];
+}
+
+/**
+ * Implements hook_modules_installed().
+ *
+ * Clinic settings are kept out of the exported config (Config Ignore), so
+ * a deploy that installs a clinic module would leave its settings empty.
+ * Fill in the module's defaults then.
+ */
+function ruby_site_modules_installed($modules, $is_syncing) {
+  ruby_site_fill_settings($modules);
+}
+
+/**
+ * Adds missing clinic settings from each module's own defaults.
+ *
+ * Only keys that do not exist at all are added. Values staff have saved,
+ * even empty ones, are never changed.
+ *
+ * @param string[] $modules
+ *   Module names; only clinic (ruby_*) modules are looked at.
+ *
+ * @return array<string, string[]>
+ *   The keys added, by module.
+ */
+function ruby_site_fill_settings(array $modules): array {
+  $added = [];
+  $list = \Drupal::service('extension.list.module');
+  foreach ($modules as $module) {
+    if (!str_starts_with($module, 'ruby_') || !\Drupal::moduleHandler()->moduleExists($module)) {
+      continue;
+    }
+    $file = DRUPAL_ROOT . '/' . $list->getPath($module) . "/config/install/$module.settings.yml";
+    if (!is_file($file)) {
+      continue;
+    }
+    $config = \Drupal::configFactory()->getEditable("$module.settings");
+    foreach ((array) Yaml::decode((string) file_get_contents($file)) as $key => $value) {
+      if ($config->get($key) === NULL) {
+        $config->set($key, $value);
+        $added[$module][] = $key;
+      }
+    }
+    if (!empty($added[$module])) {
+      $config->save();
+    }
+  }
+  return $added;
 }
