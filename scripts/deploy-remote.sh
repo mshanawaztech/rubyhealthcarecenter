@@ -35,11 +35,20 @@ drush deploy -y
 # Telugu, Hindi and Urdu page text: the .po files in git are the source of
 # truth, so each deploy loads them again (edits made in the site UI are
 # overwritten on purpose).
+# A failed import only leaves English text, so the site still comes back up;
+# the deploy is then reported as failed at the end.
+translations_ok=1
 if drush pm:list --status=enabled --type=module --field=name 2>/dev/null | grep -qx locale; then
   for po in web/modules/custom/ruby_site/translations/*.po; do
-    drush locale:import "$(basename "$po" .po)" "$po" --type=customized --override=all
+    # Drush reads paths from the web folder, so give the full path.
+    drush locale:import "$(basename "$po" .po)" "$(pwd)/$po" --type=customized --override=all \
+      || { echo "Translation import failed: $po" >&2; translations_ok=0; }
   done
 fi
 drush state:set system.maintenance_mode 0 --input-format=integer
 drush cr
+if [ "$translations_ok" != 1 ]; then
+  echo "Deploy finished, but a translation file did not import (see above)." >&2
+  exit 1
+fi
 echo "Deploy finished."
