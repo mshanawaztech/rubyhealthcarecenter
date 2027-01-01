@@ -1,0 +1,62 @@
+ruby_promotions.list:
+  path: '/reception/offers'
+  defaults:
+    _controller: '\Drupal\ruby_promotions\Controller\PromotionsController::list'
+    _title: 'Offers and promo codes'
+  requirements:
+    _permission: 'manage promotions'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+ruby_promotions.add:
+  path: '/reception/offers/add'
+  defaults:
+    _form: '\Drupal\ruby_promotions\Form\PromotionForm'
+    _title: 'Add an offer or promo code'
+  requirements:
+    _permission: 'manage promotions'
+  options:
+    _admin_route: TRUE
+
+ruby_promotions.edit:
+  path: '/reception/offers/{ruby_promotion}'
+  defaults:
+    _form: '\Drupal\ruby_promotions\Form\PromotionForm'
+    _title: 'Change offer'
+  requirements:
+    _permission: 'manage promotions'
+    ruby_promotion: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_promotion:
+        type: entity:ruby_promotion
+
+ruby_promotions.remove:
+  path: '/reception/offers/{ruby_promotion}/remove'
+  defaults:
+    _controller: '\Drupal\ruby_promotions\Controller\PromotionsController::remove'
+  requirements:
+    _permission: 'manage promotions'
+    _csrf_token: 'TRUE'
+    ruby_promotion: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_promotion:
+        type: entity:ruby_promotion
+
+ruby_promotions.restore:
+  path: '/reception/offers/{ruby_promotion}/restore'
+  defaults:
+    _controller: '\Drupal\ruby_promotions\Controller\PromotionsController::restore'
+  requirements:
+    _permission: 'manage promotions'
+    _csrf_token: 'TRUE'
+    ruby_promotion: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      ruby_promotion:
+        type: entity:ruby_promotion

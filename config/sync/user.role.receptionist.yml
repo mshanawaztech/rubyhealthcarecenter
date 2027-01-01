@@ -13,6 +13,7 @@ dependencies:
     - node
     - path
     - ruby_mail
+    - ruby_promotions
     - ruby_queue
     - ruby_records
     - ruby_site
@@ -32,6 +33,7 @@ permissions:
   - 'edit any event content'
   - 'edit any service content'
   - 'edit ruby clinic details'
+  - 'manage promotions'
   - 'record data requests'
   - 'record desk payments'
   - 'record own attendance'

@@ -1,0 +1,9 @@
+name: Ruby Promotions
+type: module
+description: 'Online launch offer and promo codes: discounts on the consultation fee, limited uses, expiry dates. Removed offers can be restored.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - ruby_booking:ruby_booking
+  - ruby_payments:ruby_payments
+  - ruby_queue:ruby_queue

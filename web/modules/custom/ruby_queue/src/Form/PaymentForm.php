@@ -21,7 +21,7 @@ final class PaymentForm extends FormBase {
   /**
    * Default consultation fee in rupees.
    */
-  private const DEFAULT_FEE = 300;
+  private const DEFAULT_FEE = 500;
 
   /**
    * The queue service.

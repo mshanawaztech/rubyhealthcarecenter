@@ -94,11 +94,11 @@ function ruby_payments_ruby_booking_page(Booking $booking): array {
   if (!$booking->isOpen() || !$payments->bookingPaymentsOn()) {
     return [];
   }
-  $amount = $payments->onlineAmount();
-  $label = $payments->discount() > 0
-    ? t('Pay ₹@amount online now (@discount% off)', [
+  $amount = $payments->amountForBooking($booking);
+  $label = $amount < $payments->fee()
+    ? t('Pay ₹@amount online now (instead of ₹@fee)', [
       '@amount' => number_format($amount),
-      '@discount' => $payments->discount(),
+      '@fee' => number_format($payments->fee()),
     ])
     : t('Pay ₹@amount online now', ['@amount' => number_format($amount)]);
   return [
