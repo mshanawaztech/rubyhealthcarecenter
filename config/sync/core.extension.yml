@@ -42,6 +42,7 @@ module:
   ruby_clinic: 0
   ruby_mail: 0
   ruby_payments: 0
+  ruby_payroll: 0
   ruby_portal: 0
   ruby_promotions: 0
   ruby_queue: 0

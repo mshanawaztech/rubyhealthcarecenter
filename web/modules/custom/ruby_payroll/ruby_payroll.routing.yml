@@ -1,0 +1,69 @@
+ruby_payroll.sheet:
+  path: '/admin/people/payroll'
+  defaults:
+    _controller: '\Drupal\ruby_payroll\Controller\PayrollController::sheet'
+    _title: 'Payroll'
+  requirements:
+    _permission: 'manage payroll'
+  options:
+    no_cache: TRUE
+
+ruby_payroll.export:
+  path: '/admin/people/payroll/export/{month}/{kind}'
+  defaults:
+    _controller: '\Drupal\ruby_payroll\Controller\PayrollController::export'
+  requirements:
+    _permission: 'manage payroll'
+    month: '\d{4}-\d{2}'
+    kind: 'zoho-earnings|zoho-attendance|pay-sheet'
+  options:
+    no_cache: TRUE
+
+ruby_payroll.profile_add:
+  path: '/admin/people/payroll/staff/add'
+  defaults:
+    _form: '\Drupal\ruby_payroll\Form\PayProfileForm'
+    _title: 'Add a staff pay profile'
+  requirements:
+    _permission: 'manage payroll'
+
+ruby_payroll.profile_edit:
+  path: '/admin/people/payroll/staff/{ruby_pay_profile}'
+  defaults:
+    _form: '\Drupal\ruby_payroll\Form\PayProfileForm'
+    _title: 'Change pay profile'
+  requirements:
+    _permission: 'manage payroll'
+    ruby_pay_profile: \d+
+  options:
+    parameters:
+      ruby_pay_profile:
+        type: entity:ruby_pay_profile
+
+ruby_payroll.adjustment_add:
+  path: '/admin/people/payroll/adjustment/add'
+  defaults:
+    _form: '\Drupal\ruby_payroll\Form\AdjustmentForm'
+    _title: 'Add a one-off amount'
+  requirements:
+    _permission: 'manage payroll'
+
+ruby_payroll.remove:
+  path: '/admin/people/payroll/{type}/{id}/remove'
+  defaults:
+    _controller: '\Drupal\ruby_payroll\Controller\PayrollController::remove'
+  requirements:
+    _permission: 'manage payroll'
+    _csrf_token: 'TRUE'
+    type: 'profile|adjustment'
+    id: \d+
+
+ruby_payroll.restore:
+  path: '/admin/people/payroll/{type}/{id}/restore'
+  defaults:
+    _controller: '\Drupal\ruby_payroll\Controller\PayrollController::restore'
+  requirements:
+    _permission: 'manage payroll'
+    _csrf_token: 'TRUE'
+    type: 'profile|adjustment'
+    id: \d+

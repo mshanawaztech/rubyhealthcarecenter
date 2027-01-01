@@ -1,0 +1,38 @@
+name: Uptime
+
+# Checks the live site every 15 minutes. A failed run means the site (or
+# the booking page) is down: GitHub emails the repository owner about
+# failed scheduled runs. GitHub may pause scheduled runs after 60 days with
+# no commits; a commit or "Enable workflow" on the Actions tab turns it back on.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the live site
+        run: |
+          fail=0
+          check() {
+            local url="$1" expect="$2" body code
+            for attempt in 1 2 3; do
+              code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "$url?uptime=$(date +%s)") || code=000
+              if [ "$code" = 200 ] && grep -q "$expect" /tmp/body; then
+                echo "OK   $url"
+                return 0
+              fi
+              sleep 20
+            done
+            echo "::error::DOWN $url (HTTP $code, expected text: $expect)"
+            fail=1
+          }
+          check https://rubyhealthcarecenter.com/ 'Ruby Health Care Center'
+          check https://rubyhealthcarecenter.com/book 'Book a consultation'
+          exit $fail

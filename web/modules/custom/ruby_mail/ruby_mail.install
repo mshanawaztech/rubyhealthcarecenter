@@ -29,3 +29,15 @@ function ruby_mail_update_11001(): string {
   }
   return 'Send-from addresses set.';
 }
+
+/**
+ * Adds filed emails: pointers from patients, bookings and applicants.
+ */
+function ruby_mail_update_11002(): string {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  if ($manager->getEntityType('ruby_mail_link')) {
+    return 'Filed emails already installed.';
+  }
+  $manager->installEntityType(\Drupal::entityTypeManager()->getDefinition('ruby_mail_link'));
+  return 'Filed emails installed.';
+}

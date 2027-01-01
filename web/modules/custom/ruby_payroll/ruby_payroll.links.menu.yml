@@ -1,0 +1,6 @@
+ruby_payroll.sheet:
+  title: 'Payroll'
+  description: 'Monthly pay sheet, staff pay profiles and the Zoho Payroll export.'
+  route_name: ruby_payroll.sheet
+  parent: entity.user.collection
+  weight: 20

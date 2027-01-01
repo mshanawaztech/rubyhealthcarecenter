@@ -1,0 +1,8 @@
+name: Ruby Payroll
+type: module
+description: 'Payroll handoff: pay profiles (fixed salary, share of fees above a target), monthly pay sheet from attendance, leave and visits, and exports for Zoho Payroll. HR data for payroll managers only.'
+package: Ruby
+core_version_requirement: ^11
+dependencies:
+  - drupal:user
+  - ruby_queue:ruby_queue

@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * @file
+ * Clinic mail: files new inbox emails against patients and applicants.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+use Drupal\ruby_queue\Entity\Patient;
+
+/**
+ * Implements hook_cron().
+ */
+function ruby_mail_cron(): void {
+  try {
+    \Drupal::service('ruby_mail.filer')->fileNew();
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('ruby_mail')->warning('Filing inbox emails failed: @message', ['@message' => $e->getMessage()]);
+  }
+}
+
+/**
+ * Implements hook_ruby_records_patient_page().
+ *
+ * Emails this patient sent, as links into Clinic mail.
+ */
+function ruby_mail_ruby_records_patient_page(Patient $patient): array {
+  if (!\Drupal::currentUser()->hasPermission('use clinic mail')) {
+    return [];
+  }
+  $items = [];
+  $formatter = \Drupal::service('date.formatter');
+  foreach (\Drupal::service('ruby_mail.filer')->linksFor('ruby_patient', (int) $patient->id()) as $link) {
+    $items[] = [
+      '#type' => 'link',
+      '#title' => t('Email received @date', ['@date' => $formatter->format((int) $link->get('received')->value, 'custom', 'j M Y, g:i A')]),
+      '#url' => Url::fromRoute('ruby_mail.message', ['box' => 'inbox', 'uid' => $link->get('uid_in_box')->value]),
+    ];
+  }
+  return $items ? [
+    'emails' => [
+      '#theme' => 'item_list',
+      '#title' => t('Emails from this patient'),
+      '#items' => $items,
+    ],
+  ] : [];
+}

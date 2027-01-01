@@ -205,6 +205,10 @@ final class RecordsController extends ControllerBase {
         $build['requests']['#caption'] = $this->t('Data requests');
       }
     }
+    // Other modules add to the profile, such as emails from this patient.
+    foreach ($this->moduleHandler()->invokeAll('ruby_records_patient_page', [$ruby_patient]) as $key => $extra) {
+      $build['extra_' . $key] = $extra;
+    }
     if (!$clinical) {
       return $build;
     }

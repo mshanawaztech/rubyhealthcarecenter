@@ -13,3 +13,8 @@ ruby_mail.compose:
   route_name: ruby_mail.compose
   base_route: ruby_mail.inbox
   weight: 2
+ruby_mail.filed:
+  title: 'Filed'
+  route_name: ruby_mail.filed
+  base_route: ruby_mail.inbox
+  weight: 3
