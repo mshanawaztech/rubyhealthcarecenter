@@ -2,7 +2,7 @@
 
 > End-to-end plan for taking Ruby Health Care Center (OPD clinic, Gachibowli, Hyderabad) from a launch website to a patient portal, a mobile app and a marketing engine for online bookings.
 >
-> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.16.0` (reminders, feedback, referrals, profit and expenses). `v2.17.0` (BP and sugar, vaccinations, check-up packages) on branch `feature/care-release2`. Next: Release 3 (two-step login, Telugu/Hindi/Urdu). See §5.1b and §14.
+> **Owner:** Shahnawaz · **Last updated:** 1 Jan 2027 · **Status:** Phase 2 live on production up to tag `v2.17.0` (1 Jan 2027): 10 of the 12 care and growth items are live. Next: Release 3 (two-step login, Telugu/Hindi/Urdu). See §5.1b and §14.
 
 ---
 
@@ -155,7 +155,7 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.14.0` | Nightly summary email to the owners; app shortcuts and offline emergency page (108/112) |
 | `v2.15.0` | Payroll handoff (Zoho Payroll export), filed emails on patient pages, uptime alerts, weekly encrypted off-server backup by email |
 | `v2.16.0` (1 Jan 2027) | Items 1, 2, 3, 5, 9, 10 and 12 of §5.1b |
-| `v2.17.0` (building) | Items 6, 7 and 8 of §5.1b |
+| `v2.17.0` (1 Jan 2027) | Items 6, 7 and 8 of §5.1b |
 
 
 
@@ -204,9 +204,9 @@ Twelve additions to bring patients back, grow bookings and show whether the clin
 | 3 | Google review request in the after-visit email | v2.16.0 | `ruby_engage` | ✅ Live (needs the review URL in settings) |
 | 4 | Telugu, Hindi and Urdu website | Release 3 | to decide | ⏳ Planned |
 | 5 | Referral codes: friend gets ₹50 off a first visit; referrer gets a THANKS code (₹50, 90 days, their mobile only) | v2.16.0 | `ruby_promotions` | ✅ Live |
-| 6 | BP and sugar tracker: BP chart from visit vitals, sugar and HbA1c readings, regular check-up plan with recall and "HbA1c due" at reception | v2.17.0 | `ruby_care` | 🔨 Built, releasing |
-| 7 | Children's vaccination card (IAP ACVIP 2023 schedule) with due, overdue and given doses, and parent reminders 3 days ahead | v2.17.0 | `ruby_care` | 🔨 Built, releasing |
-| 8 | Health check-up packages: public page, bookable online, price fixed at booking | v2.17.0 | `ruby_care` | 🔨 Built, releasing |
+| 6 | BP and sugar tracker: BP chart from visit vitals, sugar and HbA1c readings, regular check-up plan with recall and "HbA1c due" at reception | v2.17.0 | `ruby_care` | ✅ Live |
+| 7 | Children's vaccination card (IAP ACVIP 2023 schedule) with due, overdue and given doses, and parent reminders 3 days ahead | v2.17.0 | `ruby_care` | ✅ Live |
+| 8 | Health check-up packages: public page, bookable online, price fixed at booking | v2.17.0 | `ruby_care` | ✅ Live |
 | 9 | Profit and break-even dashboard: collected, salaries, expenses, profit, patients a day needed | v2.16.0 | `ruby_finance` | ✅ Live |
 | 10 | Expense log with remove and restore | v2.16.0 | `ruby_finance` | ✅ Live |
 | 11 | Two-step staff login | Release 3 | to decide | ⏳ Planned |
@@ -441,13 +441,11 @@ For a complete clickable review of the public website and Phase 2 operational ro
 
 _Update this section at the end of every working session, so work can continue from any computer._
 
-**As of 1 Jan 2027**
-- **Production:** tag `v2.16.0`.
-- **Open branch:** `feature/care-release2` holds `ruby_care` (v2.17.0: items 6, 7, 8), the prototype's *Care and growth* view and these plan updates. Tests pass locally; phpcs warning on the public packages route fixed.
+**As of 1 Jan 2027 (end of day)**
+- **Production:** tag `v2.17.0`, deployed and checked (`/health-packages` shows "coming soon" until the doctor adds packages). All work is merged into `main`; no open branches.
 - **Next steps:**
-  1. Re-run phpcs, push, open the PR, merge when CI is green (staging), then tag `v2.17.0`.
-  2. On production: doctor adds packages, check-up plans and vaccination cards (no sample data on production).
+  1. On production: doctor adds the check-up packages (contents and prices), check-up plans for diabetes and BP patients, and vaccination cards. No sample data on production.
+  2. Paste the Google review link in *Reminders and feedback* settings once the Business Profile is live.
   3. Update the staff and technical runbooks for v2.16 and v2.17.
   4. Start Release 3: two-step staff login (item 11), then Telugu/Hindi/Urdu (item 4).
-- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md).
-
+- **How to continue on another computer:** see *Pick up on another computer* in [README.md](README.md); start from `main`.
