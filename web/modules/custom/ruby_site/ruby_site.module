@@ -140,6 +140,10 @@ function ruby_site_metatags_alter(array &$metatags, array &$context) {
  * engines can show the clinic's name, address and contact details.
  */
 function ruby_site_page_attachments(array &$attachments) {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    $attachments['#attached']['library'][] = 'ruby_site/admin';
+    return;
+  }
   $front = \Drupal::service('path.matcher')->isFrontPage();
   $route_match = \Drupal::routeMatch();
   if ($front || in_array($route_match->getRouteName(), Seo::PUBLIC_ROUTES, TRUE)) {

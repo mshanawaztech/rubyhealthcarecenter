@@ -43,6 +43,7 @@ module:
   path_alias: 0
   real_aes: 0
   redirect: 0
+  ruby_alerts: 0
   ruby_assistant: 0
   ruby_booking: 0
   ruby_care: 0

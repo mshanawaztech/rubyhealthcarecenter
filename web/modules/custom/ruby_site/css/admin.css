@@ -1,0 +1,11 @@
+/**
+ * Small accessibility fixes for the admin theme (Claro) on staff pages.
+ */
+
+/* Breadcrumb links are at least 24px tall (WCAG 2.2, 2.5.8 Target size). */
+.breadcrumb__link {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
+  line-height: 20px;
+}

@@ -12,6 +12,7 @@ dependencies:
     - navigation
     - node
     - path
+    - ruby_alerts
     - ruby_mail
     - ruby_promotions
     - ruby_queue
@@ -34,6 +35,7 @@ permissions:
   - 'edit any service content'
   - 'edit ruby clinic details'
   - 'manage promotions'
+  - 'manage website alerts'
   - 'record data requests'
   - 'record desk payments'
   - 'record own attendance'

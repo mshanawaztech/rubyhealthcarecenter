@@ -7,3 +7,7 @@ launch-pages:
   css:
     theme:
       css/launch-pages.css: {}
+admin:
+  css:
+    theme:
+      css/admin.css: {}

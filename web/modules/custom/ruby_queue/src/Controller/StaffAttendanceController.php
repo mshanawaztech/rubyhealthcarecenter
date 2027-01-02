@@ -6,7 +6,6 @@ namespace Drupal\ruby_queue\Controller;
 
 use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\Core\Utility\Html;
 use Drupal\Core\Url;
 use Drupal\ruby_queue\Entity\StaffAttendanceCorrection;
 use Drupal\ruby_queue\StaffAttendanceManager;
@@ -50,19 +49,18 @@ final class StaffAttendanceController extends ControllerBase {
         '#markup' => '<p>' . $this->t('Staff scan this QR code while at the clinic. It refreshes every 2½ minutes and requires an authenticated staff account.') . '</p>',
       ],
       'qr' => [
-        '#markup' => '<p><img src="' . Html::escape($image_url) . '" alt="' . $this->t('Rotating staff attendance QR code') . '"></p>',
-      ],
-      '#attached' => [
-        'html_head' => [
-          [
-            [
-              '#tag' => 'meta',
-              '#attributes' => ['http-equiv' => 'refresh', 'content' => '150'],
-            ],
-            'ruby_staff_attendance_refresh',
-          ],
+        '#type' => 'html_tag',
+        '#tag' => 'img',
+        '#attributes' => [
+          'src' => $image_url,
+          'alt' => $this->t('Rotating staff attendance QR code'),
+          'data-ruby-attendance-qr' => '',
         ],
+        '#prefix' => '<p>',
+        '#suffix' => '</p>',
       ],
+      // Only the image refreshes, not the whole page (WCAG 2.2.1).
+      '#attached' => ['library' => ['ruby_queue/attendance_kiosk']],
       '#cache' => ['max-age' => 0],
     ];
   }
