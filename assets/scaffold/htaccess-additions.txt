@@ -15,6 +15,10 @@
 <IfModule mod_headers.c>
   Header always unset X-Powered-By
   Header unset X-Powered-By
+  # Theme fonts never change under the same file name.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
 # The staging subdomain's folder lives inside the main site's public_html.
 # Never serve it through the main domain (staging.… keeps working).

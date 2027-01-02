@@ -5,3 +5,6 @@ global:
 universal:
   js:
     js/universal.js: {}
+pwa:
+  js:
+    js/sw-register.js: { attributes: { defer: true } }
