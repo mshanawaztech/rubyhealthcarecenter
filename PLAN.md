@@ -162,7 +162,8 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.20.0` (1 Jan 2027) | Universal banner (official website, "How to know it is us", Translate menu), website alerts (`ruby_alerts`), one footer on every page, new logo and hero, WCAG 2.2 AA fixes and an Accessibility page |
 | `v2.21.0` (2 Jan 2027) | Search visibility: search descriptions in each language, language links (hreflang) on every public page, link previews fixed under /te, /hi, /ur, private-link pages kept out of search (noindex, no referrer), doctor and clinic structured data |
 | `v2.22.0` (2 Jan 2027) | Speed: fonts preloaded (no layout shift), service worker registered from a file (the CSP blocked the inline one, so the offline 108/112 page never worked) and updated in the background |
-| `v2.23.0` (releasing) | Website alerts switched on (the module was missing from the exported config, so v2.20 never installed it); staff attendance QR page fixed (wrong Html class) and refreshes only the image; staff pages accessibility (toolbar logo name, 24px breadcrumb links); service worker address versioned past the CDN; test that every clinic module is enabled |
+| `v2.23.0` (2 Jan 2027) | Website alerts switched on (the module was missing from the exported config, so v2.20 never installed it); staff attendance QR page fixed (wrong Html class) and refreshes only the image; staff pages accessibility (toolbar logo name, 24px breadcrumb links); service worker address versioned past the CDN; test that every clinic module is enabled |
+| `v2.24.0` (releasing) | Online booking needs a real email, proved by a 6-digit code before anything is booked; domain and throwaway-inbox checks; fake mobiles and names with links or digits refused |
 
 
 

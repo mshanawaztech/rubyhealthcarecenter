@@ -6,6 +6,7 @@ namespace Drupal\Tests\ruby_booking\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\ruby_booking\BookingManager;
+use Drupal\ruby_booking\ContactCheck;
 use Drupal\ruby_booking\Entity\Booking;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -190,6 +191,42 @@ final class BookingManagerTest extends KernelTestBase {
     $this->assertTrue($this->bookings->verifyCode('asha@example.com', $code, '10.0.0.1'));
     $this->assertFalse($this->bookings->verifyCode('asha@example.com', $code, '10.0.0.1'), 'A code works once.');
     $this->assertCount(1, $this->bookings->forEmail('ASHA@example.com'));
+  }
+
+  /**
+   * A new booking's email code works once and is separate from sign-in codes.
+   */
+  public function testBookingCode(): void {
+    $this->bookings->sendBookingCode('New@Example.com', '10.0.0.2');
+    $mails = $this->mails('booking_verify');
+    $this->assertCount(1, $mails, 'Sent even though the address has no bookings yet.');
+    $this->assertStringNotContainsString('see your bookings', implode(' ', (array) $mails[0]['body']));
+    preg_match('/(\d{6})/', (string) $mails[0]['subject'], $match);
+    $code = $match[1];
+    $this->assertFalse($this->bookings->verifyCode('new@example.com', $code, '10.0.0.2'), 'Not a sign-in code.');
+    $this->assertTrue($this->bookings->verifyBookingCode('new@example.com', $code, '10.0.0.2'));
+    $this->assertFalse($this->bookings->verifyBookingCode('new@example.com', $code, '10.0.0.2'), 'Works once.');
+  }
+
+  /**
+   * Names, mobiles and emails that are made up are refused.
+   */
+  public function testContactCheck(): void {
+    foreach (['Asha', 'K. Srinivas', "D'Souza", 'శ్రీనివాస్', 'अमित', 'محمد'] as $name) {
+      $this->assertTrue(ContactCheck::nameOk($name), $name);
+    }
+    foreach (['A', 'Asha123', 'http://spam.example', 'a@b.com', 'www.cheap.example', 'Buy now!!'] as $name) {
+      $this->assertFalse(ContactCheck::nameOk($name), $name);
+    }
+    $this->assertTrue(ContactCheck::mobileOk('9849012345'));
+    foreach (['9999999999', '9898989898', '9876543210', '5123456789'] as $mobile) {
+      $this->assertFalse(ContactCheck::mobileOk($mobile), $mobile);
+    }
+    $check = new ContactCheck($this->container->get('email.validator'), fn(string $domain) => $domain === 'gmail.com');
+    $this->assertNull($check->emailProblem('Asha@Gmail.com'));
+    $this->assertSame('disposable', $check->emailProblem('asha@mailinator.com'));
+    $this->assertSame('domain', $check->emailProblem('asha@not-a-real-provider.example'));
+    $this->assertSame('format', $check->emailProblem('not-an-email'));
   }
 
   /**

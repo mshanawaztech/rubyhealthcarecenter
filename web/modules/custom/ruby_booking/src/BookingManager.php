@@ -439,18 +439,53 @@ final class BookingManager {
    * Checks an email code; it works once, and wrong codes are limited.
    */
   public function verifyCode(string $email, string $code, string $ip): bool {
+    return $this->checkCode($email, $code, $ip, 'signin');
+  }
+
+  /**
+   * Emails a code that proves a new booking's address is the patient's.
+   *
+   * @throws \RuntimeException
+   *   When too many codes were asked for.
+   */
+  public function sendBookingCode(string $email, string $ip): void {
+    $email = strtolower(trim($email));
+    $allowed = $this->flood->isAllowed('ruby_booking.code_request', self::CODES_PER_HOUR, 3600, $ip)
+      && $this->flood->isAllowed('ruby_booking.code_request', self::CODES_PER_HOUR, 3600, 'mail:' . $email);
+    if (!$allowed) {
+      throw new \RuntimeException('Too many codes asked for. Please wait an hour or call the clinic.');
+    }
+    $this->flood->register('ruby_booking.code_request', 3600, $ip);
+    $this->flood->register('ruby_booking.code_request', 3600, 'mail:' . $email);
+    $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $this->codes()->setWithExpire($this->codeKey($email, 'book'), $this->codeHash($email, $code), self::CODE_LIFETIME);
+    $this->send('booking_verify', $email, ['code' => $code, 'minutes' => (int) (self::CODE_LIFETIME / 60)]);
+  }
+
+  /**
+   * Checks a new booking's email code; it works once.
+   */
+  public function verifyBookingCode(string $email, string $code, string $ip): bool {
+    return $this->checkCode($email, $code, $ip, 'book');
+  }
+
+  /**
+   * Checks an email code for a purpose; wrong codes are limited.
+   */
+  private function checkCode(string $email, string $code, string $ip, string $purpose): bool {
     $email = strtolower(trim($email));
     $id = 'mail:' . $email . ':' . $ip;
     if (!$this->flood->isAllowed('ruby_booking.code_check', self::CODE_ATTEMPTS, 900, $id)) {
       return FALSE;
     }
-    $stored = (string) $this->codes()->get($this->codeKey($email), '');
+    $key = $this->codeKey($email, $purpose);
+    $stored = (string) $this->codes()->get($key, '');
     $given = preg_replace('/\D/', '', $code) ?? '';
     if ($stored === '' || strlen($given) !== 6 || !hash_equals($stored, $this->codeHash($email, $given))) {
       $this->flood->register('ruby_booking.code_check', 900, $id);
       return FALSE;
     }
-    $this->codes()->delete($this->codeKey($email));
+    $this->codes()->delete($key);
     return TRUE;
   }
 
@@ -679,8 +714,9 @@ final class BookingManager {
   /**
    * Storage key for an email's code: a hash, not the address.
    */
-  private function codeKey(string $email): string {
-    return hash('sha256', $email);
+  private function codeKey(string $email, string $purpose = 'signin'): string {
+    // Sign-in codes keep their old key, so codes already sent still work.
+    return hash('sha256', $purpose === 'signin' ? $email : $purpose . ':' . $email);
   }
 
   /**

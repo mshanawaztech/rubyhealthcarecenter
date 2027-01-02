@@ -421,11 +421,20 @@ msgstr "मोबाइल नंबर"
 msgid "10-digit Indian mobile. Reception uses it to find your booking."
 msgstr "10 अंकों का भारतीय मोबाइल नंबर। रिसेप्शन इसी से आपकी बुकिंग ढूँढेगा।"
 
-msgid "Email (optional)"
-msgstr "ईमेल (ज़रूरी नहीं)"
+msgid "We email your confirmation and a code to check the address. We never email medical details."
+msgstr "हम आपकी पुष्टि और पते की जाँच के लिए एक कोड ईमेल करते हैं। हम कभी भी चिकित्सा जानकारी ईमेल नहीं करते।"
 
-msgid "For your confirmation and to find your bookings later. We never email medical details."
-msgstr "पुष्टि के लिए और बाद में अपनी बुकिंग देखने के लिए। हम कभी भी इलाज से जुड़ी जानकारी ईमेल नहीं करते।"
+msgid "Email checked."
+msgstr "ईमेल की जाँच हो गई।"
+
+msgid "Email me a code"
+msgstr "मुझे कोड ईमेल करें"
+
+msgid "Code from your email"
+msgstr "आपके ईमेल का कोड"
+
+msgid "Press \"Email me a code\", then type the 6-digit code here. It works for 15 minutes."
+msgstr "\"मुझे कोड ईमेल करें\" दबाएँ, फिर 6 अंकों का कोड यहाँ लिखें। यह 15 मिनट तक काम करता है।"
 
 msgid "I have read the privacy notice and agree to these details being kept for this booking and my care."
 msgstr "मैंने गोपनीयता सूचना पढ़ ली है और इस बुकिंग और अपने इलाज के लिए ये जानकारी रखे जाने पर सहमत हूँ।"
@@ -442,11 +451,38 @@ msgstr "पहले से बुक किया है? <a href=\":url\">म�
 msgid "Enter a 10-digit Indian mobile number."
 msgstr "10 अंकों का भारतीय मोबाइल नंबर डालें।"
 
+msgid "That does not look like a real mobile number. Please check it."
+msgstr "यह असली मोबाइल नंबर नहीं लगता। कृपया जाँच लें।"
+
+msgid "Please write the name in letters only."
+msgstr "कृपया नाम केवल अक्षरों में लिखें।"
+
 msgid "Please choose one of the times shown."
 msgstr "दिखाए गए समय में से एक चुनें।"
 
 msgid "Please choose a type of visit."
 msgstr "कृपया चुनें कि आप किस लिए आ रहे हैं।"
+
+msgid "Press \"Email me a code\" first, then type the code from your email."
+msgstr "पहले \"मुझे कोड ईमेल करें\" दबाएँ, फिर अपने ईमेल का कोड लिखें।"
+
+msgid "Too many wrong codes. Please wait 15 minutes or call the clinic."
+msgstr "बहुत बार गलत कोड डाला गया। कृपया 15 मिनट रुकें या क्लिनिक को कॉल करें।"
+
+msgid "That code is wrong or has expired. Press \"Email me a code\" for a new one."
+msgstr "यह कोड गलत है या इसकी समय-सीमा खत्म हो गई है। नए कोड के लिए \"मुझे कोड ईमेल करें\" दबाएँ।"
+
+msgid "Enter a valid email address, for example name@gmail.com."
+msgstr "सही ईमेल पता लिखें, जैसे name@gmail.com।"
+
+msgid "Temporary email addresses cannot be used. Please use your own email."
+msgstr "अस्थायी ईमेल पते नहीं चलेंगे। कृपया अपना ईमेल दें।"
+
+msgid "We could not find that email provider. Please check the address."
+msgstr "वह ईमेल प्रदाता नहीं मिला। कृपया पता जाँच लें।"
+
+msgid "We sent a 6-digit code to @email. It works for @minutes minutes. If you do not see it, check your spam folder."
+msgstr "हमने @email पर 6 अंकों का कोड भेजा है। यह @minutes मिनट तक काम करता है। न दिखे तो स्पैम फ़ोल्डर देखें।"
 
 msgid "Booked. Your reference is @ref. Bookmark this page: it is your private link to change or cancel."
 msgstr "बुकिंग हो गई। आपका रेफ़रेंस @ref है। यह पेज सेव कर लें: बदलने या रद्द करने के लिए यही आपका निजी लिंक है।"
@@ -928,6 +964,9 @@ msgstr "10 अंकों का भारतीय मोबाइल नं�
 
 msgid "Please enter a valid 10-digit Indian mobile number."
 msgstr "कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें।"
+
+msgid "Email (optional)"
+msgstr "ईमेल (ज़रूरी नहीं)"
 
 msgid "Best time to call"
 msgstr "कॉल करने का सही समय"

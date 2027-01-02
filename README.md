@@ -39,7 +39,8 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 | `v2.20.0` | Universal banner and Translate menu, website alerts, one footer, new logo, accessibility (WCAG 2.2 AA) | `ruby_alerts` + Ruby theme | ✅ Live |
 | `v2.21.0` | Search visibility in four languages; personal pages kept out of search | `ruby_site` (`Seo`) | ✅ Live |
 | `v2.22.0` | Faster first paint, offline emergency page working | Ruby theme, `sw.js` | ✅ Live |
-| `v2.23.0` | Website alerts switched on, attendance QR fixed, staff pages accessibility | `ruby_alerts`, `ruby_queue`, `ruby_site` | 🔨 Releasing |
+| `v2.23.0` | Website alerts switched on, attendance QR fixed, staff pages accessibility | `ruby_alerts`, `ruby_queue`, `ruby_site` | ✅ Live |
+| `v2.24.0` | Verified email and real mobile for online bookings | `ruby_booking` | 🔨 Releasing |
 
 Full list with rules: [PLAN.md §5.1b](PLAN.md#51b-care-and-growth-additions-agreed-1-jan-2027). Prototype: **Care and growth** view.
 
