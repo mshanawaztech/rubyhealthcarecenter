@@ -161,6 +161,7 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.19.1` (1 Jan 2027) | Opening hours per language; config sync path fixed for production's status report |
 | `v2.20.0` (1 Jan 2027) | Universal banner (official website, "How to know it is us", Translate menu), website alerts (`ruby_alerts`), one footer on every page, new logo and hero, WCAG 2.2 AA fixes and an Accessibility page |
 | `v2.21.0` (releasing) | Search visibility: search descriptions in each language, language links (hreflang) on every public page, link previews fixed under /te, /hi, /ur, private-link pages kept out of search (noindex, no referrer), doctor and clinic structured data |
+| `v2.22.0` (releasing) | Speed: fonts preloaded (no layout shift), fonts cached for a year, service worker registered from a file (the CSP blocked the inline one, so the offline 108/112 page never worked) and updated in the background |
 
 
 

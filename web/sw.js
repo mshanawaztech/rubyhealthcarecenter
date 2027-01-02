@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'ruby-clinic-v2';
+const CACHE_NAME = 'ruby-clinic-v3';
 const OFFLINE_URL = '/offline.html';
 const THEME_ASSET_PREFIX = '/themes/custom/ruby/';
 const STATIC_ASSET = /\.(?:css|js|png|jpe?g|svg|webp|woff2?)$/i;
@@ -33,16 +33,19 @@ self.addEventListener('fetch', event => {
   if (!url.pathname.startsWith(THEME_ASSET_PREFIX) || !STATIC_ASSET.test(url.pathname)) {
     return;
   }
-  event.respondWith(caches.match(event.request).then(cached => {
-    if (cached) {
-      return cached;
-    }
-    return fetch(event.request).then(response => {
+  // Stale while revalidate: answer from the saved copy at once, and fetch a
+  // fresh copy for next time, so a new logo or font reaches every phone.
+  event.respondWith(caches.open(CACHE_NAME).then(cache => cache.match(event.request).then(cached => {
+    const fresh = fetch(event.request).then(response => {
       if (response.ok) {
-        const copy = response.clone();
-        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)));
+        cache.put(event.request, response.clone());
       }
       return response;
     });
-  }));
+    if (cached) {
+      event.waitUntil(fresh.catch(() => undefined));
+      return cached;
+    }
+    return fresh;
+  })));
 });
