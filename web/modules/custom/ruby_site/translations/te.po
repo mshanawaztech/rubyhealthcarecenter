@@ -421,11 +421,20 @@ msgstr "మొబైల్ నంబర్"
 msgid "10-digit Indian mobile. Reception uses it to find your booking."
 msgstr "10 అంకెల భారతీయ మొబైల్ నంబర్. రిసెప్షన్‌లో మీ బుకింగ్‌ను దీనితో కనుగొంటారు."
 
-msgid "Email (optional)"
-msgstr "ఈమెయిల్ (ఐచ్ఛికం)"
+msgid "We email your confirmation and a code to check the address. We never email medical details."
+msgstr "మీ బుకింగ్ నిర్ధారణను, చిరునామాను తనిఖీ చేసే కోడ్‌ను ఈమెయిల్ చేస్తాము. వైద్య వివరాలను ఎప్పుడూ ఈమెయిల్ చేయము."
 
-msgid "For your confirmation and to find your bookings later. We never email medical details."
-msgstr "మీ నిర్ధారణ కోసం మరియు తర్వాత మీ బుకింగ్‌లను చూసుకోవడానికి. మేము ఎప్పుడూ వైద్య వివరాలను ఈమెయిల్ చేయము."
+msgid "Email checked."
+msgstr "ఈమెయిల్ తనిఖీ అయింది."
+
+msgid "Email me a code"
+msgstr "నాకు కోడ్ ఈమెయిల్ చేయండి"
+
+msgid "Code from your email"
+msgstr "మీ ఈమెయిల్‌లోని కోడ్"
+
+msgid "Press \"Email me a code\", then type the 6-digit code here. It works for 15 minutes."
+msgstr "\"నాకు కోడ్ ఈమెయిల్ చేయండి\" నొక్కి, 6 అంకెల కోడ్‌ను ఇక్కడ టైప్ చేయండి. ఇది 15 నిమిషాలు పనిచేస్తుంది."
 
 msgid "I have read the privacy notice and agree to these details being kept for this booking and my care."
 msgstr "నేను గోప్యతా నోటీసు చదివాను, ఈ బుకింగ్ మరియు నా వైద్యం కోసం ఈ వివరాలను ఉంచడానికి అంగీకరిస్తున్నాను."
@@ -442,11 +451,38 @@ msgstr "ఇప్పటికే బుక్ చేశారా? <a href=\":url
 msgid "Enter a 10-digit Indian mobile number."
 msgstr "10 అంకెల భారతీయ మొబైల్ నంబర్ ఇవ్వండి."
 
+msgid "That does not look like a real mobile number. Please check it."
+msgstr "ఇది నిజమైన మొబైల్ నంబర్‌లా లేదు. దయచేసి తనిఖీ చేయండి."
+
+msgid "Please write the name in letters only."
+msgstr "దయచేసి పేరును అక్షరాలతో మాత్రమే రాయండి."
+
 msgid "Please choose one of the times shown."
 msgstr "చూపిన సమయాల్లో ఒకటి ఎంచుకోండి."
 
 msgid "Please choose a type of visit."
 msgstr "సందర్శన రకాన్ని ఎంచుకోండి."
+
+msgid "Press \"Email me a code\" first, then type the code from your email."
+msgstr "ముందుగా \"నాకు కోడ్ ఈమెయిల్ చేయండి\" నొక్కి, మీ ఈమెయిల్‌లోని కోడ్‌ను టైప్ చేయండి."
+
+msgid "Too many wrong codes. Please wait 15 minutes or call the clinic."
+msgstr "చాలా సార్లు తప్పు కోడ్ ఇచ్చారు. దయచేసి 15 నిమిషాలు ఆగండి లేదా క్లినిక్‌కు కాల్ చేయండి."
+
+msgid "That code is wrong or has expired. Press \"Email me a code\" for a new one."
+msgstr "ఈ కోడ్ తప్పు లేదా గడువు ముగిసింది. కొత్త కోడ్ కోసం \"నాకు కోడ్ ఈమెయిల్ చేయండి\" నొక్కండి."
+
+msgid "Enter a valid email address, for example name@gmail.com."
+msgstr "సరైన ఈమెయిల్ చిరునామా ఇవ్వండి, ఉదాహరణకు name@gmail.com."
+
+msgid "Temporary email addresses cannot be used. Please use your own email."
+msgstr "తాత్కాలిక ఈమెయిల్ చిరునామాలు పనిచేయవు. దయచేసి మీ సొంత ఈమెయిల్ ఇవ్వండి."
+
+msgid "We could not find that email provider. Please check the address."
+msgstr "ఆ ఈమెయిల్ ప్రొవైడర్ కనబడలేదు. దయచేసి చిరునామాను తనిఖీ చేయండి."
+
+msgid "We sent a 6-digit code to @email. It works for @minutes minutes. If you do not see it, check your spam folder."
+msgstr "@email కు 6 అంకెల కోడ్ పంపాము. ఇది @minutes నిమిషాలు పనిచేస్తుంది. కనబడకపోతే స్పామ్ ఫోల్డర్ చూడండి."
 
 msgid "Booked. Your reference is @ref. Bookmark this page: it is your private link to change or cancel."
 msgstr "బుక్ అయింది. మీ రిఫరెన్స్ @ref. ఈ పేజీని సేవ్ చేసుకోండి: మార్చడానికి లేదా రద్దు చేయడానికి ఇదే మీ ప్రైవేట్ లింక్."
@@ -928,6 +964,9 @@ msgstr "10 అంకెల భారతీయ మొబైల్ నంబర్
 
 msgid "Please enter a valid 10-digit Indian mobile number."
 msgstr "సరైన 10 అంకెల భారతీయ మొబైల్ నంబర్ ఇవ్వండి."
+
+msgid "Email (optional)"
+msgstr "ఈమెయిల్ (ఐచ్ఛికం)"
 
 msgid "Best time to call"
 msgstr "కాల్ చేయడానికి అనుకూల సమయం"

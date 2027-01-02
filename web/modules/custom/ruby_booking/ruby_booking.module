@@ -59,6 +59,16 @@ function ruby_booking_mail(string $key, array &$message, array $params): void {
       $message['body'][] = t('You are welcome to book again at any time, or walk in during OPD hours.');
       break;
 
+    case 'booking_verify':
+      $message['subject'] = t('Your Ruby Health Care Center code: @code', ['@code' => $params['code'] ?? '']);
+      $message['body'][] = t('Hello,');
+      $message['body'][] = t('Your code to confirm your booking is @code. Type it on the booking page. It works for @minutes minutes.', [
+        '@code' => $params['code'] ?? '',
+        '@minutes' => $params['minutes'] ?? 15,
+      ]);
+      $message['body'][] = t('If you did not ask for it, you can ignore this email: nothing has been booked.');
+      break;
+
     case 'booking_code':
       $message['subject'] = t('Your Ruby Health Care Center code: @code', ['@code' => $params['code'] ?? '']);
       $message['body'][] = t('Hello,');

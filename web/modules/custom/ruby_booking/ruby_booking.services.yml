@@ -2,6 +2,9 @@ services:
   ruby_booking.manager:
     class: Drupal\ruby_booking\BookingManager
     arguments: ['@entity_type.manager', '@ruby_queue.manager', '@config.factory', '@lock', '@flood', '@plugin.manager.mail', '@datetime.time', '@keyvalue.expirable', '@logger.channel.ruby_booking', '@current_user', '@module_handler']
+  ruby_booking.contact_check:
+    class: Drupal\ruby_booking\ContactCheck
+    arguments: ['@email.validator']
   logger.channel.ruby_booking:
     parent: logger.channel_base
     arguments: ['ruby_booking']
