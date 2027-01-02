@@ -53,6 +53,7 @@ final class TranslationsTest extends KernelTestBase {
    * Code whose text visitors see (all of each file).
    */
   private const CODE = [
+    'modules/custom/ruby_site/src/Seo.php',
     'modules/custom/ruby_booking/src/Form/BookingForm.php',
     'modules/custom/ruby_booking/src/Form/MyBookingsForm.php',
     'modules/custom/ruby_booking/src/Form/CancelBookingForm.php',
@@ -232,7 +233,7 @@ final class TranslationsTest extends KernelTestBase {
    */
   private function phpStrings(string $source, string $where): array {
     $found = [];
-    preg_match_all("/(?<![A-Za-z_>])(?:\\\$this->t|t)\\(\\s*'((?:[^'\\\\]|\\\\.)*)'/", $source, $matches);
+    preg_match_all("/(?<![A-Za-z_>])(?:\\\$this->t|t|new TranslatableMarkup)\\(\\s*'((?:[^'\\\\]|\\\\.)*)'/", $source, $matches);
     foreach ($matches[1] as $string) {
       $found[str_replace("\\'", "'", $string)] = $where;
     }

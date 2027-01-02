@@ -12,7 +12,9 @@ use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Serialization\Yaml;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
+use Drupal\ruby_site\Seo;
 
 /**
  * Implements hook_help().
@@ -111,31 +113,24 @@ function ruby_site_entity_field_access($operation, FieldDefinitionInterface $fie
 }
 
 /**
- * Search descriptions for the clinic's custom pages, keyed by route name.
- */
-function _ruby_site_page_descriptions() {
-  return [
-    'ruby_site.services' => 'General and pediatric OPD, diabetes and blood pressure care, health check-ups, minor procedures and follow-ups at Ruby Health Care Center, Gachibowli.',
-    'ruby_site.doctors' => 'Meet the doctors at Ruby Health Care Center, Gachibowli: general medicine and pediatric OPD, with qualifications and medical council registration numbers.',
-    'ruby_site.health_camp' => 'Free sugar, blood pressure and basic health check-up camp on the opening day of Ruby Health Care Center, Gachibowli, Hyderabad.',
-    'ruby_site.contact' => 'Address, timings and a call-back request form for Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032.',
-    'ruby_site.privacy' => 'How Ruby Health Care Center collects, uses and protects your personal information.',
-    'ruby_site.terms' => 'Terms of use for the Ruby Health Care Center website.',
-    'ruby_site.disclaimer' => 'Medical disclaimer for information on the Ruby Health Care Center website.',
-    'ruby_site.accessibility' => 'How the Ruby Health Care Center website works for people with disabilities, and how to tell us about a problem.',
-  ];
-}
-
-/**
  * Implements hook_metatags_alter().
+ *
+ * Search descriptions in the page's language, a link preview image that
+ * works under /te, /hi and /ur, and the Open Graph locale.
  */
 function ruby_site_metatags_alter(array &$metatags, array &$context) {
-  $route = \Drupal::routeMatch()->getRouteName();
-  $descriptions = _ruby_site_page_descriptions();
-  if (isset($descriptions[$route])) {
-    $metatags['description'] = $descriptions[$route];
-    $metatags['og_description'] = $descriptions[$route];
+  $front = \Drupal::service('path.matcher')->isFrontPage();
+  $description = Seo::description(\Drupal::routeMatch()->getRouteName(), $front);
+  if ($description) {
+    $metatags['description'] = (string) $description;
+    $metatags['og_description'] = (string) $description;
   }
+  // [site:url] carries the language prefix ("/hi"), so build the image path
+  // from the site's base instead.
+  $base = \Drupal::request()->getSchemeAndHttpHost() . base_path();
+  $metatags['og_image'] = $base . 'themes/custom/ruby/images/share.png';
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $metatags['og_locale'] = Seo::LOCALES[$langcode] ?? 'en_IN';
 }
 
 /**
@@ -145,7 +140,16 @@ function ruby_site_metatags_alter(array &$metatags, array &$context) {
  * engines can show the clinic's name, address and contact details.
  */
 function ruby_site_page_attachments(array &$attachments) {
-  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+  $front = \Drupal::service('path.matcher')->isFrontPage();
+  $route_match = \Drupal::routeMatch();
+  if ($front || in_array($route_match->getRouteName(), Seo::PUBLIC_ROUTES, TRUE)) {
+    _ruby_site_language_links($attachments, $front);
+  }
+  $node = $route_match->getRouteName() === 'entity.node.canonical' ? $route_match->getParameter('node') : NULL;
+  if ($node instanceof NodeInterface && $node->bundle() === 'doctor') {
+    _ruby_site_doctor_schema($attachments, $node);
+  }
+  if (!$front) {
     return;
   }
   $base = \Drupal::request()->getSchemeAndHttpHost() . base_path();
@@ -167,6 +171,8 @@ function ruby_site_page_attachments(array &$attachments) {
     ],
     'medicalSpecialty' => ['PrimaryCare', 'Pediatric'],
     'isAcceptingNewPatients' => TRUE,
+    'availableLanguage' => ['English', 'Telugu', 'Hindi', 'Urdu'],
+    'areaServed' => ['Gachibowli', 'Hyderabad'],
   ];
 
   // Phone, email and address come from the "Clinic details" page.
@@ -187,6 +193,73 @@ function ruby_site_page_attachments(array &$attachments) {
       '#value' => json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP),
     ],
     'ruby_site_clinic_schema',
+  ];
+}
+
+/**
+ * Adds rel="alternate" hreflang links for a public page in every language.
+ */
+function _ruby_site_language_links(array &$attachments, bool $front): void {
+  $languages = \Drupal::languageManager()->getLanguages();
+  $default = \Drupal::languageManager()->getDefaultLanguage()->getId();
+  $route = $front ? '<front>' : '<current>';
+  foreach ($languages as $langcode => $language) {
+    $href = Url::fromRoute($route, [], ['language' => $language, 'absolute' => TRUE])->toString();
+    $links = [$langcode];
+    if ($langcode === $default) {
+      $links[] = 'x-default';
+    }
+    foreach ($links as $hreflang) {
+      $attachments['#attached']['html_head_link'][] = [
+        ['rel' => 'alternate', 'hreflang' => $hreflang, 'href' => $href],
+        FALSE,
+      ];
+    }
+  }
+  $attachments['#cache']['contexts'][] = 'url.path';
+  $attachments['#cache']['contexts'][] = 'languages:language_interface';
+}
+
+/**
+ * Adds doctor structured data to a verified doctor's page.
+ */
+function _ruby_site_doctor_schema(array &$attachments, NodeInterface $node): void {
+  $attachments['#cache']['tags'] = array_merge($attachments['#cache']['tags'] ?? [], $node->getCacheTags());
+  if (!$node->hasField('field_details_verified') || !$node->get('field_details_verified')->value) {
+    return;
+  }
+  $base = \Drupal::request()->getSchemeAndHttpHost() . base_path();
+  $data = [
+    '@context' => 'https://schema.org',
+    '@type' => 'IndividualPhysician',
+    'name' => $node->label(),
+    'url' => $node->toUrl('canonical', ['absolute' => TRUE])->toString(),
+    'practicesAt' => [
+      '@type' => 'MedicalClinic',
+      'name' => 'Ruby Health Care Center',
+      'url' => $base,
+    ],
+  ];
+  $specialty = $node->hasField('field_specialty') ? (string) $node->get('field_specialty')->value : '';
+  if ($specialties = Seo::specialties($specialty)) {
+    $data['medicalSpecialty'] = $specialties;
+  }
+  $registration = $node->hasField('field_registration_number') ? trim((string) $node->get('field_registration_number')->value) : '';
+  if ($registration !== '') {
+    $data['identifier'] = [
+      '@type' => 'PropertyValue',
+      'propertyID' => 'Medical council registration number',
+      'value' => $registration,
+    ];
+  }
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'script',
+      '#attributes' => ['type' => 'application/ld+json'],
+      '#value' => json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP),
+    ],
+    'ruby_site_doctor_schema',
   ];
 }
 

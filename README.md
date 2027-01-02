@@ -28,7 +28,7 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 **Build order** (agreed 25 Dec 2026; details in [PLAN.md](PLAN.md#51-scope-by-release)):
 `v1.0.2` patient confirmation email → `v2.0` reception and live queue → `v2.1` waiting-room monitor → `v2.2` doctor desk → `v2.3` online booking (guest or email-code sign-in) → `v2.4` payments (clinic, Razorpay, Cashfree, PhonePe PG) → `v2.5` patient records → `v2.6` digital orders → `v2.7` Ask Ruby (scripted FAQ) → `v2.8` promotions → `v2.9` telecaller → `v2.10` ABDM.
 
-**Where we are (1 Jan 2027):** production runs tag `v2.19.0`; all 12 additions are live. The 12 additions agreed on 1 Jan 2027 ship in these releases:
+**Where we are (1 Jan 2027):** production runs tag `v2.20.0`; all 12 additions are live, plus the universal banner, website alerts and the accessibility work. The 12 additions agreed on 1 Jan 2027 ship in these releases:
 
 | Release | Items | Module | Status |
 |---------|-------|--------|--------|
@@ -36,7 +36,8 @@ Drupal 11 website (Phase 1) and patient portal (Phase 2) for **Ruby Health Care 
 | `v2.17.0` | BP and sugar tracker with HbA1c recall, children's vaccination card (IAP 2023) with reminders, health check-up packages bookable online | `ruby_care` | ✅ Live |
 | `v2.18.0` | Two-step staff login (authenticator app, backup codes) | contrib `tfa` | ✅ Live |
 | `v2.19.0` | Telugu, Hindi and Urdu website at `/te`, `/hi`, `/ur` (Urdu right to left) | core language modules + `ruby_site/translations/*.po` | ✅ Live |
-| `v2.20.0` | Universal banner and Translate menu, website alerts, one footer, new logo, accessibility (WCAG 2.2 AA) | `ruby_alerts` + Ruby theme | 🔨 Releasing |
+| `v2.20.0` | Universal banner and Translate menu, website alerts, one footer, new logo, accessibility (WCAG 2.2 AA) | `ruby_alerts` + Ruby theme | ✅ Live |
+| `v2.21.0` | Search visibility in four languages; personal pages kept out of search | `ruby_site` (`Seo`) | 🔨 Releasing |
 
 Full list with rules: [PLAN.md §5.1b](PLAN.md#51b-care-and-growth-additions-agreed-1-jan-2027). Prototype: **Care and growth** view.
 

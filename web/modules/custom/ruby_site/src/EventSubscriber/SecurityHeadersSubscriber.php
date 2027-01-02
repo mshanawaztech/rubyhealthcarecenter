@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\ruby_site\EventSubscriber;
 
 use Drupal\Core\Routing\AdminContext;
+use Drupal\ruby_site\Seo;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -47,6 +48,15 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface {
     }
     $request = $event->getRequest();
     $headers = $event->getResponse()->headers;
+
+    // Pages for one patient or applicant (a private link or My bookings):
+    // never in search results, and the link is never sent on to other sites.
+    $route = $request->attributes->get('_route');
+    $raw = $request->attributes->get('_raw_variables');
+    if (Seo::isPrivate(is_string($route) ? $route : NULL, $raw && $raw->has('token'))) {
+      $headers->set('X-Robots-Tag', 'noindex, nofollow');
+      $headers->set('Referrer-Policy', 'no-referrer');
+    }
 
     $headers->remove('X-Generator');
     if (!headers_sent()) {

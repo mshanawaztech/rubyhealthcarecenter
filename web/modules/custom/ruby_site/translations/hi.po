@@ -355,6 +355,42 @@ msgstr "संपर्क"
 msgid "Careers"
 msgstr "नौकरियाँ"
 
+msgid "OPD clinic in Gachibowli, Hyderabad: general medicine, pediatric OPD, diabetes and blood pressure care, and health check-ups. Morning and evening shifts."
+msgstr "गचीबावली, हैदराबाद में OPD क्लिनिक: जनरल मेडिसिन, बच्चों की OPD, डायबिटीज़ और ब्लड प्रेशर की देखभाल, और स्वास्थ्य जाँच। सुबह और शाम की शिफ़्ट।"
+
+msgid "General and pediatric OPD, diabetes and blood pressure care, health check-ups, minor procedures and follow-ups at Ruby Health Care Center, Gachibowli."
+msgstr "Ruby Health Care Center, गचीबावली में जनरल और बच्चों की OPD, डायबिटीज़ और ब्लड प्रेशर की देखभाल, स्वास्थ्य जाँच, छोटी प्रक्रियाएँ और फ़ॉलो-अप।"
+
+msgid "Meet the doctors at Ruby Health Care Center, Gachibowli: general medicine and pediatric OPD, with qualifications and medical council registration numbers."
+msgstr "Ruby Health Care Center, गचीबावली के डॉक्टरों से मिलें: जनरल मेडिसिन और बच्चों की OPD, योग्यताओं और मेडिकल काउंसिल रजिस्ट्रेशन नंबर के साथ।"
+
+msgid "Free sugar, blood pressure and basic health check-up camp on the opening day of Ruby Health Care Center, Gachibowli, Hyderabad."
+msgstr "Ruby Health Care Center, गचीबावली, हैदराबाद के उद्घाटन के दिन मुफ़्त शुगर, ब्लड प्रेशर और बुनियादी स्वास्थ्य जाँच शिविर।"
+
+msgid "Address, timings and a call-back request form for Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032."
+msgstr "Ruby Health Care Center, 2-76/7/A, C. Anjaiah Nagar, Gachibowli, Hyderabad 500032 का पता, समय और कॉल बैक अनुरोध फ़ॉर्म।"
+
+msgid "How Ruby Health Care Center collects, uses and protects your personal information."
+msgstr "Ruby Health Care Center आपकी निजी जानकारी कैसे इकट्ठा करता है, इस्तेमाल करता है और सुरक्षित रखता है।"
+
+msgid "Terms of use for the Ruby Health Care Center website."
+msgstr "Ruby Health Care Center वेबसाइट के उपयोग की शर्तें।"
+
+msgid "Medical disclaimer for information on the Ruby Health Care Center website."
+msgstr "Ruby Health Care Center वेबसाइट पर दी गई जानकारी के लिए चिकित्सा अस्वीकरण।"
+
+msgid "How the Ruby Health Care Center website works for people with disabilities, and how to tell us about a problem."
+msgstr "दिव्यांग लोगों के लिए Ruby Health Care Center वेबसाइट कैसे काम करती है, और किसी समस्या के बारे में हमें कैसे बताएँ।"
+
+msgid "Book a consultation at Ruby Health Care Center, Gachibowli, online: choose the morning or evening OPD and pay at the clinic."
+msgstr "Ruby Health Care Center, गचीबावली में ऑनलाइन परामर्श बुक करें: सुबह या शाम की OPD चुनें और क्लिनिक पर भुगतान करें।"
+
+msgid "Fixed-price health check-up packages with a doctor consultation at Ruby Health Care Center, Gachibowli."
+msgstr "Ruby Health Care Center, गचीबावली में डॉक्टर परामर्श के साथ तय कीमत वाले स्वास्थ्य जाँच पैकेज।"
+
+msgid "Jobs at Ruby Health Care Center, an OPD clinic in Gachibowli, Hyderabad."
+msgstr "Ruby Health Care Center, गचीबावली, हैदराबाद के OPD क्लिनिक में नौकरियाँ।"
+
 msgid "Not for emergencies. In an emergency call <a href=\"tel:108\">108</a> or <a href=\"tel:112\">112</a>, or go to the nearest hospital."
 msgstr "आपातकाल के लिए नहीं। आपातकाल में <a href=\"tel:108\">108</a> या <a href=\"tel:112\">112</a> पर कॉल करें, या नज़दीकी अस्पताल जाएँ।"
 
