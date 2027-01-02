@@ -1,5 +1,6 @@
 'use strict';
 
+// Keep the number in step with VERSION in themes/custom/ruby/js/sw-register.js.
 const CACHE_NAME = 'ruby-clinic-v3';
 const OFFLINE_URL = '/offline.html';
 const THEME_ASSET_PREFIX = '/themes/custom/ruby/';

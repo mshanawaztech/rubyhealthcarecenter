@@ -160,8 +160,9 @@ Tag numbers follow the order things shipped, not the feature numbers in the tabl
 | `v2.19.0` (1 Jan 2027) | Item 4 of §5.1b: Telugu, Hindi and Urdu website |
 | `v2.19.1` (1 Jan 2027) | Opening hours per language; config sync path fixed for production's status report |
 | `v2.20.0` (1 Jan 2027) | Universal banner (official website, "How to know it is us", Translate menu), website alerts (`ruby_alerts`), one footer on every page, new logo and hero, WCAG 2.2 AA fixes and an Accessibility page |
-| `v2.21.0` (releasing) | Search visibility: search descriptions in each language, language links (hreflang) on every public page, link previews fixed under /te, /hi, /ur, private-link pages kept out of search (noindex, no referrer), doctor and clinic structured data |
-| `v2.22.0` (releasing) | Speed: fonts preloaded (no layout shift), fonts cached for a year, service worker registered from a file (the CSP blocked the inline one, so the offline 108/112 page never worked) and updated in the background |
+| `v2.21.0` (2 Jan 2027) | Search visibility: search descriptions in each language, language links (hreflang) on every public page, link previews fixed under /te, /hi, /ur, private-link pages kept out of search (noindex, no referrer), doctor and clinic structured data |
+| `v2.22.0` (2 Jan 2027) | Speed: fonts preloaded (no layout shift), service worker registered from a file (the CSP blocked the inline one, so the offline 108/112 page never worked) and updated in the background |
+| `v2.23.0` (releasing) | Website alerts switched on (the module was missing from the exported config, so v2.20 never installed it); staff attendance QR page fixed (wrong Html class) and refreshes only the image; staff pages accessibility (toolbar logo name, 24px breadcrumb links); service worker address versioned past the CDN; test that every clinic module is enabled |
 
 
 
@@ -435,7 +436,7 @@ Dates move with the opening date and how much time is available each week; revie
 - [ ] Google Business Profile live, then paste its review link in *Reminders and feedback* settings
 - [ ] Doctor to set the check-up packages (contents and prices) and start check-up plans and vaccination cards
 - [ ] Native speakers to review the Telugu, Hindi and Urdu drafts (Release 3)
-- [ ] Hostinger API token for the deploy cache purge (`HOSTINGER_API_TOKEN`, `HOSTINGER_ACCOUNT`, `SITE_DOMAIN`)
+- [ ] Hostinger API token for the deploy cache purge (`HOSTINGER_API_TOKEN`, `HOSTINGER_ACCOUNT`, `SITE_DOMAIN`). Until then, purge the CDN in hPanel after any release that changes the logo, icons, fonts or `sw.js`: Hostinger's CDN keeps those files 7 days whatever the headers say.
 - [ ] Razorpay test keys; lab email addresses; ABDM registration
 - [ ] Update the staff and technical runbooks for v2.16 and v2.17
 

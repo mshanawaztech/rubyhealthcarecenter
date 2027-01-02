@@ -21,3 +21,6 @@ public-wait:
   dependencies:
     - core/drupal
     - core/once
+attendance_kiosk:
+  js:
+    js/attendance-kiosk.js: {}

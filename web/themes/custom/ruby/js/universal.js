@@ -73,6 +73,14 @@
       errors.focus();
     }
 
+    // Drupal's staff toolbar shows its logo link without a name on this
+    // theme's pages; give it one for screen readers.
+    document.querySelectorAll('a.admin-toolbar__logo').forEach(function (link) {
+      if (!link.textContent.trim() && !link.getAttribute('aria-label')) {
+        link.setAttribute('aria-label', 'Home');
+      }
+    });
+
     var menus = document.querySelectorAll('.site-translate, .site-banner__trust');
     document.addEventListener('click', function (event) {
       menus.forEach(function (menu) {
